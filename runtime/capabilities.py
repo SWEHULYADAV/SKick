@@ -26,10 +26,10 @@ HOST_ONLY_CAPABILITIES = (
 )
 
 LOCAL_EXECUTABLE_CAPABILITIES: dict[str, tuple[str, ...]] = {
-    "shell": ("bash", "sh"),
+    "shell": ("bash", "sh", "pwsh", "powershell", "cmd"),
     "git": ("git",),
-    "repository_search": ("rg", "grep"),
-    "package_manager": ("uv", "pip", "pip3", "npm", "pnpm", "yarn", "cargo", "go"),
+    "repository_search": ("rg", "grep", "findstr"),
+    "package_manager": ("uv", "pip", "pip3", "npm", "pnpm", "yarn", "cargo", "go", "winget", "nuget"),
 }
 
 LSP_EXECUTABLES = (

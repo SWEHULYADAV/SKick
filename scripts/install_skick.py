@@ -18,7 +18,24 @@ import tempfile
 from datetime import datetime, timezone
 from pathlib import Path
 
-REPO_EXCLUDES = {".git", ".github", "dist", "releases", "release-artifacts", "__pycache__"}
+REPO_EXCLUDES = {
+    ".git",
+    ".github",
+    "dist",
+    "releases",
+    "release-artifacts",
+    "__pycache__",
+    ".cursor",
+    ".claude",
+    ".agents",
+    ".codex",
+    ".windsurf",
+    ".dsh",
+    ".pi",
+    ".openhands",
+    ".opencode",
+    ".gemini",
+}
 FILE_EXCLUDES = {".DS_Store"}
 
 
@@ -115,7 +132,7 @@ def _refuse_unsafe_destination(source: Path, project: Path, destination: Path, *
     project = project.resolve(strict=False)
     destination = destination.resolve(strict=False)
     protected = {Path("/").resolve(), Path.home().resolve(), source, project}
-    if destination in protected or destination in source.parents or source in destination.parents:
+    if destination in protected or destination in source.parents:
         raise SystemExit(f"Refusing unsafe source/destination overlap: {destination}")
     if scope == "project" and (destination == project or destination in project.parents):
         raise SystemExit(f"Refusing destination that contains the project: {destination}")
@@ -189,7 +206,14 @@ def _publish_install(source: Path, destination: Path, *, force: bool, no_backup:
 
 
 def ignore(_directory: str, names: list[str]) -> set[str]:
-    ignored = {n for n in names if n in REPO_EXCLUDES or n in FILE_EXCLUDES}
+    ignored = {
+        n
+        for n in names
+        if n in REPO_EXCLUDES
+        or n in FILE_EXCLUDES
+        or n.startswith(".skick-install-stage-")
+        or n.startswith(".skick-replace-backup-")
+    }
     # GitHub README artwork is repository-only and should not be duplicated into runtime installs.
     if Path(_directory).name == "assets" and "readme" in names:
         ignored.add("readme")

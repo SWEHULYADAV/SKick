@@ -33,7 +33,7 @@ For AI maintainers, also read `AI_CONTEXT.json`.
 - Change **platform installation/discovery/tool specifics** in the matching runtime directory under `adapters/`.
 - Change **operational/user documentation** in `docs/`.
 - Change **optional specialist interoperability** in `integrations/`.
-- Change **optional design specializations** in `extensions/`.
+- Change **optional specializations** in `core/`.
 - Change **MCP metadata/config generation** in `mcp/` and its scripts.
 - Change **generated wrappers** only by changing their builder/template source and rebuilding them.
 
@@ -45,49 +45,42 @@ For version-sensitive platform behavior, installation paths, commands, manifests
 
 1. verify current first-party documentation;
 2. prefer primary sources over blogs/aggregators;
-3. record the evidence in `SOURCES.md`;
-4. use conservative status language in `PORTABILITY.md`;
+3. record the evidence in `INSTALLATION_MANIFEST.json` and `docs/PORTABILITY.md`;
+4. use conservative status language in `docs/PORTABILITY.md`;
 5. never upgrade a platform to `VERIFIED` based only on structural resemblance or a third-party claim.
 
 ## 5. Add regression coverage
 
-When a change could regress behavior, add or update cases in `evals/` or `tests/`. Installation/platform changes should normally update portability coverage.
+When a change could regress behavior, add or update test cases in `tests/`. Installation/platform changes should update manifest and test coverage.
 
 ## 6. Validate locally
 
 From the SKick root:
 
 ```bash
-python3 scripts/scan_skill_package.py . --strict
-python3 scripts/validate_mcp_catalog.py mcp/catalog.json
-python3 scripts/validate_package.py .
-python3 scripts/audit_release.py
-python3 scripts/run_evals.py evals/evals.json --output /tmp/skick-evals.json --list
-python3 scripts/run_evals.py evals/trigger-evals.json --output /tmp/skick-trigger-evals.json --list
-python3 scripts/run_evals.py evals/portability-evals.json --output /tmp/skick-portability-evals.json --list
-python3 scripts/build_provenance.py .
-python3 scripts/verify_provenance.py .
+# Run complete test suite (112 unit & regression tests)
+python -m unittest discover -s tests -p "test_*.py" -v
+
+# Run system health diagnostics
+python scripts/skick_doctor.py --json
+
+# Verify runtime engine status
+python scripts/skick_runtime.py status --json
+
+# Re-synchronize module catalog if core/ modules changed
+python scripts/sync_module_catalog.py
 ```
-
-Then rebuild distributions:
-
-```bash
-python3 scripts/build_distributions.py . /tmp/skick-dist
-python3 scripts/validate_distributions.py /tmp/skick-dist
-```
-
-Use the official Skill validator/packager for the canonical upload artifact when available.
 
 ## 7. Version and changelog
 
-- User-facing release labels use `v1.0`, `v1.1`, etc.
-- Machine manifests that require semantic versioning use `1.0.0`, `1.1.0`, etc.
-- Update `VERSION`, builder manifest versions, and `CHANGELOG.md` together when cutting a real release.
+- User-facing release labels use `v1.0`, `v1.1`, `v1.3.0`, etc.
+- Machine manifests that require semantic versioning use `1.0.0`, `1.3.0`, etc.
+- Update `VERSION`, `INSTALLATION_MANIFEST.json`, and `CHANGELOG.md` together when cutting a real release.
 - Do not bump the release for an unshipped local experiment unless the project policy intentionally calls for it.
 
-## 8. Rebuild, do not hand-patch
+## 8. Maintain canonical files
 
-Generated archives are outputs and should not be committed as maintenance source. Rebuild them from canonical source. If a wrapper needs a new file, modify `scripts/build_distributions.py` or the corresponding canonical adapter/template and regenerate.
+Keep canonical files clean and tested. If an adapter or runtime wrapper needs a new file, update canonical adapters and verify with `python -m unittest discover tests`.
 
 ## 9. Pull request expectations
 
@@ -102,7 +95,7 @@ A good PR explains:
 
 ## 10. Fork-specific customization
 
-A fork may intentionally diverge in branding, default architecture, integrations, or policies. Record intentional divergences in a fork-local section of `SPEC.md` or a new `FORK_NOTES.md`; do not hide them inside generated outputs.
+A fork may intentionally diverge in branding, default architecture, integrations, or policies. Record intentional divergences in a fork-local document such as `docs/FORK_NOTES.md`; do not hide them inside generated outputs.
 
 If the fork changes safety, trust, provenance, or action boundaries, call that out explicitly in the README and changelog.
 
@@ -110,13 +103,12 @@ If the fork changes safety, trust, provenance, or action boundaries, call that o
 
 Do not rely on chat history. Ensure these files remain current:
 
+- `SKILL.md`
 - `START_HERE.md`
-- `AI_HANDOFF.md`
-- `AI_CONTEXT.json`
 - `INSTALLATION_MANIFEST.json`
-- `SPEC.md`
 - `CONTRIBUTING.md`
 - `CHANGELOG.md`
+- `README.md`
 
 A future AI should be able to reconstruct the project's purpose, invariants, installation behavior, support status, and maintenance process from the repository alone.
 
@@ -140,16 +132,9 @@ A new or materially changed platform/runtime/provider route must update the cano
 
 A lower route count is acceptable when evidence shows a route is broken, host-dependent, or unknown. Truthful downgrades are not regressions by themselves.
 
-After changing the registry, regenerate and check:
-
-```bash
-python3 scripts/generate_platform_catalog.py
-python3 scripts/generate_platform_catalog.py --check
-```
-
 ## 13. vNext module contribution requirements
 
-A new `core/` or `extensions/` module must justify its context cost. The change should identify:
+A new `core/` module must justify its context cost. The change should identify:
 
 - the problem not adequately covered by existing modules;
 - activation conditions and exclusion conditions where relevant;

@@ -191,9 +191,21 @@ def _goal(text: str) -> str:
     if is_skick_portfolio_evaluation(text):
         return ("Evaluate SKick's routing, prompt enhancement and clarification on the supplied 3D portfolio fixture; "
                 "do not implement the portfolio as part of the self-test.")
-    slash_match = re.match(r"^[/@](skick|spec|plan|breakdown|execute|verify|review|research|enhance|simplify|bughunt|doctor)(?:\s+(.*))?$", text.strip(), re.I)
+    slash_match = re.match(r"^[/@]skick(?:[:\-_]([a-zA-Z0-9]+))?(?:\s+([a-zA-Z0-9]+))?(?:\s+(.*))?$", text.strip(), re.I)
     if slash_match:
-        cmd, rest = slash_match.group(1).lower(), (slash_match.group(2) or "").strip()
+        known_cmds = {"spec", "plan", "breakdown", "execute", "verify", "review", "research", "enhance", "simplify", "bughunt", "doctor"}
+        g1, g2, g3 = slash_match.group(1), slash_match.group(2), slash_match.group(3)
+        if g1 and g1.lower() in known_cmds:
+            cmd = g1.lower()
+            parts = [p for p in (g2, g3) if p]
+            rest = " ".join(parts).strip()
+        elif g2 and g2.lower() in known_cmds:
+            cmd = g2.lower()
+            rest = (g3 or "").strip()
+        else:
+            cmd = "skick"
+            parts = [p for p in (g2, g3) if p]
+            rest = " ".join(parts).strip()
         if cmd == "skick":
             return _goal(rest) if rest else "Execute with SKick engineering control plane."
         if cmd == "spec":

@@ -54,7 +54,7 @@ Do not patch the app to make a brittle test pass before proving which side is wr
 Use helper scripts as black boxes when they are documented and trusted; inspect their source only when customization or security review is needed. Summarize large DOM snapshots/network logs and retain exact relevant excerpts/source artifacts so evidence is recoverable.
 
 ## Visual/design quality
-When the task includes visual design, load `extensions/visual-design-qa.md` after functional correctness. Rendered screenshots/states outrank static style-source heuristics for a strong visual conclusion.
+When the task includes visual design, load `core/design-taste-and-editorial-diagrams.md` after functional correctness. Rendered screenshots/states outrank static style-source heuristics for a strong visual conclusion.
 
 ## Regression path
 For a reproduced UI bug:

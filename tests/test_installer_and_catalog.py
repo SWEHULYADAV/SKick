@@ -55,6 +55,24 @@ class TestInstallerAndCatalog(unittest.TestCase):
             self.assertEqual(res.returncode, 0, f"installer --dry-run failed: {res.stderr}")
             self.assertIn("Dry run", res.stdout)
 
+    def test_installer_self_project_dry_run(self):
+        res = subprocess.run(
+            [
+                sys.executable,
+                str(ROOT / "scripts" / "install_skick.py"),
+                "--target",
+                "cursor",
+                "--project",
+                str(ROOT),
+                "--dry-run",
+            ],
+            cwd=str(ROOT),
+            capture_output=True,
+            text=True,
+        )
+        self.assertEqual(res.returncode, 0, f"self-project dry-run failed: {res.stderr}")
+        self.assertIn("Dry run only", res.stdout)
+
     def test_module_catalog_disk_sync(self):
         catalog_path = ROOT / "runtime" / "module_catalog.json"
         self.assertTrue(catalog_path.is_file(), "runtime/module_catalog.json must exist")

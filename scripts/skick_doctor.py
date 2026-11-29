@@ -17,14 +17,16 @@ from runtime.versioning import read_package_version
 from scripts.detect_runtime import detect
 
 STANDARD_TARGETS: dict[str, dict] = {
-    "claude-code": {"project_paths": [".claude/skills/skick/"]},
-    "cursor": {"project_paths": [".cursor/skills/skick/"]},
-    "codex": {"project_paths": [".codex/skills/skick/"]},
-    "pi": {"project_paths": [".pi/skills/skick/"]},
-    "deepseek": {"project_paths": [".dsh/skills/skick/"]},
-    "openhands": {"project_paths": [".openhands/skills/skick/"]},
-    "opencode": {"project_paths": [".opencode/skills/skick/"]},
-    "agents": {"project_paths": [".agents/skills/skick/"]},
+    "antigravity": {"project_paths": [".agents/skills/skick/"], "user_paths": ["~/.gemini/config/skills/skick/"]},
+    "claude-code": {"project_paths": [".claude/skills/skick/"], "user_paths": ["~/.claude/skills/skick/"]},
+    "cursor": {"project_paths": [".cursor/skills/skick/"], "user_paths": ["~/.cursor/skills/skick/"]},
+    "codex": {"project_paths": [".codex/skills/skick/"], "user_paths": ["~/.codex/skills/skick/"]},
+    "pi": {"project_paths": [".pi/skills/skick/"], "user_paths": ["~/.pi/skills/skick/"]},
+    "deepseek": {"project_paths": [".dsh/skills/skick/"], "user_paths": ["~/.dsh/skills/skick/"]},
+    "openhands": {"project_paths": [".openhands/skills/skick/"], "user_paths": ["~/.openhands/skills/skick/"]},
+    "opencode": {"project_paths": [".opencode/skills/skick/"], "user_paths": ["~/.opencode/skills/skick/"]},
+    "windsurf": {"project_paths": [".windsurf/skills/skick/"], "user_paths": ["~/.codeium/windsurf/skills/skick/"]},
+    "agents": {"project_paths": [".agents/skills/skick/"], "user_paths": ["~/.agents/skills/skick/"]},
 }
 
 

@@ -19,6 +19,7 @@ from runtime.capabilities import discover_capabilities, load_declared_capabiliti
 
 
 MARKERS = {
+    "antigravity": [".agents", ".gemini"],
     "claude-code": [".claude"],
     "cursor": [".cursor"],
     "codex": [".codex"],
@@ -37,6 +38,7 @@ MARKERS = {
 }
 
 EXECUTABLES = {
+    "antigravity": ["antigravity", "agy"],
     "codex": ["codex"],
     "claude-code": ["claude"],
     "cursor": ["cursor"],
@@ -47,6 +49,8 @@ EXECUTABLES = {
     "cline": ["cline"],
     "roo-code": ["roo"],
     "goose": ["goose"],
+    "windsurf": ["windsurf"],
+    "trae": ["trae"],
 }
 
 

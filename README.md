@@ -228,19 +228,23 @@ Detailed compatibility and setup guides:
 
 ---
 
-## Benchmarks
+## Benchmarks and Verification
 
-Benchmarking adheres to strict isolation rules:
+Benchmarking and validation adhere to strict isolation rules:
 - Static code validation is never reported as model capability improvements.
 - Local evaluations compare deterministic routing and schema compliance without paid external API requirements.
-- Historical benchmark runs are preserved under `artifacts/`.
 
-Run local deterministic evaluation suites:
+Run the test suite and diagnostics:
 
 ```bash
-python scripts/run_local_evals.py evals/runtime-routing-evals.json --output artifacts/routing.json
-python scripts/run_local_evals.py evals/claim-honesty-evals.json --output artifacts/claims.json
-python scripts/run_local_evals.py evals/multilingual-routing-evals.json --output artifacts/multilingual.json
+# Run complete test suite (112 tests covering routing, security, distributed systems, modern web, harnesses)
+python -m unittest discover -s tests -p "test_*.py" -v
+
+# Run system health diagnostics
+python scripts/skick_doctor.py --json
+
+# Verify runtime engine status
+python scripts/skick_runtime.py status --json
 ```
 
 ---
@@ -257,23 +261,6 @@ References:
 - [`SECURITY.md`](SECURITY.md)
 - [`docs/SECURITY_THREAT_MODEL.md`](docs/SECURITY_THREAT_MODEL.md)
 - [`core/untrusted-content-boundary.md`](core/untrusted-content-boundary.md)
-
----
-
-## Validation and CI proof layers
-
-To verify the integrity and test suite locally:
-
-```bash
-# Run complete test suite (66 tests covering routing, security, distributed systems, modern web, harnesses)
-python -m unittest discover -s tests -p "test_*.py" -v
-
-# Run system health diagnostics
-python scripts/skick_doctor.py --json
-
-# Verify runtime engine status
-python scripts/skick_runtime.py status --json
-```
 
 ---
 
