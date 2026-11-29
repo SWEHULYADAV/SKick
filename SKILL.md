@@ -46,7 +46,7 @@ Load only what the active task requires from `core/`:
 - **Temporal Freshness & 30-Day Recency Research (last30days):** [core/temporal-freshness-research.md](core/temporal-freshness-research.md)
 - **TypeScript Wizardry & Spec-Driven Engineering (Matt Pocock):** [core/typescript-and-spec-engineering.md](core/typescript-and-spec-engineering.md)
 - **Intent & Prompt Enhancement:** [core/semantic-intent-resolution.md](core/semantic-intent-resolution.md), [core/prompt-enhancement.md](core/prompt-enhancement.md)
-- **Research & Discovery:** [core/research-core.md](core/research-core.md), [docs/MULTICHANNEL_RESEARCH_PLAYBOOK.md](docs/MULTICHANNEL_RESEARCH_PLAYBOOK.md)
+- **Research & Discovery:** [core/research-core.md](core/research-core.md), [core/deep-and-lateral-research.md](core/deep-and-lateral-research.md), [docs/MULTICHANNEL_RESEARCH_PLAYBOOK.md](docs/MULTICHANNEL_RESEARCH_PLAYBOOK.md)
 - **Architecture & System Design:** [core/system-design-and-architecture.md](core/system-design-and-architecture.md), [core/owner-engineering-profile.md](core/owner-engineering-profile.md), [docs/ENGINEERING_REFERENCE_ADAPTATIONS.md](docs/ENGINEERING_REFERENCE_ADAPTATIONS.md)
 - **Review, Testing & Simplification:** [core/verified-review-and-simplification.md](core/verified-review-and-simplification.md), [core/code-integration.md](core/code-integration.md)
 - **Performance & Reliability:** [core/performance-and-reliability.md](core/performance-and-reliability.md)

@@ -74,7 +74,7 @@ REPORT + VERIFIED SUMMARY
 ### Directory Structure
 
 - `SKILL.md` — Core declarative entrypoint and progressive-loading index (~130 lines).
-- `core/` — Canonical engineering, security, modern web, and research methodologies (35 focused modular engines).
+- `core/` — Canonical engineering, security, modern web, and research methodologies (36 focused modular engines).
 - `runtime/` — Streamlined Python engine for intent signals, capability probing, and prompt enhancement.
 - `scripts/` — CLI tools for setup and diagnostics (`install_skick.py`, `skick_doctor.py`, `skick_runtime.py`).
 - `adapters/` — Unified setup guide and universal prompt for all major AI coding platforms and modern harnesses (Claude Code, Cursor, Codex, Pi, DeepSeek, OpenHands, Qoder).
@@ -137,6 +137,7 @@ Rather than stuffing thousands of instructions into an LLM context window:
    - **Local Multimedia & FFmpeg (kajisho5):** `core/media-and-ffmpeg-engine.md`
    - **Enterprise AI Code Review (Alibaba):** `core/code-review-engine.md`
    - **30-Day Freshness Verification (last30days):** `core/temporal-freshness-research.md`
+   - **Deep, Lateral & Precision Web Research:** `core/deep-and-lateral-research.md`
    - **TypeScript Mastery & Spec Interrogation (Matt Pocock):** `core/typescript-and-spec-engineering.md`
    - **Reverse Engineering (REA):** `core/reverse-engineering.md`
    - **Autonomous Ratchet Loop (Karpathy):** `core/autonomous-ratchet.md`

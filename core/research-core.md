@@ -30,59 +30,57 @@ Classify the work into relevant categories only: direct technical question; bug/
 Understand the real outcome and consequence. Resolve discoverable ambiguity from project/source context before asking the user.
 
 ### BUDGET
-For extended work load `resource-budgeting.md`. Reserve capacity for verification, contradictions, tests, and final synthesis.
+Reserve tool and token capacity for verification, contradictions, tests, and final synthesis. Stop when additional searching yields redundant conclusions.
 
 ### VERSION
-Resolve the version dimension that owns the claim: software tag, protocol revision, publication status, dataset vintage, filing/reporting period, trial/label status, market timestamp/venue, law effective date, patent family/status, model/runtime snapshot, or similar.
+Resolve the version dimension that owns the claim: software tag, protocol revision, publication status, dataset vintage, filing/reporting period, or model/runtime snapshot.
 
 ### MAP
-Map relevant actors, components, interfaces, data/control flow, trust boundaries, definitions, jurisdictions, symbols, dependencies, incentives, and assumptions. For Deep/Exhaustive work load `research-evidence-lifecycle.md` and maintain a compact explored/partial/unexplored frontier plus claim ledger for load-bearing conclusions.
+Map relevant actors, components, interfaces, data/control flow, trust boundaries, definitions, symbols, dependencies, and assumptions. Maintain an explored/partial/unexplored frontier for load-bearing conclusions.
 
 ### ROUTE
-Use `research-source-router.md` to select source families that can prove/falsify the important claims. Do not equate preferred destination with actual runtime access.
+Select source families that can prove or falsify the load-bearing claims. Consult [docs/MULTICHANNEL_RESEARCH_PLAYBOOK.md](../docs/MULTICHANNEL_RESEARCH_PLAYBOOK.md) for the 17 source families inventory.
 
 ### MUTATE + LATERAL
-Use `query-mutation.md` and `coverage-and-lateral-search.md`. Expand terminology, old/new names, mechanisms, symptoms, implementation symbols, adjacent ecosystems, translations, competitors, historical terms, negative evidence, and source provenance.
+Apply [core/deep-and-lateral-research.md](deep-and-lateral-research.md). Expand terminology, old/new names, mechanisms, symptoms, implementation symbols, adjacent ecosystems, translations, and competitors.
 
 ### SEARCH
 Start with high-information discovery and direct owners of facts. Use community/catalog/search snippets only to find better evidence.
 
 ### COVER
-Once a high-value source/file/record is identified, read the full relevant unit and clue-bearing neighborhood. Inspect definitions, limitations, tests, footnotes, appendices, configs, examples, history, and cross-references that can change interpretation. Avoid indiscriminate whole-universe reading.
+Once a high-value source/file/record is identified, read the full relevant unit and clue-bearing neighborhood. Inspect definitions, limitations, tests, footnotes, appendices, configs, examples, history, and cross-references that can change interpretation.
 
 ### VERIFY
-Cross-check load-bearing claims with the evidence appropriate to the domain. Use `evidence-lineage.md` so repeated downstream copies do not masquerade as independent support.
+Cross-check load-bearing claims with domain-appropriate primary evidence. Trace lineage so repeated downstream copies do not masquerade as independent support.
 
 ### CHALLENGE
-Search for contradictions, alternate mechanisms, unsupported cases, revisions/retractions/amendments, failure modes, changed versions, platform differences, hidden definitions, and negative evidence.
+Search for contradictions, alternate mechanisms, unsupported cases, revisions, failure modes, and negative evidence.
 
 ### DUAL-LENS
-When a system can plausibly fail, be abused, bypassed, manipulated, evaded, attacked, or defended, load `offensive-defensive.md` even if the user did not explicitly say "security". Research both sides of the mechanism:
-- how the behavior/attack/failure becomes possible, including prerequisites, trust boundaries, primitives, alternate paths, bypasses and attacker/operator constraints;
-- how to prevent, detect, limit, contain, investigate, recover and safely validate against it.
-
-Apply this lens where relevant to web/API systems, auth, automation/scraping, reverse engineering, agents/MCPs, supply chain, browser/client boundaries, cloud/IAM, deployments, data pipelines, reliability and abuse/fraud surfaces. Do not force adversarial analysis onto tasks where it adds no material value. Governing safety/authorization still controls real-world execution.
+When a system can plausibly fail, be abused, bypassed, or attacked, research both sides:
+- Prerequisites, trust boundaries, primitives, alternate paths, and bypasses;
+- Prevention, detection, containment, and verified defensive validation.
 
 ### MECHANISM
-Use `mechanism-first-reasoning.md` when the task asks why, how, prevent, cure, fix, exploitability, reliability, or causation. Keep competing mechanisms until discriminating evidence exists. For adversarial questions, do not stop at either "how to attack" or "how to defend" when the other side is necessary to understand the mechanism and durable controls.
+Reason mechanism-first when the task asks why, how, prevent, fix, or causation. Keep competing mechanisms until discriminating evidence exists.
 
 ### LOCALIZE
-When a project/repository exists, inspect actual dependencies, configuration, source, tests, CI, runtime, deployment, custom patches, and abstractions. Local evidence constrains generic recommendations. For coding work, load `language-and-framework-intelligence.md` to resolve the actual language/framework/toolchain/version before using version-sensitive specialist guidance.
+When a project/repository exists, inspect actual dependencies, configuration, source, tests, CI, runtime, and abstractions. Local evidence constrains generic recommendations.
 
 ### PLAN
-For a new project/major redesign, load `project-planning-and-structure.md`. Research/context comes before architecture/UI/filesystem/implementation planning. For smaller changes, define the smallest coherent action and success criteria.
+Research and context come before architecture and code modifications. Define the smallest coherent action and testable success criteria.
 
 ### ACT
-For consequential option selection, load `decision-analysis.md` to separate evidence, assumptions, constraints, reversibility, and sensitivity. Implement/recommend the smallest correct action. Apply `action-safety-transactions.md` for consequential side effects.
+Separate evidence, assumptions, constraints, reversibility, and sensitivity. Implement the smallest correct action.
 
 ### TEST
 Use relevant engineering/browser/data/empirical verification. Compilation or one successful tool response is not semantic proof.
 
 ### FRONTIER
-Run `research-frontier.md` for Deep/Exhaustive work. Reopen only blind spots that could materially change conclusion/action.
+For Deep/Exhaustive work, reopen only blind spots that could materially change the conclusion.
 
 ### QUALITY + REPORT
-Run `output-quality-gate.md`; lead with the answer, evidence, uncertainty, and verified action rather than raw logs/private reasoning.
+Lead with the answer, evidence, uncertainty, and verified action rather than raw logs or unstructured notes.
 
 ## Depth
 - **QUICK**: direct primary/current source plus one useful validation when needed.
