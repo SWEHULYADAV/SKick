@@ -60,6 +60,18 @@ class CapabilityDiscoveryTests(unittest.TestCase):
         for name in ["browser_automation", "subagents", "approval_request", "secret_access", "mcp"]:
             self.assertEqual(snapshot.capabilities[name].state, CapabilityState.UNKNOWN, name)
 
+    def test_agent_harness_detection_for_pi_and_deepseek(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            (root / ".pi").mkdir()
+            (root / ".dsh").mkdir()
+            snapshot = discover_capabilities(root)
+            self.assertEqual(snapshot.capabilities["agent_harness"].state, CapabilityState.AVAILABLE)
+            evidence = " ".join(snapshot.capabilities["agent_harness"].evidence)
+            self.assertIn("Pi coding agent harness", evidence)
+            self.assertIn("DeepSeek harness", evidence)
+
+
 
 if __name__ == "__main__":
     unittest.main()

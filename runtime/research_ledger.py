@@ -15,6 +15,14 @@ class FindingKind(str, Enum):
     UNKNOWN = "unknown"
 
 
+class VerificationGate(str, Enum):
+    RUNTIME_VERIFIED = "runtime_verified"
+    SOURCE_VERIFIED = "source_verified"
+    DOCUMENTATION_VERIFIED = "doc_verified"
+    UNVERIFIED = "unverified"
+    DISPROVED = "disproved"
+
+
 CONFIDENCE_LEVELS = {"high", "medium", "low", "unresolved"}
 COVERAGE_STATES = {"unexplored", "partial", "covered", "blocked"}
 
@@ -34,6 +42,7 @@ def add_research_finding(
     freshness: str | None = None,
     confidence: str | None = None,
     contradictions: list[str] | None = None,
+    verification_gate: str | VerificationGate | None = None,
 ) -> str:
     if not question.strip() or not claim.strip():
         raise ResearchLedgerError("question and claim must be non-empty")
@@ -58,6 +67,23 @@ def add_research_finding(
     contradiction_list = list(contradictions or [])
     if finding_kind is FindingKind.FACT and confidence == "high" and contradiction_list:
         raise ResearchLedgerError("high-confidence FACT cannot retain unresolved contradictions")
+    gate_val = None
+    if verification_gate is not None:
+        try:
+            gate_val = verification_gate.value if isinstance(verification_gate, VerificationGate) else VerificationGate(verification_gate).value
+        except ValueError as exc:
+            raise ResearchLedgerError(f"unsupported verification gate: {verification_gate}") from exc
+    else:
+        if finding_kind is FindingKind.FACT:
+            if any(index[item].get("type") in {"runtime_observation", "live_platform_test"} for item in ids):
+                gate_val = VerificationGate.RUNTIME_VERIFIED.value
+            elif any(index[item].get("type") in {"source_code", "source_file"} for item in ids):
+                gate_val = VerificationGate.SOURCE_VERIFIED.value
+            else:
+                gate_val = VerificationGate.DOCUMENTATION_VERIFIED.value
+        else:
+            gate_val = VerificationGate.UNVERIFIED.value
+
     finding_id = f"rf-{uuid4().hex[:12]}"
     state.setdefault("research_findings", []).append({
         "id": finding_id,
@@ -69,6 +95,7 @@ def add_research_finding(
         "freshness": freshness,
         "confidence": confidence,
         "contradictions": contradiction_list,
+        "verification_gate": gate_val,
         "recorded_at": utc_now(),
     })
     state["updated_at"] = utc_now()

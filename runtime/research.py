@@ -69,6 +69,14 @@ SOFTWARE_DISCOVERY_CHANNELS: dict[str, tuple[str, str]] = {
     "benchmarks_artifacts": ("benchmark repositories reproducibility evaluation data", "failure cases benchmark exclusion datasets metrics"),
     "archives_non_english": ("archives old documentation international project mirrors", "renamed archived translations alternative ecosystems"),
     "standards_security": ("protocol specifications security advisories licenses", "abuse cases policy caveats deprecated protocols"),
+    "global_code_search": ("grep.app Sourcegraph Software Heritage global AST symbol search", "code usages implementations edge cases cross-repo symbols"),
+    "regional_ecosystems": ("Gitee CSDN Zhihu ModelScope Qiita Zenn Habr", "Chinese Japanese Russian technical articles repos implementations"),
+    "hidden_repositories": ("GitHub Gists abandoned projects experimental branches forks", "prototypes unmerged PRs scratchpad scripts niche experiments"),
+    "software_dependency_discovery": ("AlternativeTo Product Hunt Awesome Lists Libraries.io deps.dev", "reverse-dependency graph competitor alternatives software directories"),
+    "mobile_browser_ecosystem": ("Chrome Web Store Firefox Add-ons F-Droid public Android repos", "browser extensions mobile clients apk analysis permissions"),
+    "ai_academic_deep": ("OpenReview model leaderboards research lab repos university theses dissertations", "blind peer review comments ablations PhD research"),
+    "patent_industry_intel": ("Google Patents WIPO Espacenet USPTO engineering whitepapers postmortems", "patent claims prior art enterprise whitepapers design architectures"),
+    "cybersecurity_deep": ("MITRE ATT&CK CAPEC OWASP OSV public bug bounty reports", "exploit primitives attack chains vulnerability writeups defensive rules"),
 }
 
 

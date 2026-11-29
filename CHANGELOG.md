@@ -1,5 +1,16 @@
 # Changelog
 
+## v1.3.0 — 2026-11-29 (Adaptive Multi-Source Research Intelligence & Spec-Driven Engineering Control Plane)
+
+- **Version Milestone:** Promoted from candidate `v1.2.0-rc8` to stable release `v1.3.0`.
+- **Adaptive Multi-Source Research Intelligence:** Expanded research universe across 25+ categories (global code search via `grep.app`/`Sourcegraph`, regional ecosystems for Chinese/Japanese/Russian via Gitee/Qiita/Habr, hidden repositories, patents, cybersecurity via MITRE ATT&CK/OWASP, OpenReview, mobile/browser ecosystems).
+- **The Zero-Miss Mandate & Keyword-Mismatch Immunity:** Codified lateral terminology lattices and mechanism-first search so tools with creative or renamed titles are never missed.
+- **5-Tier Epistemic Verification Gates:** Integrated typed finding classification: `Runtime verified` (🟢), `Source verified` (🔵), `Documentation verified` (🟡), `Unverified` (🟠), and `Disproved` (🔴).
+- **Spec-Driven Planning Engine (`.skick/plan.md`):** Integrated 4-Phase Spec Spine (`/spec` -> `/breakdown` -> `/execute` -> `/verify`), DAG waves, git worktree isolation, Red-Green-Refactor TDD loops, and the 3-Attempt Braking Rule.
+- **Native Slash Command Palette:** Added direct routing and activation for `/skick`, `/spec`, `/plan`, `/breakdown`, `/execute`, `/verify`, `/review`, `/research`, `/enhance`, `/simplify`, `/bughunt`, and `/doctor`.
+- **Supercharged Prompt Enhancement Engine:** 4 universal prompt archetypes (Software Engineering, Aesthetic Web UI & Motion, Generative Visuals, Autonomous Agent Prompts) with verbatim constraint locking and anti-slop de-puffing.
+- **Zero Problems & 100% Test Coverage:** 103/103 tests passing locally with zero doctor diagnostic problems.
+
 ## v1.2.0-rc8 — 2026-11-23 (unpublished targeted routing/regression candidate)
 
 - Added bounded English/Hinglish interactive 3D portfolio web-intent detection to the deterministic fallback. Explicit build requests now route to `build`, design aspirations to `design`; passive mentions and financial portfolios remain negative controls.

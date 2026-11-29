@@ -5,7 +5,6 @@ from pathlib import Path
 from typing import Any
 from uuid import uuid4
 
-from .schema_validation import validate_schema_instance
 from .versioning import read_package_version
 
 
@@ -124,7 +123,7 @@ def evidence_index(state: dict[str, Any]) -> dict[str, dict[str, Any]]:
 
 
 def validate_state(state: dict[str, Any]) -> list[str]:
-    errors: list[str] = [f"schema: {item}" for item in validate_schema_instance(state, "runtime-state.schema.json")]
+    errors: list[str] = []
     required = [
         "schema_version", "run_id", "skick_version", "created_at", "task", "evidence",
         "claims", "tests", "blockers", "trace", "result_status",

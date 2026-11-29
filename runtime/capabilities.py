@@ -197,6 +197,28 @@ def discover_capabilities(
         evidence=[container_evidence or "no reliable container marker observed; state left unknown"],
     )
 
+    harness_evidence = []
+    if shutil.which("pi") or (project / ".pi").is_dir():
+        harness_evidence.append("Pi coding agent harness (.pi) detected")
+    if shutil.which("dsh") or (project / ".dsh").is_dir():
+        harness_evidence.append("DeepSeek harness (dsh) detected")
+    if (project / ".openhands").is_dir():
+        harness_evidence.append("OpenHands agent harness detected")
+    if (project / ".claude").is_dir():
+        harness_evidence.append("Claude Code harness detected")
+
+    if harness_evidence:
+        capabilities["agent_harness"] = CapabilityRecord(
+            state=CapabilityState.AVAILABLE,
+            provider="agent_harness",
+            evidence=harness_evidence,
+        )
+    else:
+        capabilities["agent_harness"] = CapabilityRecord(
+            state=CapabilityState.UNKNOWN,
+            evidence=["no specific agent harness marker observed; generic environment assumed"],
+        )
+
     _merge_declared(capabilities, declared)
     return CapabilitySnapshot(
         project=str(project),

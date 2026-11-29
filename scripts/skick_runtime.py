@@ -78,6 +78,26 @@ def cmd_status(args: argparse.Namespace) -> int:
     return 0
 
 
+def cmd_classify(args: argparse.Namespace) -> int:
+    decision = classify_task(args.task, explicit_depth=args.depth)
+    payload = {
+        "activate": decision.activate,
+        "mode": decision.mode,
+        "depth": decision.depth,
+        "score": decision.score,
+        "reasons": decision.reasons,
+    }
+    if args.json:
+        print(json.dumps(payload, indent=2))
+    else:
+        print(f"Activate: {decision.activate}")
+        print(f"Mode:     {decision.mode}")
+        print(f"Depth:    {decision.depth}")
+        print(f"Score:    {decision.score}")
+        print("Reasons:  " + "; ".join(decision.reasons))
+    return 0
+
+
 def cmd_compile(args: argparse.Namespace) -> int:
     project = args.project.resolve()
     candidates = detect(project)
@@ -238,6 +258,12 @@ def build_parser() -> argparse.ArgumentParser:
     status.add_argument("--probe-network", action="store_true")
     status.add_argument("--json", action="store_true")
     status.set_defaults(func=cmd_status)
+
+    classify = sub.add_parser("classify", help="classify a task intent, mode, and depth")
+    classify.add_argument("--task", required=True)
+    classify.add_argument("--depth", choices=["quick", "standard", "deep", "exhaustive"])
+    classify.add_argument("--json", action="store_true")
+    classify.set_defaults(func=cmd_classify)
 
     compile_cmd = sub.add_parser("compile", help="classify a task and compile a module plan")
     compile_cmd.add_argument("--project", type=Path, default=Path.cwd())

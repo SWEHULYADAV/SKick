@@ -1,9 +1,7 @@
 #!/usr/bin/env python3
 """Detect likely AI coding-agent runtimes without pretending certainty.
 
-Outputs candidates from project markers and installed executables. This is a
-hinting tool only; installation must still use INSTALLATION_MANIFEST.json and
-runtime-specific verification.
+Outputs candidates from project markers and installed executables.
 """
 from __future__ import annotations
 
@@ -23,54 +21,32 @@ from runtime.capabilities import discover_capabilities, load_declared_capabiliti
 MARKERS = {
     "claude-code": [".claude"],
     "cursor": [".cursor"],
+    "codex": [".codex"],
+    "pi": [".pi"],
+    "deepseek": [".dsh"],
+    "openhands": [".openhands"],
     "opencode": [".opencode"],
-    "browsercode": [".bcode"],
-    "qwen": [".qwen"],
-    "kimi": [".kimi-code"],
-    "mimo": [".mimocode"],
-    "cline": [".cline"],
-    "roo-code": [".roo"],
+    "qoder": [".qoder"],
     "windsurf": [".windsurf"],
     "trae": [".trae"],
+    "cline": [".cline"],
+    "roo-code": [".roo"],
     "continue": [".continue"],
     "goose": [".goose"],
-    "kiro-cli": [".kiro"],
-    "junie": [".junie"],
-    "openhands": [".openhands"],
-    "devin": [".devin"],
-    "augment": [".augment"],
-    "kilo-code": [".kilocode"],
-    "qoder": [".qoder"],
-    "pi": [".pi"],
-    "mux": [".mux"],
-    "iflow-cli": [".iflow"],
-    "mcpjam": [".mcpjam"],
-    "zencoder": [".zencoder"],
-    "mistral": [".vibe"],
-    "grok": [".grok"],
-    "deepcode": [".deepcode"],
-    "zcode": [".zcode"],
     "gemini-cli": [".gemini"],
-    "factory-droid": [".factory"],
-    "crush": [".crush"],
 }
 
 EXECUTABLES = {
     "codex": ["codex"],
     "claude-code": ["claude"],
+    "cursor": ["cursor"],
+    "pi": ["pi"],
+    "deepseek": ["dsh"],
     "gemini-cli": ["gemini"],
     "opencode": ["opencode"],
-    "browsercode": ["bcode"],
-    "qwen": ["qwen", "qwen-code"],
-    "kimi": ["kimi", "kimi-code"],
     "cline": ["cline"],
     "roo-code": ["roo"],
     "goose": ["goose"],
-    "mistral": ["vibe"],
-    "devin": ["devin"],
-    "warp": ["warp"],
-    "factory-droid": ["droid"],
-    "crush": ["crush"],
 }
 
 
@@ -113,12 +89,10 @@ def main() -> int:
     elif args.capabilities:
         print(json.dumps(payload["capability_snapshot"], indent=2))
     elif not evidence:
-        print("No runtime could be inferred safely. Use the actual host name explicitly or the shared Agent Skills fallback only when supported.")
+        print("No runtime could be inferred safely from local markers. Generic environment assumed.")
     else:
         for runtime, reasons in sorted(evidence.items()):
             print(f"{runtime}: " + "; ".join(reasons))
-        if len(evidence) > 1:
-            print("Multiple candidates found; do not auto-install until the active host is known.")
     return 0
 
 

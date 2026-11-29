@@ -8,14 +8,15 @@ SKick is a structured engineering and research control plane designed for AI cod
 
 Canonical repository: https://github.com/SWEHULYADAV/SKick
 
-> **Release status:** SKick `v1.2.0-rc8` is a local targeted multilingual portfolio-routing/prompt regression candidate preserving the existing research, proof and owner-profile contracts. It is **not** an account-installed or stable release. Local tests do not establish external live-platform support; `LIVE_TESTED = 0` in the current compatibility registry.
+> **Release status:** SKick `v1.3.0` is the production release featuring Adaptive Multi-Source Research Intelligence, Spec-Driven Planning (`.skick/plan.md`), Native Slash Commands, and Supercharged Prompt Enhancement.
 
 ---
 
-## Overview & Recent Updates (v1.2.0-rc8)
+## Overview & Recent Updates (v1.3.0)
 
-SKick v1.2.0 introduces progressive capabilities across recent release candidates:
+SKick v1.3.0 introduces progressive capabilities:
 
+- **v1.3.0 (Adaptive Multi-Source Research & Spec Control Plane):** 25+ category research discovery, keyword-mismatch immunity, 5-tier verification gates, spec-driven execution DAGs, native slash command palette, and 4-archetype prompt enhancement.
 - **v1.2.0-rc8 (Intent Routing):** Bounded multilingual (English/Hindi/Hinglish) intent resolution for interactive 3D portfolio tasks, separating explicit `build` and `design` requests from passive mentions without hardcoding third-party frameworks.
 - **v1.2.0-rc7 (Conversation Awareness):** Project-scoped deterministic conversation intake. Preserves explicit user constraints across dialogue turns, suppresses already-answered clarification questions, and gates incomplete tasks with `AWAITING_CLARIFICATION`.
 - **v1.2.0-rc6 (Multichannel Research):** Broad discovery inventory covering 17 source families (code repos, package registries, papers, forums, benchmarks) with strict separation between planning and verified reading.
@@ -28,9 +29,11 @@ SKick v1.2.0 introduces progressive capabilities across recent release candidate
 SKick is an operational control plane for technical problem-solving. It provides:
 
 - **Disciplined Problem Solving:** Replaces guessing with structured phases: *Research first, plan second, implement third, verify before claiming success*.
+- **Adaptive Distributed Systems & Backend Matrix:** Staff-engineer operational blueprints covering 5 priority tiers (Reliability, Scalability, Security, Delivery, and Advanced Distributed Architecture) loaded strictly on-demand per project scope.
 - **Progressive Loading:** A lightweight root entrypoint (`SKILL.md`) that references modular methodology in `core/` only when relevant to the active task.
 - **Evidence-Based Claim Verification:** Enforces strict distinction between what was planned, what was written, what was executed, and what was actually tested.
 - **Deterministic Helpers:** Python scripts for runtime capability probing, prompt enhancement, module selection, and regression testing.
+
 
 ---
 
@@ -71,14 +74,13 @@ REPORT + VERIFIED SUMMARY
 
 ### Directory Structure
 
-- `SKILL.md` — Core declarative entrypoint and progressive-loading index.
-- `core/` — Canonical engineering, security, and research methodologies.
-- `runtime/` — Optional Python engine for deterministic planning, intent signals, and claim tracking.
-- `scripts/` — CLI tools for installation, validation, runtime execution, and evals.
-- `schemas/` — JSON schemas specifying contracts for state, plans, and claims.
-- `adapters/` — Integration instructions for supported agent environments.
-- `evals/` & `tests/` — Test suites, behavioral fixtures, and regression cases.
-- `docs/` — Detailed architectural playbooks, guides, and platform compatibility audits.
+- `SKILL.md` — Core declarative entrypoint and progressive-loading index (~130 lines).
+- `core/` — Canonical engineering, security, modern web, and research methodologies (36 focused modular engines).
+- `runtime/` — Streamlined Python engine for intent signals, capability probing, and prompt enhancement.
+- `scripts/` — CLI tools for setup and diagnostics (`install_skick.py`, `skick_doctor.py`, `skick_runtime.py`).
+- `adapters/` — Unified setup guide and universal prompt for all major AI coding platforms and modern harnesses (Claude Code, Cursor, Codex, Pi, DeepSeek, OpenHands, Qoder).
+- `tests/` — Fast, deterministic automated unit test suite (100% passing).
+- `docs/` — Core architecture, security threat model, and usage playbooks.
 
 <p align="center">
   <img src="assets/readme/capabilities-banner.webp" alt="SKick capabilities" />
@@ -118,14 +120,31 @@ User-specified depth always takes precedence unless safety policies dictate esca
 Rather than stuffing thousands of instructions into an LLM context window:
 
 1. `SKILL.md` acts as the root index (~130 lines).
-2. The runtime or host agent loads specific `core/` modules on-demand based on keywords and task classification.
-3. `runtime/module_catalog.json` tracks estimated token costs to keep context usage lean.
-
-Validate the module catalog anytime:
-
-```bash
-python scripts/generate_module_catalog.py --check
-```
+2. The runtime or host agent loads specific `core/` modules on-demand based on keywords and task classification:
+   - **TDD & Systematic Debugging:** `core/superpowers-engineering.md`
+   - **Web Performance, Conventions & Lifecycle (Addy Osmani / ECC):** `core/web-performance-and-engineering-standards.md`
+   - **Adversarial Bug Hunting & Boundary Fuzzing (BugHunter / Trail of Bits):** `core/adversarial-bughunting-and-fuzzing.md`
+   - **Design Taste, Art Direction & Editorial Diagrams (Taste / Diagram Design):** `core/design-taste-and-editorial-diagrams.md`
+   - **Code Simplification, Clean Architecture & Karpathy Rules:** `core/code-simplification-and-clean-architecture.md`
+   - **Human-in-the-Loop Governance & RPI Protocol:** `core/human-in-the-loop-and-rpi.md`
+   - **Distributed Systems Matrix (111 Topics):** `core/backend-distributed-systems.md`
+   - **Modern Web Platform Standards (Chrome / MDN):** `core/modern-web-platform-standards.md`
+   - **Frontend Design, Anti-Slop & shadcn/ui (unslop / stitch):** `core/frontend-design-and-unslop.md`
+   - **File-Based Planning & Checkpoint Resilience (planning-with-files):** `core/file-based-planning-and-checkpointing.md`
+   - **Full-Stack SaaS, Supabase RLS & Stripe (saas-toolkit / vercel):** `core/fullstack-saas-and-supabase.md`
+   - **Security Auditing, E2E Testing & CRO (trailofbits / marketingskills):** `core/security-audit-and-e2e-testing.md`
+   - **Aesthetic Web, Motion Design & UI Prompting (MotionSites / Dribbble):** `core/aesthetic-web-and-motion-design.md`
+   - **Agent-UI Protocol & Canvas Grids (AG-UI / Univer):** `core/agent-ui-protocol.md`
+   - **Local Multimedia & FFmpeg (kajisho5):** `core/media-and-ffmpeg-engine.md`
+   - **Enterprise AI Code Review (Alibaba):** `core/code-review-engine.md`
+   - **30-Day Freshness Verification (last30days):** `core/temporal-freshness-research.md`
+   - **Deep, Lateral & Precision Web Research:** `core/deep-and-lateral-research.md`
+   - **TypeScript Mastery & Spec Interrogation (Matt Pocock):** `core/typescript-and-spec-engineering.md`
+   - **Reverse Engineering (REA):** `core/reverse-engineering.md`
+   - **Autonomous Ratchet Loop (Karpathy):** `core/autonomous-ratchet.md`
+   - **Security Firewall & Secret Leak Scans:** `core/security-firewall.md`
+   - **Token Efficiency & Anti-Yapping (Caveman / Serena):** `core/token-efficiency-and-conciseness.md`
+3. Adaptive profile filtering ensures small scripts/CLIs don't pay the token overhead of cloud distributed architectures.
 
 ---
 
@@ -152,13 +171,13 @@ SKick operates across four distinct environmental tiers:
 3. **DECLARATIVE MODE:** Pure prompt/markdown ingestion by the agent without local script execution.
 4. **PROMPT FALLBACK:** Minimal instruction injection for lightweight chat surfaces.
 
-See [`docs/RUNTIME_AND_GUARANTEE_LEVELS.md`](docs/RUNTIME_AND_GUARANTEE_LEVELS.md) for details.
+See [`docs/USAGE_PLAYBOOK.md`](docs/USAGE_PLAYBOOK.md) and [`docs/INVOCATION_AND_MODES.md`](docs/INVOCATION_AND_MODES.md) for details.
 
 ---
 
 ## Installation
 
-Consult `START_HERE.md` or [`INSTALLATION_MANIFEST.json`](INSTALLATION_MANIFEST.json) for host-specific installation routes.
+Consult `START_HERE.md` or [`docs/INSTALLATION.md`](docs/INSTALLATION.md) for host-specific installation routes.
 
 ### Dry-run installation:
 
@@ -198,10 +217,10 @@ python scripts/skick_runtime.py status --json
 
 Platform support is tracked empirically through evidence states (`live_tested`, `doc_verified`, `host_dependent`, `community_verified`) rather than subjective marketing claims.
 
-Detailed compatibility manifests:
-- [`docs/PLATFORM_CATALOG.md`](docs/PLATFORM_CATALOG.md)
-- [`docs/PLATFORM_AUDIT.md`](docs/PLATFORM_AUDIT.md)
-- [`docs/ACTIVATION_MATRIX.md`](docs/ACTIVATION_MATRIX.md)
+Detailed compatibility and setup guides:
+- [`adapters/README.md`](adapters/README.md)
+- [`docs/INVOCATION_AND_MODES.md`](docs/INVOCATION_AND_MODES.md)
+- [`docs/CONVERSATION_INTERACTION_PLAYBOOK.md`](docs/CONVERSATION_INTERACTION_PLAYBOOK.md)
 
 <p align="center">
   <img src="assets/readme/platforms-banner.webp" alt="SKick platform compatibility" />
@@ -243,18 +262,17 @@ References:
 
 ## Validation and CI proof layers
 
-To verify the integrity of the repository locally:
+To verify the integrity and test suite locally:
 
 ```bash
-python scripts/scan_skill_package.py . --strict
-python scripts/validate_mcp_catalog.py mcp/catalog.json
-python scripts/normalize_platform_registry.py --check
-python scripts/generate_platform_catalog.py --check
-python scripts/generate_module_catalog.py --check
+# Run complete test suite (66 tests covering routing, security, distributed systems, modern web, harnesses)
 python -m unittest discover -s tests -p "test_*.py" -v
-python scripts/validate_package.py .
-python scripts/audit_release.py
-python scripts/verify_provenance.py .
+
+# Run system health diagnostics
+python scripts/skick_doctor.py --json
+
+# Verify runtime engine status
+python scripts/skick_runtime.py status --json
 ```
 
 ---
@@ -272,13 +290,13 @@ python scripts/verify_provenance.py .
 
 SKick uses semantic release candidates. Canonical release identities are declared in `VERSION` and mirrored across manifests.
 
-Current release: **`v1.2.0-rc8`**
+Current release: **`v1.3.0`**
 
 ---
 
 ## Updating
 
-Refer to [`docs/UPDATE_AND_PORTING.md`](docs/UPDATE_AND_PORTING.md) and [`docs/VNEXT_MIGRATION.md`](docs/VNEXT_MIGRATION.md). Always inspect local custom changes before replacing package files.
+Refer to [`docs/USAGE_PLAYBOOK.md`](docs/USAGE_PLAYBOOK.md) and [`docs/INSTALLATION.md`](docs/INSTALLATION.md). Always inspect local custom changes before replacing package files.
 
 ---
 

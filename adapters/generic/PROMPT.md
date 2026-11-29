@@ -1,4 +1,4 @@
-# SKick v1.2.0-rc8 — Generic Fallback
+# SKick v1.3.0 — Generic Fallback
 
 Use the canonical files in `core/` when the host can read them. Keep this fallback compact; do not fork the full methodology into a model-specific prompt.
 
