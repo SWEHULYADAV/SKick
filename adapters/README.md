@@ -17,7 +17,11 @@ The core prompt is located at [`generic/PROMPT.md`](generic/PROMPT.md).
 | **GitHub Copilot** | `.github/copilot-instructions.md` | Save `generic/PROMPT.md` as `.github/copilot-instructions.md` in your repository. |
 | **Antigravity / Gemini CLI** | Skill / Rules | Add `SKILL.md` to your skill path or import the prompt into your configuration. |
 | **Windsurf / Codeium** | `.windsurfrules` | Paste the prompt into `.windsurfrules` in your workspace root. |
+| **Pi Harness (`pi-mono`)** | `.pi/skills/skick` / prompt | Save `generic/PROMPT.md` under `.pi/skills/skick/SKILL.md` or `.pi/prompts/skick.md`. |
+| **DeepSeek Harness (`dsh`)** | Plugin / System Prompt | Install via `dsh plugin add` or load `generic/PROMPT.md` in `~/.dsh/plugins/` or `dsh web`. |
+| **OpenHands / SWE-bench** | Microagent / Config | Save as `.openhands/microagents/skick.md` or pass via `--system-prompt`. |
 | **Aider / OpenCode / CLI Tools** | `--system-prompt` / config | Pass `generic/PROMPT.md` via system prompt parameter or config file. |
+
 
 ---
 
