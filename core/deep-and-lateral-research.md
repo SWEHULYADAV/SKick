@@ -1,35 +1,48 @@
-# Deep, Lateral & Multi-Channel Web Research Engine
+# SKick — Adaptive Multi-Source Research Intelligence
 
-State-of-the-art methodology for web search, lateral discovery, deep investigation, and evidence verification. Eliminates search snippet hallucination, vendor echo chambers, stale documentation traps, and the **Keyword-Mismatch Trap**.
+The Research Engineering Control Plane for autonomous agents. Extends beyond passive search into recursive discovery, multilingual mutation, cross-domain synthesis, adversarial verification, and evidence-driven self-improvement.
 
 ---
 
-## 1. Prime Objective & The Keyword-Mismatch Immunity Mandate
+## 1. The 7 Core Pillars of Research Intelligence
+
+1. **Maximum Relevant Source Coverage:** Systematic evaluation across the 25+ software, academic, security, and ecosystem categories without reliance on any single search engine or vendor index.
+2. **Deep Contextual Reading (The Full Relevant Unit Invariant):** Absolute ban on the **Search Snippet Anti-Pattern** (never rely on 2-line search snippets). Full relevant code blocks, configuration parameters, footnotes, and issue discussions must be inspected.
+3. **Recursive & Multilingual Discovery:** Continuous traversal of cited references, dependency trees, maintainer commits, and cross-lingual terminology (English, Chinese, Japanese, Russian, German).
+4. **Cross-Domain Lateral Intelligence:** Solving domain problems using structural mechanisms from adjacent fields (e.g., applying digital forensics and multimedia retrieval to video copyright detection).
+5. **Adversarial Verification & Contradiction Pass:** Probing negative evidence, production failure cases, and defining the **Decision-Flip Probe** before finalizing recommendations.
+6. **Reproducible Experimentation:** Validating hypotheses through local test execution, micro-benchmarks, and empirical observation rather than passive documentation trust.
+7. **Evidence-Driven Self-Improvement (Research About Research):** Evaluating search provider gaps, query mutation recall, and stopping rule calibration via controlled regression checks.
+
+---
+
+## 2. Prime Objective & The Zero-Miss Mandate
 
 > **Core Objective:** Maximum research breadth + maximum relevant depth + minimum assumptions + verifiable evidence.
 > 
 > **The Zero-Miss Mandate:** No useful tool, repository, AI model, architectural technique, or production solution must **EVER** be missed simply because its name or project label does not match the literal keywords of the user's prompt.
 
-When agents query only literal user keywords, they fail to discover:
-- **Creative / Obscure Project Names:** (e.g., `ripgrep` for ultra-fast grep, `tokio` for async runtime, `ruff` for fast Python linting, `esbuild` for bundlers, `cva` for component variants).
-- **Renamed Lineages & Forks:** (e.g., `OpenTracing` $\rightarrow$ `OpenTelemetry`, `babel-core` $\rightarrow$ `@babel/core`, `gorilla/mux` $\rightarrow$ `chi`).
-- **Mechanism-Level Equivalents:** Searching for `"eBPF XDP zero-copy packet filter"` instead of high-level `"firewall"`.
-- **Cross-Ecosystem Analogues:** Inspecting how other languages solve the exact structural problem (Go channels $\leftrightarrow$ Rust tokio $\leftrightarrow$ Erlang OTP supervisor trees).
+### Breaking the Keyword-Mismatch Trap
+When agents query only literal user keywords, they miss:
+- **Creative / Obscure Project Names:** `ripgrep` (grep), `tokio` (async), `ruff` (linter), `esbuild` (bundler), `cva` (UI variants).
+- **Renamed Lineages & Forks:** `OpenTracing` $\rightarrow$ `OpenTelemetry`, `babel-core` $\rightarrow$ `@babel/core`, `gorilla/mux` $\rightarrow$ `chi`.
+- **Mechanism-Level Equivalents:** Searching `"eBPF XDP zero-copy packet filter"` instead of high-level `"firewall"`.
+- **Cross-Ecosystem Analogues:** Go `sync.Pool` $\leftrightarrow$ Rust `tokio` $\leftrightarrow$ Erlang `OTP GenServer` $\leftrightarrow$ Java `Virtual Threads`.
 
 ---
 
-## 2. Search Query Archetypes & Precision Mechanics
+## 3. Search Query Archetypes & Precision Mechanics
 
-Modern search engines prioritize SEO content farms over authoritative engineering sources. Enforce strict query mechanics:
+Modern search engines prioritize SEO content farms over authoritative sources. SKick enforces strict query mechanics:
 
 1. **Exact Symbol / Trace Search:**
-   - Use double quotes for exact compiler panics, error codes, or function names:
+   - Double quotes for exact compiler panics, error codes, or function names:
      `"fatal error: concurrent map writes"` `site:github.com`
 2. **Mechanism-First Search:**
-   - Search the underlying kernel, protocol, or architectural primitive rather than high-level brand names:
+   - Search the underlying kernel, protocol, or architectural primitive:
      `"eBPF XDP packet drop zero copy"` rather than just `"fast networking"`.
 3. **Negative Operator Search:**
-   - Exclude low-signal content mills, auto-generated scraper blogs, and beginner tutorials:
+   - Exclude low-signal content mills and beginner tutorial scrapers:
      `query -site:medium.com -site:geeksforgeeks.org -site:w3schools.com`
 4. **Primary Forge & Specification Scoping:**
    - Scope queries to authoritative documentation and code forges:
@@ -39,104 +52,151 @@ Modern search engines prioritize SEO content farms over authoritative engineerin
 
 ---
 
-## 3. Lateral Research & Name-Drift & Fork Trap
+## 4. Lateral Research & The Name-Drift & Fork Trap
 
 A straight query only reveals what is already known. Lateral research uncovers renamed concepts, adjacent solutions, and upstream root causes.
 
 ### A. The Name-Drift & Fork Trap
 Software projects frequently rename, deprecate, split, or fork. Always traverse the naming lineage:
 - Predecessor names $\rightarrow$ Canonical current name $\rightarrow$ Community forks.
-- *Examples:* `babel-core` $\rightarrow$ `@babel/core`, `OpenTracing` $\rightarrow$ `OpenTelemetry`, `gorilla/mux` $\rightarrow$ `chi`.
 
 ### B. Cross-Ecosystem Lateral Analogues
-When solving complex concurrency, caching, or distributed data problems:
-- Inspect how other mature engineering ecosystems solve the exact same structural challenge:
-  - Go (`sync.Pool` / channels) $\leftrightarrow$ Rust (`crossbeam` / `tokio`) $\leftrightarrow$ Erlang/Elixir (`OTP / GenServer`) $\leftrightarrow$ Java (`Netty / Virtual Threads`).
+When solving complex concurrency, caching, or distributed data problems, inspect how other mature engineering ecosystems solve the exact same structural challenge.
 
 ### C. Upstream / Downstream Lineage Traversal
-- If an unexplained bug appears in a framework (e.g., Next.js, Django, FastAPI), do not stop at the framework's docs.
+- If an unexplained bug appears in a framework, do not stop at the framework's docs.
 - Trace upstream to the underlying runtime engine (React core, Python ASGI/uvicorn, Node.js V8/libuv, Linux syscalls).
 
 ---
 
-## 4. The Comprehensive 17+ Channel Discovery Matrix
+## 5. The Comprehensive 25+ Category Source Universe
 
-SKick systematically evaluates candidate channels across the complete software and technical universe:
-
-| Source Family | Primary Focus & Assets | Lateral & Discovery Tactics | Caveats & Anti-Patterns |
+| Research Category | Primary Focus & Target Sources | Lateral & Discovery Tactics | Caveats & Anti-Patterns |
 | :--- | :--- | :--- | :--- |
-| **GitHub** | Repositories, source code, issues, PRs, forks, releases, hidden gems | Symbol searches, fork trees, maintainer commits, linked discussions | Indexed search is non-exhaustive; verify canonical refs |
-| **GitLab / Bitbucket / Codeberg** | Alternative repositories, self-hosted forges, independent implementations | Mirror repos, community forks, enterprise-friendly ports | Lesser SEO ranking does not mean lower code quality |
-| **Hugging Face** | AI models, datasets, Spaces demos, model weights, task tags | Architecture variants (e.g. GGUF quants), analogous model families | Model card claims require independent evaluation |
-| **Kaggle / OpenML / Zenodo** | Datasets, notebooks, competition winning solutions, benchmarks | Notebook data pipelines, ablation studies, feature engineering | Check license, data leakage, and train/test splits |
-| **Search Engines (Google, Bing)** | Direct indexing, `site:` filters, exact phrase matching | Negative filtering (`-site:`), mechanism search, temporal filters | Rankings and SEO snippets are discovery leads, not facts |
-| **Reddit & Hacker News** | Community experiences, real-world complaints, postmortems | Subreddits (r/programming, r/webdev), "why we left X" threads | Practitioner opinions require technical verification |
-| **Technical Forums & Discourse** | Undocumented workarounds, framework edge-case discussions | Core maintainer replies, beta test threads, migration caveats | Workarounds may predate newer canonical APIs |
-| **Stack Overflow / Stack Exchange** | Exact error traces, compiler panics, specific failure symptoms | Linked duplicate questions, alternative answers, version diffs | Accepted answers can be obsolete for modern framework versions |
-| **Research Papers (arXiv, Scholar)** | Foundational algorithms, formal proofs, benchmarks, ablations | Citation snowballing (forward/backward), negative results | Preprints need validation; claims may lack production code |
-| **Official Documentation & Standards** | Primary APIs, SDKs, RFCs (IETF), W3C/WHATWG, MDN Web Docs | Deprecation notices, parameter footnotes, configuration limits | Vendor docs often omit edge cases or third-party conflicts |
-| **Engineering Blogs & Postmortems** | Deep production postmortems, maintainer implementation notes | Company engineering blogs (Netflix, Uber, Discord, Cloudflare) | Distinguish objective postmortems from vendor marketing |
-| **Technical Newsletters & Podcasts** | Curated tooling, emerging open-source releases, deep interviews | Audio transcripts, speaker demo links, issue archives | Verify current project activity and license health |
-| **YouTube & Conference Talks** | Architectural talks (Strange Loop, FOSDEM, GopherCon), demos | Video timestamps, speaker slides, linked GitHub repos | Video titles can be promotional; inspect demo code |
-| **Technical Books & O'Reilly** | Fundamental distributed systems, kernel internals, clean code | Bibliographies, historical patterns, foundational theorems | Verify applicability against modern runtime versions |
-| **Web Archives (Wayback Machine)** | Discontinued, archived, or rebranded projects | Predecessor documentation, removed features, original rationale | Historical data must not be assumed valid today |
-| **Benchmark Platforms & Sweeps** | Independent speed, throughput, memory, and accuracy comparisons | Reproducible test harnesses, CI runners, benchmark suites | Hardware specs and workload parameters must be identical |
-| **Cybersecurity DBs (CVE, OSV, CISA)** | Known vulnerabilities, advisories, exploit vectors, patches | Affected version ranges, patch commit diffs, CWE patterns | Advisory descriptions require validation against project code |
-| **Registries (PyPI, npm, crates.io)** | Package dependencies, version release history, licenses | Transitive dependencies, alternative libraries, maintainer info | Supply-chain provenance and deprecation flags matter |
+| **Global Code Search** | `grep.app`, `Sourcegraph`, `Software Heritage` | Cross-repository AST symbol searches, real-world usage patterns | Index freshness varies; verify against canonical repos |
+| **Source Forges** | GitHub, GitLab, Bitbucket, Codeberg, SourceHut | Symbol searches, fork trees, maintainer commits, linked discussions | Indexed search is non-exhaustive; verify canonical refs |
+| **Chinese Tech Ecosystem** | Gitee, CSDN, Zhihu, ModelScope | Chinese terminology mutation, domestic framework ports | Requires native script keyword generation |
+| **Japanese Tech Ecosystem** | Qiita, Zenn | Japanese technical writeups, localized architectural guides | High signal on mobile, game-dev, and embedded tooling |
+| **Russian Tech Ecosystem** | Habr | Deep technical postmortems, low-level reverse engineering | High technical depth; verify version applicability |
+| **Hidden Repositories** | GitHub Gists, abandoned projects, experimental branches | Scratchpad prototypes, unmerged PR branches, niche PoCs | Often lack CI tests; code must be audited locally |
+| **Software Discovery** | AlternativeTo, Product Hunt, Awesome Lists | Competitor discovery, categorized ecosystem indexes | Curated lists can lag modern releases |
+| **Dependency Discovery** | Libraries.io, deps.dev, reverse-dependency graphs | Upstream dependency trees, downstream adoption metrics | Check transitive licenses and security health |
+| **Browser Extensions** | Chrome Web Store, Firefox Add-ons | Manifest v3 extensions, background service worker code | Verify manifest security and content script permissions |
+| **Mobile Applications** | F-Droid, public Android source repositories | Open-source APKs, permission configurations, native NDK code | Verify target SDK versions and architecture support |
+| **AI Ecosystem & Hubs** | Hugging Face, OpenReview, ModelScope, Lab Repos | Model weight variants (GGUF, AWQ), peer review comments | Benchmark claims require independent evaluation |
+| **Dataset & Notebook Hubs** | Kaggle, OpenML, Zenodo, HF Datasets | Competition winning pipelines, data ablation notebooks | Check license, data leakage, and train/test splits |
+| **Academic Intelligence** | arXiv, Google Scholar, University repos, PhD dissertations | Citation snowballing (forward/backward), negative results | Preprints need validation; claims may lack production code |
+| **Patent Intelligence** | Google Patents, WIPO, Espacenet, USPTO | Algorithmic prior art, formal claim specifications | Patent language is intentionally broad; inspect embodiment |
+| **Industry Intelligence** | Engineering whitepapers, company tech blogs (Netflix, Uber) | Architectural postmortems, scale bottlenecks, migrations | Distinguish objective engineering from vendor marketing |
+| **Developer Communities** | Reddit, Hacker News, Public Discord/Slack archives, Discourse | Practitioner field complaints, "why we left X" postmortems | Practitioner opinions require technical verification |
+| **Practitioner Q&A** | Stack Overflow, Stack Exchange, GitHub Discussions | Exact error traces, compiler panics, specific workarounds | Accepted answers can be obsolete for modern framework versions |
+| **Official Documentation** | First-party APIs, SDKs, RFCs (IETF), W3C/WHATWG, MDN Docs | Deprecation notices, parameter footnotes, configuration limits | Vendor docs often omit edge cases or third-party conflicts |
+| **Technical Newsletters & Talks**| Curated newsletters, YouTube talks (Strange Loop, FOSDEM) | Transcripts, speaker slides, linked GitHub demo repos | Video titles can be promotional; inspect demo code |
+| **Technical Books** | O'Reilly, MIT Press, academic monographs | Bibliographies, historical patterns, foundational theorems | Verify applicability against modern runtime versions |
+| **Web Archives** | Wayback Machine, archived docs, discontinued projects | Predecessor documentation, removed features, original rationale | Historical data must not be assumed valid today |
+| **Benchmark Platforms** | Independent speed, throughput, memory comparisons | Reproducible test harnesses, CI runners, benchmark suites | Hardware specs and workload parameters must be identical |
+| **Cybersecurity Intelligence** | MITRE ATT&CK, CAPEC, OWASP, OSV, CVE, public bug bounties | Exploit primitives, attack chains, patch commit diffs | Advisory descriptions require validation against project code |
+| **Government Research** | OSTI.gov, NASA open source, DARPA reports, public datasets | High-reliability algorithms, formal verification suites | Documentation can be dense; verify modern open-source port |
+| **Package Registries** | PyPI, npm, crates.io, Maven, NuGet, Go proxy | Release changelogs, deprecated flags, supply-chain health | Provenance and license compliance are mandatory |
 
 ---
 
-## 5. The 8 Operational Research Pillars
+## 6. Advanced Methodology Engine
 
 ```mermaid
 flowchart TD
-    A["User Task"] --> B["1. Direct Research (Exact Keywords)"]
-    A --> C["2. Lateral Research (Name-Drift & Terminology Lattice)"]
-    B --> D["3. Deep Reading (Full Relevant Unit Invariant)"]
-    C --> D
-    D --> E["4. Source-Code Verification (Actual Files & Tests)"]
-    E --> F["5. Latest Verification (30-Day Freshness & Commits)"]
-    F --> G["6. Cross-Verification (Lineage Deduplication)"]
-    G --> H["7. Adversarial Research (Contradiction Pass)"]
-    H --> I["8. Gap Analysis (Coverage Ledger & Saturation)"]
+    A["Raw Task"] --> B["Recursive Discovery (Forks, Authors, Deps)"]
+    A --> C["Multilingual Mutation (CN, JP, RU, DE)"]
+    A --> D["Cross-Domain Analogue Mapping"]
+    B --> E["Graph Intelligence (Connecting Repos, Papers, Patents)"]
+    C --> E
+    D --> E
+    E --> F["Full Relevant Unit Deep Reading"]
+    F --> G["Experimental Verification (Local Tests / Micro-benchmarks)"]
+    G --> H["Adversarial Contradiction Pass"]
+    H --> I["Gap Analysis & Saturation Stopping Rule"]
 ```
 
-### Pillar 1: Direct Research
-- Search using exact compiler panics, error codes, and explicit user requirements using double quotes:
-  `"fatal error: concurrent map writes"` `site:github.com`
+### A. Recursive Research
+- When an authoritative library, paper, or repository is found:
+  1. Recursively trace its cited upstream references and dependencies.
+  2. Inspect other repositories maintained by the same author/organization.
+  3. Inspect active community forks and rejected pull requests.
 
-### Pillar 2: Lateral Research & The Terminology Lattice
-- **Construct a Terminology Lattice:** Formulate technical mechanism keywords, alternative language analogues, predecessor names, and unusual repository names without keyword overlap.
+### B. Multilingual Research
+- Technical discoveries frequently originate outside English channels:
+  - Chinese: Generate technical search terms for Gitee, CSDN, and Zhihu.
+  - Japanese: Generate query variants for Qiita and Zenn.
+  - Russian: Query Habr for systems engineering, kernel, and reverse-engineering insights.
+  - German: Query European research and industrial automation archives.
 
-### Pillar 3: Deep Reading & The Full Relevant Unit Invariant
-- **The Search Snippet Anti-Pattern (Strictly Prohibited):** Never make an architectural decision, security claim, or library recommendation based on 2-line search snippets or README headers.
-- **Full Relevant Unit Coverage:** Open and inspect the complete relevant function, configuration block, footnote, or issue thread.
+### C. Research Graph Intelligence
+- Map explicit connections between entities:
+  - Repositories $\leftrightarrow$ Maintainers $\leftrightarrow$ Papers $\leftrightarrow$ Sponsoring Organizations $\leftrightarrow$ Downstream Consumers $\leftrightarrow$ Patents.
 
-### Pillar 4: Source-Code Verification
-- Do not trust documentation or marketing claims without inspecting the actual code forge:
-  - Verify exported function signatures and parameter types.
-  - Inspect `package.json` / `Cargo.toml` / `pyproject.toml` for hidden heavyweight dependencies.
-  - Check the test directory (`tests/`) to see if edge cases are actually tested.
+### D. Historical Intelligence
+- Examine deleted documentation, deprecated APIs, and git commit history to understand **why** an approach was abandoned.
+- Never repeat a failed architectural attempt that maintainers already tried and discarded.
 
-### Pillar 5: Latest Verification & 30-Day Recency
-- Bound fast-moving ecosystems (AI, cloud, JavaScript frameworks) to the last 30–90 days:
-  - Inspect latest git commits, release tags, and changelogs.
-  - Discard deprecated APIs and sunsetted features.
+### E. Cross-Domain Discovery
+- Reframe problems abstractly to discover solutions invented in other industries:
+  - Example: Large-scale video copyright deduplication $\rightarrow$ inspect audio perceptual hashing, forensic computer vision, and vector metric trees.
 
-### Pillar 6: Cross-Verification & Lineage Deduplication
-- Multiple blog posts echoing the same press release count as **one single claim**, not independent evidence.
-- Cross-verify across independent source families (e.g., official docs + real production postmortem + reproducible local test).
+### F. Unknown-Unknown Discovery
+- Before settling on an approach, explicitly formulate:
+  - *"What critical questions haven't been asked?"*
+  - *"What hidden assumptions might break this architecture at 10x scale?"*
 
-### Pillar 7: Adversarial Research & The Contradiction Pass
-- Actively run negative queries:
-  `"[Tool Name] known issues in production"`
-  `"[Tool Name] why we migrated away"`
-- Formulate the **Decision-Flip Probe:** *"What specific finding or limitation would immediately invalidate this solution?"*
+### G. Experimental Research
+- Documentation is a hypothesis; running code is proof.
+- When evaluating competing packages or concurrency patterns, execute a local micro-benchmark or reproduction test before recommending.
 
-### Pillar 8: Gap Analysis & Saturation Stopping Rule
-- Maintain an explicit internal execution ledger:
-  - Channels `SEARCHED`, `OPENED`, `READ_RELEVANT_UNIT`, `BLOCKED`, or `SKIPPED`.
-- **Saturation Stopping Contract:** Stop research only when:
-  1. All load-bearing claims are verified with `FACT` evidence.
-  2. Contradictions are documented and resolved in the Contradiction Pass.
-  3. **Three consecutive lateral query pivots return redundant data with zero net-new decision-changing facts.**
+---
+
+## 7. The 5-Tier Anti-Hallucination Research Gates
+
+Every load-bearing finding must be stamped with its verified epistemic tier:
+
+| Verification Gate | Icon | Criteria |
+| :--- | :---: | :--- |
+| **`Runtime verified`** | 🟢 | Executed in a real test/runtime environment; passing trace observed locally. |
+| **`Source verified`** | 🔵 | Actual implementation code, AST, or repository test suite inspected directly. |
+| **`Documentation verified`** | 🟡 | Verified in official first-party vendor documentation or formal RFC/W3C spec. |
+| **`Unverified`** | 🟠 | Observed in forum post, third-party blog, or social claim; lacks authoritative proof. |
+| **`Disproved`** | 🔴 | Empirical test or authoritative evidence proved the claim was false, broken, or deprecated. |
+
+---
+
+## 8. Measurable Parameters of Research Quality
+
+Research completeness is never an unsubstantiated agent assertion; it is audited against 9 measurable dimensions:
+
+1. **Research Breadth:** Count of distinct source categories systematically investigated (Target: $\ge 4$ distinct families for non-trivial tasks).
+2. **Research Depth:** Number of full relevant documents and source code units read.
+3. **Discovery Recall:** Percentage of known canonical solutions and relevant tools identified.
+4. **Discovery Precision:** Percentage of surfaced candidates that strictly satisfy user constraints.
+5. **Lateral Discovery:** Unique high-value tools or mechanisms found solely via terminology lattices and name-drift traversal.
+6. **Evidence Quality:** Ratio of `Runtime` and `Source` verified claims versus `Unverified` claims.
+7. **Practical Verification:** Observed local test executions confirming candidate viability.
+8. **Research Gaps:** Explicit accounting of blocked, unexplored, or rate-limited channels.
+9. **Efficiency:** High-signal discoveries produced per unit of token and tool cost.
+
+---
+
+## 9. Research About Research (Meta-Evaluation & Self-Improvement)
+
+To continuously elevate the engineering control plane, SKick evaluates its own research effectiveness:
+- **Provider Gap Auditing:** Which search providers or index tools missed critical repositories?
+- **Query Mutation Yield:** Which terminology mutations successfully bypassed the Keyword-Mismatch Trap?
+- **Premature Stopping Audit:** Did research halt before saturation was mathematically proven?
+- **Tooling & MCP Discovery:** Has a new MCP server, CLI, or domain API emerged that obsoletes a manual research step?
+- **Controlled A/B Regression Testing:** Run held-out discovery challenges comparing standard search against Adaptive Multi-Source Research Intelligence to measure net-new recall and precision deltas.
+
+---
+
+## 10. The Saturation Stopping Contract
+
+Stop research **only** when all 3 conditions are satisfied:
+1. Every load-bearing claim is supported by `Runtime`, `Source`, or `Documentation` verified evidence.
+2. Contradictions and edge-case limitations are resolved in the Contradiction Pass.
+3. **Saturation reached:** Three consecutive lateral query pivots across distinct source families return redundant data with zero net-new decision-changing facts.
