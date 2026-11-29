@@ -73,12 +73,12 @@ REPORT + VERIFIED SUMMARY
 
 ### Directory Structure
 
-- `SKILL.md` — Core declarative entrypoint and progressive-loading index.
-- `core/` — Canonical engineering, security, and research methodologies (12 focused modules).
+- `SKILL.md` — Core declarative entrypoint and progressive-loading index (~130 lines).
+- `core/` — Canonical engineering, security, modern web, and research methodologies (20 focused modular engines).
 - `runtime/` — Streamlined Python engine for intent signals, capability probing, and prompt enhancement.
 - `scripts/` — CLI tools for setup and diagnostics (`install_skick.py`, `skick_doctor.py`, `skick_runtime.py`).
-- `adapters/` — Unified setup guide and universal prompt for all major AI coding platforms.
-- `tests/` — Fast, automated unit test suite.
+- `adapters/` — Unified setup guide and universal prompt for all major AI coding platforms and modern harnesses (Claude Code, Cursor, Codex, Pi, DeepSeek, OpenHands, Qoder).
+- `tests/` — Fast, deterministic automated unit test suite (100% passing).
 - `docs/` — Core architecture, security threat model, and usage playbooks.
 
 <p align="center">
@@ -119,14 +119,15 @@ User-specified depth always takes precedence unless safety policies dictate esca
 Rather than stuffing thousands of instructions into an LLM context window:
 
 1. `SKILL.md` acts as the root index (~130 lines).
-2. The runtime or host agent loads specific `core/` modules on-demand based on keywords and task classification.
-3. `runtime/module_catalog.json` tracks estimated token costs to keep context usage lean.
-
-Validate the module catalog anytime:
-
-```bash
-python scripts/generate_module_catalog.py --check
-```
+2. The runtime or host agent loads specific `core/` modules on-demand based on keywords and task classification:
+   - **TDD & Systematic Debugging:** `core/superpowers-engineering.md`
+   - **Distributed Systems Matrix (111 Topics):** `core/backend-distributed-systems.md`
+   - **Modern Web Platform Standards (Chrome / MDN):** `core/modern-web-platform-standards.md`
+   - **Reverse Engineering (REA):** `core/reverse-engineering.md`
+   - **Autonomous Ratchet Loop (Karpathy):** `core/autonomous-ratchet.md`
+   - **Security Firewall & Secret Leak Scans:** `core/security-firewall.md`
+   - **Token Efficiency & Anti-Yapping (Caveman / Serena):** `core/token-efficiency-and-conciseness.md`
+3. Adaptive profile filtering ensures small scripts/CLIs don't pay the token overhead of cloud distributed architectures.
 
 ---
 
@@ -244,18 +245,17 @@ References:
 
 ## Validation and CI proof layers
 
-To verify the integrity of the repository locally:
+To verify the integrity and test suite locally:
 
 ```bash
-python scripts/scan_skill_package.py . --strict
-python scripts/validate_mcp_catalog.py mcp/catalog.json
-python scripts/normalize_platform_registry.py --check
-python scripts/generate_platform_catalog.py --check
-python scripts/generate_module_catalog.py --check
+# Run complete test suite (66 tests covering routing, security, distributed systems, modern web, harnesses)
 python -m unittest discover -s tests -p "test_*.py" -v
-python scripts/validate_package.py .
-python scripts/audit_release.py
-python scripts/verify_provenance.py .
+
+# Run system health diagnostics
+python scripts/skick_doctor.py --json
+
+# Verify runtime engine status
+python scripts/skick_runtime.py status --json
 ```
 
 ---

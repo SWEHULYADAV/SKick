@@ -93,6 +93,8 @@ Load only what the active task requires from `core/`:
 - **Autonomous Ratchet Optimization:** [core/autonomous-ratchet.md](core/autonomous-ratchet.md)
 - **Security & Action Firewall:** [core/security-firewall.md](core/security-firewall.md), [core/action-firewall.md](core/action-firewall.md), [core/untrusted-content-boundary.md](core/untrusted-content-boundary.md)
 - **Production UI/UX & Accessibility:** [core/production-ui-systems.md](core/production-ui-systems.md), [core/webapp-validation.md](core/webapp-validation.md)
+- **Modern Web Platform Standards (Google Chrome/MDN):** [core/modern-web-platform-standards.md](core/modern-web-platform-standards.md)
+
 - **Intent & Prompt Enhancement:** [core/semantic-intent-resolution.md](core/semantic-intent-resolution.md), [core/prompt-enhancement.md](core/prompt-enhancement.md)
 - **Research & Discovery:** [core/research-core.md](core/research-core.md)
 - **Architecture & System Design:** [core/system-design-and-architecture.md](core/system-design-and-architecture.md), [core/owner-engineering-profile.md](core/owner-engineering-profile.md)
