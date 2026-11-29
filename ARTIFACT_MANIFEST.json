@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "release": "1.2.0-rc8",
-  "generated_at": "2026-11-29T08:22:48.431242Z",
+  "generated_at": "2026-11-29T08:43:52.737767Z",
   "builder": {
     "tool": "scripts/build_provenance.py",
     "python": "3.15.2",
@@ -1585,11 +1585,6 @@
       "size": 22297
     },
     {
-      "path": "skill.zip",
-      "sha256": "09f9d5a39f2593074c89a069e0950fbcb31421bb320cb2085e536a66ad137683",
-      "size": 2408613
-    },
-    {
       "path": "SOURCES.md",
       "sha256": "9cc7a545e5aeaa8c5b42d8e0ccc14fadccbcd6e8dc02aa3341dc7c5273c9275d",
       "size": 34997
@@ -1631,8 +1626,8 @@
     },
     {
       "path": "tests/package-manifest.txt",
-      "sha256": "be93e227b7559e83c0fc6228d35860d2bc920c974b921a93c15052a96471ba33",
-      "size": 11230
+      "sha256": "fb52b7820b22ab757ae4bad746b7fba3fd69d3e4dae313b8126652d47887cfef",
+      "size": 11605
     },
     {
       "path": "tests/research-prompts.md",
