@@ -671,7 +671,7 @@
       "optional_capabilities": [],
       "required_provider": null,
       "project_policy": null,
-      "estimated_context_tokens": 2154,
+      "estimated_context_tokens": 2151,
       "estimate_method": "utf8_bytes_div_4"
     },
     {
@@ -1261,7 +1261,7 @@
       "optional_capabilities": [],
       "required_provider": null,
       "project_policy": null,
-      "estimated_context_tokens": 861,
+      "estimated_context_tokens": 865,
       "estimate_method": "utf8_bytes_div_4"
     }
   ]

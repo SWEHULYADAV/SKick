@@ -21,22 +21,22 @@ Runtime-specific syntaxes such as `/skick`, `@skick`, or a skill picker may be u
 
 ## The SKick Slash Command Palette
 
-SKick natively recognizes and supports fast slash commands across all supported AI coding environments (Claude Code, Cursor, Antigravity, OpenCode, Windsurf, TRAE, Gemini CLI, Codex):
+SKick natively recognizes and supports fast slash commands across all supported AI coding environments (Claude Code, Cursor, Antigravity, OpenCode, Windsurf, TRAE, Gemini CLI, Codex). To prevent collision with host platforms' native slash commands (such as Antigravity's native `/plan` or Claude Code's native `/review`), all SKick subcommands use the `/skick` namespace (`/skick <command>`, `/skick:<command>`, `/skick-<command>`, or `@skick <command>`):
 
 | Command | Lifecycle Phase | Action & Target Engine | Example Usage |
 | :--- | :--- | :--- | :--- |
 | `/skick` | **Control Plane** | Invokes SKick control plane, shows status and active methodology | `/skick` or `/skick status` |
-| `/spec` | **Phase 1: Spec** | Drafts formal RFC, architecture contract, non-goals, and threat model | `/spec Auth token refresh service` |
-| `/plan` | **Phase 2: Plan** | Creates or inspects `.skick/plan.md` execution DAG, waves, and checkpoints | `/plan Build dark mode landing page` |
-| `/breakdown` | **Phase 2: Plan** | Breaks down a feature into atomic 2–5 min TDD tickets | `/breakdown Stripe subscription webhooks` |
-| `/execute` | **Phase 3: Execute** | Runs next pending step using isolated TDD (Red-Green-Refactor) | `/execute` |
-| `/verify` | **Phase 4: Verify** | Executes full verification suite (unit tests, Playwright E2E, perf budgets) | `/verify` |
-| `/review` | **Quality Gate** | Performs Alibaba-grade static + semantic PR review and quality gate | `/review` or `/review HEAD~1` |
-| `/research` | **Research** | Executes deep multi-channel research across 17 source families with saturation stopping rule | `/research eBPF XDP zero-copy packet drop` |
-| `/enhance` | **Prompting** | Triggers prompt enhancement engine in `PROMPT-BUILDER` mode | `/enhance Fix the auth token refresh` |
-| `/simplify` | **Refactoring** | Refactors code for minimal complexity according to Karpathy & Clean Architecture principles | `/simplify src/services/order.ts` |
-| `/bughunt` | **Fuzzing** | Triggers Claude-BugHunter adversarial edge-case and race condition fuzzing | `/bughunt test concurrent session logins` |
-| `/doctor` | **Diagnostics** | Runs `skick_doctor.py` environment and installation integrity diagnosis | `/doctor` |
+| `/skick spec` (`/skick:spec`) | **Phase 1: Spec** | Drafts formal RFC, architecture contract, non-goals, and threat model | `/skick spec Auth token refresh service` |
+| `/skick plan` (`/skick:plan`) | **Phase 2: Plan** | Creates or inspects `.skick/plan.md` execution DAG, waves, and checkpoints | `/skick plan Build dark mode landing page` |
+| `/skick breakdown` | **Phase 2: Plan** | Breaks down a feature into atomic 2–5 min TDD tickets | `/skick breakdown Stripe subscription webhooks` |
+| `/skick execute` | **Phase 3: Execute** | Runs next pending step using isolated TDD (Red-Green-Refactor) | `/skick execute` |
+| `/skick verify` | **Phase 4: Verify** | Executes full verification suite (unit tests, Playwright E2E, perf budgets) | `/skick verify` |
+| `/skick review` (`/skick:review`) | **Quality Gate** | Performs Alibaba-grade static + semantic PR review and quality gate | `/skick review` or `/skick review HEAD~1` |
+| `/skick research` (`/skick:research`) | **Research** | Executes deep multi-channel research across 17 source families with saturation stopping rule | `/skick research eBPF XDP zero-copy packet drop` |
+| `/skick enhance` | **Prompting** | Triggers prompt enhancement engine in `PROMPT-BUILDER` mode | `/skick enhance Fix the auth token refresh` |
+| `/skick simplify` | **Refactoring** | Refactors code for minimal complexity according to Karpathy & Clean Architecture principles | `/skick simplify src/services/order.ts` |
+| `/skick bughunt` (`/skick:bughunt`) | **Fuzzing** | Triggers Claude-BugHunter adversarial edge-case and race condition fuzzing | `/skick bughunt test concurrent session logins` |
+| `/skick doctor` | **Diagnostics** | Runs `skick_doctor.py` environment and installation integrity diagnosis | `/skick doctor` |
 
 ## Automatic invocation
 
