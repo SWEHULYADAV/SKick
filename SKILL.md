@@ -86,13 +86,17 @@ Run adaptively:
 
 Load only what the active task requires from `core/`:
 
+- **Superpowers TDD & Systematic Debugging:** [core/superpowers-engineering.md](core/superpowers-engineering.md), [core/implementation-discipline.md](core/implementation-discipline.md)
+- **Reverse Engineering & Decompilation:** [core/reverse-engineering.md](core/reverse-engineering.md)
+- **Autonomous Ratchet Optimization:** [core/autonomous-ratchet.md](core/autonomous-ratchet.md)
+- **Security & Action Firewall:** [core/security-firewall.md](core/security-firewall.md), [core/action-firewall.md](core/action-firewall.md), [core/untrusted-content-boundary.md](core/untrusted-content-boundary.md)
+- **Production UI/UX & Accessibility:** [core/production-ui-systems.md](core/production-ui-systems.md), [core/webapp-validation.md](core/webapp-validation.md)
 - **Intent & Prompt Enhancement:** [core/semantic-intent-resolution.md](core/semantic-intent-resolution.md), [core/prompt-enhancement.md](core/prompt-enhancement.md)
 - **Research & Discovery:** [core/research-core.md](core/research-core.md)
 - **Architecture & System Design:** [core/system-design-and-architecture.md](core/system-design-and-architecture.md), [core/owner-engineering-profile.md](core/owner-engineering-profile.md)
-- **Coding & Implementation Discipline:** [core/implementation-discipline.md](core/implementation-discipline.md), [core/code-integration.md](core/code-integration.md)
-- **Review, Testing & Simplification:** [core/verified-review-and-simplification.md](core/verified-review-and-simplification.md), [core/webapp-validation.md](core/webapp-validation.md)
+- **Review, Testing & Simplification:** [core/verified-review-and-simplification.md](core/verified-review-and-simplification.md), [core/code-integration.md](core/code-integration.md)
 - **Performance & Reliability:** [core/performance-and-reliability.md](core/performance-and-reliability.md)
-- **Security & Safety Guardrails:** [core/action-firewall.md](core/action-firewall.md), [core/untrusted-content-boundary.md](core/untrusted-content-boundary.md)
 
 For host agent setup, consult [adapters/README.md](adapters/README.md) and [adapters/generic/PROMPT.md](adapters/generic/PROMPT.md).
+
 
