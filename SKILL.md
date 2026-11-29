@@ -91,6 +91,8 @@ Load only what the active task requires from `core/`:
 - **Token Efficiency & Curated Discovery:** [core/token-efficiency-and-conciseness.md](core/token-efficiency-and-conciseness.md)
 - **Backend, Distributed Systems & Reliability (Priorities 1–5):** [core/backend-distributed-systems.md](core/backend-distributed-systems.md)
 - **Superpowers TDD & Systematic Debugging:** [core/superpowers-engineering.md](core/superpowers-engineering.md), [core/implementation-discipline.md](core/implementation-discipline.md)
+- **Code Simplification, Clean Architecture & Karpathy Guidelines:** [core/code-simplification-and-clean-architecture.md](core/code-simplification-and-clean-architecture.md)
+- **Human-in-the-Loop Governance & RPI Protocol (HumanLayer):** [core/human-in-the-loop-and-rpi.md](core/human-in-the-loop-and-rpi.md)
 - **Reverse Engineering & Decompilation:** [core/reverse-engineering.md](core/reverse-engineering.md)
 - **Autonomous Ratchet Optimization:** [core/autonomous-ratchet.md](core/autonomous-ratchet.md)
 - **Security & Action Firewall:** [core/security-firewall.md](core/security-firewall.md), [core/action-firewall.md](core/action-firewall.md), [core/untrusted-content-boundary.md](core/untrusted-content-boundary.md)
