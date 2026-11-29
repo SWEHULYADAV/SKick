@@ -6,8 +6,8 @@
     "version": "1.3.0",
     "entrypoint": "SKILL.md",
     "bootstrap": "START_HERE.md",
-    "warnings": "docs/WARNINGS.md",
-    "ai_install_protocol": "docs/AI_INSTALL_PROTOCOL.md",
+    "warnings": "SECURITY.md",
+    "ai_install_protocol": "docs/INSTALLATION.md",
     "generic_fallback": "adapters/generic/PROMPT.md"
   },
   "installer_policy": {
@@ -43,7 +43,7 @@
         "Verify the active runtime discovers SKick after installation.",
         "Re-check current first-party documentation before scripting installation for a release-sensitive environment."
       ],
-      "adapter": "adapters/aider-desk/README.md",
+      "adapter": "adapters/README.md",
       "source": "https://github.com/vercel-labs/skills/blob/main/src/agents.ts",
       "legacy_status": "ECOSYSTEM_VERIFIED_RECHECK_FIRST_PARTY",
       "entity_type": "ide_or_cli_agent",
@@ -85,7 +85,7 @@
       "verification": [
         "Confirm which agent/harness actually runs the model, then verify SKick in that host."
       ],
-      "adapter": "adapters/model-provider/README.md",
+      "adapter": "adapters/README.md",
       "source": "https://agentskills.io/home",
       "legacy_status": "MODEL_PROVIDER_ROUTE_TO_HOST",
       "entity_type": "model_provider",
@@ -131,7 +131,7 @@
         "Run Amp native Skill listing/discovery and confirm SKick is present.",
         "Invoke a low-risk matching task and verify the complete Skill resources load."
       ],
-      "adapter": "adapters/amp/README.md",
+      "adapter": "adapters/README.md",
       "source": "https://ampcode.com/docs/customize/skills",
       "sources": [
         "https://ampcode.com/docs/customize/skills"
@@ -191,7 +191,7 @@
       "verification": [
         "Confirm SKick appears in the Antigravity skill inventory or is selected automatically for a matching low-risk prompt."
       ],
-      "adapter": "adapters/antigravity/README.md",
+      "adapter": "adapters/README.md",
       "source": "https://antigravity.google/docs/skills/",
       "legacy_status": "VERIFIED",
       "entity_type": "cli_agent",
@@ -248,7 +248,7 @@
       "verification": [
         "Run /skills and confirm the installed/flattened SKick command is visible before relying on it."
       ],
-      "adapter": "adapters/antigravity-cli/README.md",
+      "adapter": "adapters/README.md",
       "source": "https://antigravity.google/docs/cli/plugins/",
       "legacy_status": "VERIFIED_DISTINCT_RUNTIME",
       "entity_type": "cli_agent",
@@ -308,7 +308,7 @@
         "Use Augment Skill discovery (/skills or the current equivalent) and confirm SKick is present.",
         "Invoke SKick or a matching low-risk task and verify supporting files resolve."
       ],
-      "adapter": "adapters/augment/README.md",
+      "adapter": "adapters/README.md",
       "source": "https://docs.augmentcode.com/cli/skills",
       "sources": [
         "https://docs.augmentcode.com/cli/skills"
@@ -365,7 +365,7 @@
       "verification": [
         "Confirm which agent/harness actually runs the model, then verify SKick in that host."
       ],
-      "adapter": "adapters/model-provider/README.md",
+      "adapter": "adapters/README.md",
       "source": "https://agentskills.io/home",
       "legacy_status": "MODEL_PROVIDER_ROUTE_TO_HOST",
       "entity_type": "model_provider",
@@ -414,7 +414,7 @@
         "Start BrowserCode (`bcode`) and verify SKick is visible/usable as a skill.",
         "Run a low-risk browser-aware task and confirm SKick instructions are loaded before claiming successful installation."
       ],
-      "adapter": "adapters/browsercode/README.md",
+      "adapter": "adapters/README.md",
       "source": "https://github.com/browser-use/browsercode",
       "sources": [
         "https://github.com/browser-use/browsercode",
@@ -471,7 +471,7 @@
       "verification": [
         "Confirm which agent/harness actually runs the model, then verify SKick in that host."
       ],
-      "adapter": "adapters/model-provider/README.md",
+      "adapter": "adapters/README.md",
       "source": "https://agentskills.io/home",
       "legacy_status": "MODEL_PROVIDER_ROUTE_TO_HOST",
       "entity_type": "model_provider",
@@ -517,7 +517,7 @@
         "Confirm SKick appears in Skills as installed/enabled.",
         "Run a low-risk prompt that clearly matches the SKick description."
       ],
-      "adapter": "adapters/chatgpt/README.md",
+      "adapter": "adapters/README.md",
       "source": "https://help.openai.com/en/articles/20001066",
       "availability": "Native custom Skill creation/upload is currently documented for eligible ChatGPT Business, Enterprise, Healthcare, and Edu workspaces, subject to workspace settings and product availability. Do not assume Plus/Pro/Free expose the same managed Skill UI.",
       "availability_source": "https://help.openai.com/en/articles/20001066",
@@ -588,7 +588,7 @@
         "Confirm SKick is present/enabled in Claude Skills.",
         "Invoke it on a low-risk research task."
       ],
-      "adapter": "adapters/claude-app/README.md",
+      "adapter": "adapters/README.md",
       "source": "https://support.claude.com/en/articles/12512180-use-skills-in-claude",
       "availability": "Custom Skills are currently documented for Claude Free, Pro, Max, Team, and Enterprise users. Code execution must be enabled; some creation/recording surfaces have narrower plan/device availability.",
       "availability_source": "https://support.claude.com/en/articles/12512198-how-to-create-custom-skills",
@@ -654,7 +654,7 @@
         "Confirm the skill is visible/invocable in the active Claude Code session.",
         "For plugin testing, use the runtime-supported local plugin load flow and reload plugins after changes."
       ],
-      "adapter": "adapters/claude-code/README.md",
+      "adapter": "adapters/README.md",
       "source": "https://code.claude.com/docs/en/slash-commands",
       "legacy_status": "VERIFIED",
       "entity_type": "cli_agent",
@@ -714,7 +714,7 @@
         "Confirm SKick appears in the Cline Skills menu and is enabled.",
         "Invoke `/skick` or a matching low-risk prompt and confirm use_skill loads it."
       ],
-      "adapter": "adapters/cline/README.md",
+      "adapter": "adapters/README.md",
       "source": "https://docs.cline.bot/customization/skills",
       "sources": [
         "https://docs.cline.bot/customization/skills",
@@ -780,7 +780,7 @@
         "Confirm SKick appears in the Codex skill selector/list.",
         "If a change is not detected, restart/reload Codex and re-check."
       ],
-      "adapter": "adapters/codex/README.md",
+      "adapter": "adapters/README.md",
       "source": "https://learn.chatgpt.com/docs/build-skills",
       "sources": [
         "https://developers.openai.com/codex/skills/",
@@ -843,7 +843,7 @@
       "verification": [
         "Confirm which agent/harness actually runs the model, then verify SKick in that host."
       ],
-      "adapter": "adapters/model-provider/README.md",
+      "adapter": "adapters/README.md",
       "source": "https://agentskills.io/home",
       "legacy_status": "MODEL_PROVIDER_ROUTE_TO_HOST",
       "entity_type": "model_provider",
@@ -888,7 +888,7 @@
         "Verify the active runtime discovers SKick after installation.",
         "Re-check current first-party documentation before scripting installation for a release-sensitive environment."
       ],
-      "adapter": "adapters/continue/README.md",
+      "adapter": "adapters/README.md",
       "source": "https://github.com/vercel-labs/skills/blob/main/src/agents.ts",
       "legacy_status": "ECOSYSTEM_VERIFIED_RECHECK_FIRST_PARTY",
       "entity_type": "ide_or_cli_agent",
@@ -941,7 +941,7 @@
         "Confirm SKick appears in Crush native Skill discovery/invocation.",
         "Run a low-risk explicit SKick trigger."
       ],
-      "adapter": "adapters/crush/README.md",
+      "adapter": "adapters/README.md",
       "source": "https://github.com/charmbracelet/crush",
       "sources": [
         "https://github.com/charmbracelet/crush"
@@ -1009,7 +1009,7 @@
       "verification": [
         "Open Cursor Customize > Skills or use Agent slash search and confirm SKick is discovered."
       ],
-      "adapter": "adapters/cursor/README.md",
+      "adapter": "adapters/README.md",
       "source": "https://prod.cursor.com/docs/skills",
       "github_commands": [
         "Use Cursor Customize/Skills current GitHub import flow when available, otherwise copy the complete Skill to a verified project Skill root."
@@ -1067,7 +1067,7 @@
       "verification": [
         "Document the host contract and test discovery before calling it supported."
       ],
-      "adapter": "adapters/custom-cli/README.md",
+      "adapter": "adapters/README.md",
       "source": "https://agentskills.io/",
       "legacy_status": "GENERIC_CAPABILITY_BASED",
       "entity_type": "generic_host",
@@ -1113,7 +1113,7 @@
       "verification": [
         "Confirm SKick is discovered by the actual Deep Code host; do not treat selecting a DeepSeek model as proof of Skill support."
       ],
-      "adapter": "adapters/deepcode/README.md",
+      "adapter": "adapters/README.md",
       "source": "https://api-docs.deepseek.com/quick_start/agent_integrations/deepcode",
       "legacy_status": "VERIFIED_WITH_PROVIDER_WARNING",
       "entity_type": "cli_agent",
@@ -1167,7 +1167,7 @@
       "verification": [
         "Verify the actual host runtime, not merely the DeepSeek model selection."
       ],
-      "adapter": "adapters/deepseek/README.md",
+      "adapter": "adapters/README.md",
       "source": "https://api-docs.deepseek.com/quick_start/agent_integrations/deepcode",
       "legacy_status": "HOST_RUNTIME_OR_FALLBACK",
       "entity_type": "model_provider",
@@ -1216,7 +1216,7 @@
         "Confirm Devin discovers the repository Skill after indexing/cloning or a branch rescan.",
         "Invoke with a matching request or @skills:skick and verify only the intended Skill is active."
       ],
-      "adapter": "adapters/devin/README.md",
+      "adapter": "adapters/README.md",
       "source": "https://docs.devin.ai/product-guides/skills",
       "sources": [
         "https://docs.devin.ai/product-guides/skills"
@@ -1282,7 +1282,7 @@
         "Use the native Factory Skills manager/discovery and confirm SKick is visible.",
         "Run a low-risk explicit SKick trigger in the active project."
       ],
-      "adapter": "adapters/factory-droid/README.md",
+      "adapter": "adapters/README.md",
       "source": "https://docs.factory.ai/harness/skills",
       "sources": [
         "https://docs.factory.ai/harness/skills"
@@ -1341,7 +1341,7 @@
       "verification": [
         "Never invent install semantics for a new runtime; verify first-party docs before adding an adapter."
       ],
-      "adapter": "adapters/future-agent/README.md",
+      "adapter": "adapters/README.md",
       "source": "https://agentskills.io/",
       "legacy_status": "HOST_RUNTIME_OR_GENERIC_FALLBACK",
       "entity_type": "generic_host",
@@ -1383,7 +1383,7 @@
       "verification": [
         "Confirm the Skill is visible/enabled in the Gemini Skills UI and run a low-risk trigger test."
       ],
-      "adapter": "adapters/gemini-apps/README.md",
+      "adapter": "adapters/README.md",
       "source": "https://support.google.com/gemini/answer/17094296",
       "availability": "Gemini Apps Skills are currently limited to Gemini Spark. Requirements include age 18+, a personal Google Account, Keep Activity on, and a qualifying Google AI subscription; work/school accounts are not supported. Geographic and subscription rules vary and can change.",
       "availability_source": "https://support.google.com/gemini/answer/17094296?hl=en",
@@ -1445,7 +1445,7 @@
         "Use /skills list or gemini skills list --all.",
         "Reload/refresh skills after changes and confirm SKick is enabled."
       ],
-      "adapter": "adapters/gemini-cli/README.md",
+      "adapter": "adapters/README.md",
       "source": "https://geminicli.com/docs/cli/skills/",
       "github_commands": [
         "gemini skills install <GITHUB_REPO_URL> --scope workspace",
@@ -1524,7 +1524,7 @@
         "Confirm SKick is discovered by the active Copilot surface.",
         "For Copilot CLI, reload skills when needed and verify the discovered list."
       ],
-      "adapter": "adapters/github-copilot/README.md",
+      "adapter": "adapters/README.md",
       "source": "https://docs.github.com/en/copilot/how-tos/copilot-on-github/customize-copilot/customize-cloud-agent/add-skills",
       "sources": [
         "https://docs.github.com/en/copilot/how-tos/copilot-on-github/customize-copilot/customize-cloud-agent/add-skills",
@@ -1588,7 +1588,7 @@
       "verification": [
         "Verify the host Skill installation independently from model/provider configuration."
       ],
-      "adapter": "adapters/glm/README.md",
+      "adapter": "adapters/README.md",
       "source": "https://docs.z.ai/devpack/quick-start",
       "legacy_status": "HOST_RUNTIME_OR_GENERIC_FALLBACK",
       "entity_type": "model_provider",
@@ -1633,7 +1633,7 @@
         "Run `goose skills list` or `/skills` and confirm SKick is listed.",
         "Invoke a low-risk matching task and confirm SKick supporting files can be read."
       ],
-      "adapter": "adapters/goose/README.md",
+      "adapter": "adapters/README.md",
       "source": "https://goose-docs.ai/docs/guides/context-engineering/using-skills/",
       "sources": [
         "https://goose-docs.ai/docs/guides/context-engineering/using-skills/"
@@ -1697,7 +1697,7 @@
       "verification": [
         "Confirm the native Grok Skill or Grok Build filesystem/plugin entry is visible and invocable."
       ],
-      "adapter": "adapters/grok/README.md",
+      "adapter": "adapters/README.md",
       "source": "https://docs.x.ai/build/features/skills-plugins-marketplaces",
       "legacy_status": "VERIFIED_SPLIT_RUNTIME",
       "entity_type": "cli_agent",
@@ -1749,7 +1749,7 @@
       "verification": [
         "Confirm which agent/harness actually runs the model, then verify SKick in that host."
       ],
-      "adapter": "adapters/model-provider/README.md",
+      "adapter": "adapters/README.md",
       "source": "https://agentskills.io/home",
       "legacy_status": "MODEL_PROVIDER_ROUTE_TO_HOST",
       "entity_type": "model_provider",
@@ -1794,7 +1794,7 @@
         "Run `/skills refresh` (or the current equivalent) and confirm SKick is registered.",
         "Invoke a low-risk matching task and verify supporting files resolve."
       ],
-      "adapter": "adapters/iflow-cli/README.md",
+      "adapter": "adapters/README.md",
       "source": "https://platform.iflow.cn/en/cli/examples/skill",
       "sources": [
         "https://platform.iflow.cn/en/cli/examples/skill"
@@ -1855,7 +1855,7 @@
         "Confirm SKick appears in Junie Skill discovery for the selected project/user scope.",
         "Run a low-risk matching task or the current explicit Skill invocation flow."
       ],
-      "adapter": "adapters/junie/README.md",
+      "adapter": "adapters/README.md",
       "source": "https://junie.jetbrains.com/docs/agent-skills.html",
       "sources": [
         "https://junie.jetbrains.com/docs/agent-skills.html"
@@ -1917,7 +1917,7 @@
         "Confirm SKick appears in Kilo Code Skill discovery for the selected scope.",
         "Run a low-risk explicit/matching trigger and verify supporting files resolve."
       ],
-      "adapter": "adapters/kilo-code/README.md",
+      "adapter": "adapters/README.md",
       "source": "https://kilo.ai/docs/customize/skills",
       "sources": [
         "https://kilo.ai/docs/customize/skills"
@@ -1982,7 +1982,7 @@
       "verification": [
         "Confirm Kimi Code discovers the skill from the selected tier and that project scope overrides lower scopes when intended."
       ],
-      "adapter": "adapters/kimi/README.md",
+      "adapter": "adapters/README.md",
       "source": "https://moonshotai.github.io/kimi-code/en/customization/skills/",
       "sources": [
         "https://moonshotai.github.io/kimi-code/en/customization/skills/",
@@ -2044,7 +2044,7 @@
         "Verify the active runtime discovers SKick after installation.",
         "Re-check current first-party documentation before scripting installation for a release-sensitive environment."
       ],
-      "adapter": "adapters/kiro-cli/README.md",
+      "adapter": "adapters/README.md",
       "source": "https://kiro.dev/docs/skills/",
       "sources": [
         "https://kiro.dev/docs/skills/"
@@ -2100,7 +2100,7 @@
       "verification": [
         "Verify the actual host rather than inferring capabilities from the model name."
       ],
-      "adapter": "adapters/longcat/README.md",
+      "adapter": "adapters/README.md",
       "source": "https://github.com/meituan-longcat/LongCat-2.0",
       "sources": [
         "https://github.com/meituan-longcat/LongCat-2.0",
@@ -2146,7 +2146,7 @@
         "Confirm SKick is imported/enabled in the Manus Skills surface.",
         "Run a low-risk trigger test and distinguish UI import success from external tool availability."
       ],
-      "adapter": "adapters/manus/README.md",
+      "adapter": "adapters/README.md",
       "source": "https://help.manus.im/en/articles/14753565-how-to-share-and-use-skills-in-manus",
       "sources": [
         "https://help.manus.im/en/articles/14753565-how-to-share-and-use-skills-in-manus"
@@ -2207,7 +2207,7 @@
         "Verify the active runtime discovers SKick after installation.",
         "Re-check current first-party documentation before scripting installation for a release-sensitive environment."
       ],
-      "adapter": "adapters/mcpjam/README.md",
+      "adapter": "adapters/README.md",
       "source": "https://docs.mcpjam.com/inspector/skills",
       "legacy_status": "ECOSYSTEM_VERIFIED_RECHECK_FIRST_PARTY",
       "entity_type": "developer_tool",
@@ -2260,7 +2260,7 @@
       "verification": [
         "Confirm which agent/harness actually runs the model, then verify SKick in that host."
       ],
-      "adapter": "adapters/model-provider/README.md",
+      "adapter": "adapters/README.md",
       "source": "https://agentskills.io/home",
       "legacy_status": "MODEL_PROVIDER_ROUTE_TO_HOST",
       "entity_type": "model_provider",
@@ -2304,7 +2304,7 @@
       "verification": [
         "Do not fabricate a Muse-specific manifest or path."
       ],
-      "adapter": "adapters/meta-muse/README.md",
+      "adapter": "adapters/README.md",
       "source": "https://www.meta.ai/",
       "legacy_status": "HOST_RUNTIME_OR_GENERIC_FALLBACK",
       "entity_type": "cli_agent",
@@ -2347,7 +2347,7 @@
       "verification": [
         "Confirm the installed MiMoCode release discovers SKick; otherwise verify through the actual host runtime."
       ],
-      "adapter": "adapters/mimo/README.md",
+      "adapter": "adapters/README.md",
       "source": "https://github.com/XiaomiMiMo/MiMo-Code",
       "sources": [
         "https://github.com/XiaomiMiMo/MiMo-Code"
@@ -2400,7 +2400,7 @@
       "verification": [
         "Verify the host runtime Skill installation; do not claim a MiniMax-specific path unless first-party docs establish one."
       ],
-      "adapter": "adapters/minimax/README.md",
+      "adapter": "adapters/README.md",
       "source": "https://github.com/MiniMax-AI/skills",
       "sources": [
         "https://github.com/MiniMax-AI/skills"
@@ -2454,7 +2454,7 @@
       "verification": [
         "Confirm the skill is discovered in the CLI/VS Code slash picker or Work Skills UI."
       ],
-      "adapter": "adapters/mistral/README.md",
+      "adapter": "adapters/README.md",
       "source": "https://docs.mistral.ai/vibe/code/cli/skills",
       "legacy_status": "VERIFIED",
       "entity_type": "cli_agent",
@@ -2512,7 +2512,7 @@
         "Use Mux Skill listing/read tooling and confirm SKick is visible.",
         "Run a low-risk matching task and confirm supporting files resolve."
       ],
-      "adapter": "adapters/mux/README.md",
+      "adapter": "adapters/README.md",
       "source": "https://github.com/coder/xum",
       "sources": [
         "https://github.com/coder/xum"
@@ -2574,7 +2574,7 @@
         "Verify the active runtime discovers SKick after installation.",
         "Re-check current first-party documentation before scripting installation for a release-sensitive environment."
       ],
-      "adapter": "adapters/neovate/README.md",
+      "adapter": "adapters/README.md",
       "source": "https://github.com/vercel-labs/skills/blob/main/src/agents.ts",
       "legacy_status": "ECOSYSTEM_VERIFIED_RECHECK_FIRST_PARTY",
       "entity_type": "ide_or_cli_agent",
@@ -2619,7 +2619,7 @@
         "Confirm the plugin lists the SKick skill.",
         "Verify any required apps separately; SKick itself does not grant app access."
       ],
-      "adapter": "adapters/openai-plugin/README.md",
+      "adapter": "adapters/README.md",
       "source": "https://developers.openai.com/plugins/build/plugins",
       "legacy_status": "VERIFIED",
       "entity_type": "plugin_ecosystem",
@@ -2678,7 +2678,7 @@
         "Confirm SKick appears in the native skill tool/discovery list.",
         "Check OpenCode skill permissions if it is hidden."
       ],
-      "adapter": "adapters/opencode/README.md",
+      "adapter": "adapters/README.md",
       "source": "https://opencode.ai/docs/skills",
       "sources": [
         "https://opencode.ai/docs/skills"
@@ -2736,7 +2736,7 @@
         "Verify the active runtime discovers SKick after installation.",
         "Re-check current first-party documentation before scripting installation for a release-sensitive environment."
       ],
-      "adapter": "adapters/openhands/README.md",
+      "adapter": "adapters/README.md",
       "source": "https://www.openhands.dev/blog/20260227-creating-effective-agent-skills",
       "sources": [
         "https://www.openhands.dev/blog/20260227-creating-effective-agent-skills"
@@ -2799,7 +2799,7 @@
         "Confirm Pi discovers SKick in the selected scope.",
         "Run a low-risk matching task and verify project trust allows Skill loading."
       ],
-      "adapter": "adapters/pi/README.md",
+      "adapter": "adapters/README.md",
       "source": "https://pi.dev/docs/latest/skills",
       "sources": [
         "https://pi.dev/docs/latest/skills"
@@ -2863,7 +2863,7 @@
         "Confirm SKick appears in Qoder Installed Skills or the CLI /skills list after reload/restart.",
         "Invoke with /skick or a matching low-risk prompt and verify activation."
       ],
-      "adapter": "adapters/qoder/README.md",
+      "adapter": "adapters/README.md",
       "source": "https://docs.qoder.com/extensions/skills",
       "sources": [
         "https://docs.qoder.com/extensions/skills",
@@ -2931,7 +2931,7 @@
       "verification": [
         "Use the Qwen Code skills UI/command and test automatic activation; debug with the current runtime if discovery fails."
       ],
-      "adapter": "adapters/qwen/README.md",
+      "adapter": "adapters/README.md",
       "source": "https://qwenlm.github.io/qwen-code-docs/en/users/features/skills",
       "sources": [
         "https://qwenlm.github.io/qwen-code-docs/en/users/features/skills/"
@@ -2989,7 +2989,7 @@
         "Verify the active runtime discovers SKick after installation.",
         "Re-check current first-party documentation before scripting installation for a release-sensitive environment."
       ],
-      "adapter": "adapters/replit/README.md",
+      "adapter": "adapters/README.md",
       "source": "https://docs.replit.com/build/use-agent-skills",
       "sources": [
         "https://docs.replit.com/build/use-agent-skills",
@@ -3053,7 +3053,7 @@
         "Ask Roo for a task matching SKick and confirm the skill loads.",
         "If using mode-specific skills, keep SKick in the generic skills root unless a deliberate mode override is desired."
       ],
-      "adapter": "adapters/roo-code/README.md",
+      "adapter": "adapters/README.md",
       "source": "https://roocodeinc.github.io/Roo-Code/features/skills/",
       "sources": [
         "https://roocodeinc.github.io/Roo-Code/features/skills/"
@@ -3108,7 +3108,7 @@
       "verification": [
         "Do not infer a native Skill contract from the model family name."
       ],
-      "adapter": "adapters/sarvam/README.md",
+      "adapter": "adapters/README.md",
       "source": "https://docs.sarvam.ai/cowork/build/skills",
       "legacy_status": "HOST_RUNTIME_OR_GENERIC_FALLBACK",
       "entity_type": "workspace_platform",
@@ -3157,7 +3157,7 @@
       "verification": [
         "Confirm which agent/harness actually runs the model, then verify SKick in that host."
       ],
-      "adapter": "adapters/model-provider/README.md",
+      "adapter": "adapters/README.md",
       "source": "https://agentskills.io/home",
       "legacy_status": "MODEL_PROVIDER_ROUTE_TO_HOST",
       "entity_type": "model_provider",
@@ -3206,7 +3206,7 @@
         "Refresh/reload TRAE skill discovery or use the Skills/Commands UI.",
         "Invoke SKick by name or run a matching task and confirm the runtime loads the skill rather than only copying files."
       ],
-      "adapter": "adapters/trae/README.md",
+      "adapter": "adapters/README.md",
       "source": "https://www.trae.ai/changelog",
       "sources": [
         "https://www.trae.ai/",
@@ -3270,7 +3270,7 @@
         "Confirm the Skill appears in Warp Agent/Skills discovery and invoke it with /skick or a matching task.",
         "For cloud/Oz runs, verify the selected environment actually contains the repository Skill."
       ],
-      "adapter": "adapters/warp/README.md",
+      "adapter": "adapters/README.md",
       "source": "https://docs.warp.dev/knowledge-and-collaboration/warp-drive/ai-objects",
       "sources": [
         "https://docs.warp.dev/knowledge-and-collaboration/warp-drive/ai-objects",
@@ -3331,7 +3331,7 @@
         "Open Cascade Customizations > Skills and confirm SKick is listed.",
         "Use @SKick or a matching prompt and confirm its instructions/resources load."
       ],
-      "adapter": "adapters/windsurf/README.md",
+      "adapter": "adapters/README.md",
       "source": "https://docs.windsurf.com/windsurf/cascade/skills",
       "sources": [
         "https://docs.windsurf.com/windsurf/cascade/skills"
@@ -3391,7 +3391,7 @@
         "Open Settings > Skills, Refresh, and confirm SKick is enabled under the expected source.",
         "For remote workspaces, verify the skill exists on the remote host or use the supported sync flow."
       ],
-      "adapter": "adapters/zcode/README.md",
+      "adapter": "adapters/README.md",
       "source": "https://zcode.z.ai/en/docs/skill",
       "legacy_status": "VERIFIED",
       "entity_type": "ide_agent",
@@ -3446,7 +3446,7 @@
         "Verify the active runtime discovers SKick after installation.",
         "Re-check current first-party documentation before scripting installation for a release-sensitive environment."
       ],
-      "adapter": "adapters/zed/README.md",
+      "adapter": "adapters/README.md",
       "source": "https://zed.dev/docs/ai/skills",
       "sources": [
         "https://zed.dev/docs/ai/skills"
@@ -3509,7 +3509,7 @@
         "Confirm SKick is discovered in Zencoder/Zenflow for the selected workspace/user scope.",
         "Use a matching task; current Zencoder documentation says manual Skill selection is not supported."
       ],
-      "adapter": "adapters/zencoder/README.md",
+      "adapter": "adapters/README.md",
       "source": "https://docs.zencoder.ai/features/skills",
       "sources": [
         "https://docs.zencoder.ai/features/skills"

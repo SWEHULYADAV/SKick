@@ -19,7 +19,7 @@ Do not infer an installation contract from the model name.
 
 ## 2. GitHub URL bootstrap
 
-Publish the canonical SKick repository root and give the target AI the URL plus the short prompt in `../BOOTSTRAP_PROMPTS.md`. The target AI must read `GITHUB_BOOTSTRAP.md`, detect the real host/runtime, then follow `../INSTALLATION_MANIFEST.json` and the matching adapter.
+Publish or clone the canonical SKick repository root. The target AI must inspect `START_HERE.md`, detect the real host/runtime via `scripts/detect_runtime.py` or `scripts/skick_doctor.py`, then follow `INSTALLATION_MANIFEST.json` and `adapters/generic/PROMPT.md`.
 
 GitHub-capable coding agents may use a documented native remote-Skill command or may fetch/clone the repository and run the conservative local installer. Managed AI apps may require the generated archive through their native upload/import UI. Do not pretend a GitHub URL can bypass product permissions.
 
@@ -32,9 +32,8 @@ If an AI receives SKick as a ZIP with only “install this”:
 1. inspect the archive without executing bundled code;
 2. read `START_HERE.md`;
 3. read `INSTALLATION_MANIFEST.json`;
-4. read `docs/RUNTIME_COMPATIBILITY.md`;
-5. identify the current host/surface from environment evidence;
-6. read the exact host adapter under `adapters/`;
+4. identify the current host/surface from environment evidence;
+5. refer to `INSTALLATION_MANIFEST.json` and `adapters/generic/PROMPT.md`;
 7. choose project scope by default for coding repositories unless the user requested personal/global scope;
 8. inspect any existing `skick` installation before replacement;
 9. install only SKick—optional MCPs/plugins/tooling are separate;
@@ -146,7 +145,7 @@ Use the generated Claude managed-Skill archive, not Claude Code filesystem/plugi
 
 Use the generated Gemini Apps archive. That archive is intentionally **text-only**; repository PNG branding is not placed into the Gemini Apps upload package.
 
-Manus supports a managed upload and direct public GitHub import flow; use `adapters/manus/README.md`. Other managed products must use their native current UI if one exists. Do not fabricate an upload/import feature.
+Manus supports a managed upload and direct public GitHub import flow; refer to `INSTALLATION_MANIFEST.json`. Other managed products must use their native current UI if one exists. Do not fabricate an upload/import feature.
 
 ## 8. Provider/model-only products
 
@@ -170,7 +169,7 @@ For an unknown browser coding agent, inspect whether it implements Agent Skills 
 
 Install for the runtime powering the extension, not for the editor brand alone. GitHub Copilot, Cline, Roo Code, Windsurf, Claude Code, Cursor, Codex, Qwen Code, Gemini CLI, OpenCode, MiMoCode, and other agents can coexist in the same editor but use different discovery roots.
 
-See `VS_CODE_AND_IDES.md`.
+Refer to `INSTALLATION_MANIFEST.json` for exact paths for each extension runtime.
 
 ## 11. Update
 
@@ -223,7 +222,7 @@ Installation is complete only when relevant checks pass:
 
 ## 16. Future/custom runtimes
 
-Use `RUNTIME_COMPATIBILITY.md` and `NEW_RUNTIME_INTEGRATION.md`. Preferred ladder:
+Use `INSTALLATION_MANIFEST.json`. Preferred ladder:
 
 native Agent Skills -> documented shared `.agents/skills` -> verified runtime instructions -> persistent instruction bridge -> session prompt -> custom harness implementation.
 

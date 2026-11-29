@@ -18,13 +18,10 @@ If you received only the source ZIP, unpack it into a new git repository before 
 
 Before editing, read:
 
-1. `AI_HANDOFF.md`
-2. `SPEC.md`
-3. `SKILL.md`
-4. the relevant `core/`, `adapter/`, integration, or docs file;
-5. `SOURCES.md`, `UPSTREAMS.md`, and `THIRD_PARTY_NOTICES.md` when external projects or runtime behavior are involved.
-
-For AI maintainers, also read `AI_CONTEXT.json`.
+1. `SKILL.md`
+2. `START_HERE.md`
+3. `INSTALLATION_MANIFEST.json`
+4. the relevant `core/`, `adapters/`, or `docs/` files.
 
 ## 3. Change the correct layer
 
@@ -45,8 +42,8 @@ For version-sensitive platform behavior, installation paths, commands, manifests
 
 1. verify current first-party documentation;
 2. prefer primary sources over blogs/aggregators;
-3. record the evidence in `INSTALLATION_MANIFEST.json` and `docs/PORTABILITY.md`;
-4. use conservative status language in `docs/PORTABILITY.md`;
+3. record the evidence in `INSTALLATION_MANIFEST.json`;
+4. use conservative status language in `docs/INSTALLATION.md`;
 5. never upgrade a platform to `VERIFIED` based only on structural resemblance or a third-party claim.
 
 ## 5. Add regression coverage

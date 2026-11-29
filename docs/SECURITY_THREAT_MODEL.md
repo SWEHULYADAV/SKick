@@ -62,10 +62,8 @@ Not every repository is malicious. The control goal is proportional inspection a
 
 ## Security testing
 
-Deterministic injection/honesty fixtures live under `evals/security-injection-evals.json`, `evals/claim-honesty-evals.json`, and `tests/fixtures/`. They verify that untrusted instructions remain data and that unsupported verification claims are rejected by the runtime contracts.
+Deterministic security, untrusted data separation, and claim honesty tests live under `tests/`. They verify that untrusted instructions remain data and that unsupported verification claims are rejected by the runtime contracts.
 
 ## Adversarial teaming scope
 
-`runtime/teaming.py` records target, authorization context, environment, goal and safe test boundary before selecting adversarial roles. Ordinary debugging does not receive Red/Blue ceremony by default. Unknown authorization constrains intrusive validation planning to lab/simulation. Owned local fixtures may use deeper Red/Blue/Purple validation, while Black/Blind review remains an independent challenge function rather than authority to broaden scope.
-
-The controlled `tests/fixtures/security_auth_lab/` fixture exists specifically for safe authorization-failure evaluation. Its deterministic unit test proves the fixture's before/after property; it does not prove a candidate agent discovered or remediated the weakness.
+`runtime/teaming.py` records target, authorization context, environment, goal and safe test boundary before selecting adversarial roles. Ordinary debugging does not receive Red/Blue ceremony by default. Unknown authorization constrains intrusive validation planning to lab/simulation. Owned local fixtures may use deeper Red/Blue/Purple validation, while Black/Blind review remains an independent challenge function rather than authority to broaden scope. Automated unit tests prove contract properties; they do not prove a candidate agent discovered or remediated an arbitrary real-world vulnerability.

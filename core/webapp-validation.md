@@ -61,4 +61,4 @@ For a reproduced UI bug:
 `browser repro red -> minimize -> fix -> same repro green -> add durable automated assertion -> smoke critical neighboring flow`.
 
 ## Tool-selection and measurement boundary
-Use `ui-system-and-render-intelligence.md` to choose between a token-efficient browser CLI, persistent browser MCP, DevTools/trace tooling, design-tool integration or simple static inspection. Prefer accessibility-tree/semantic snapshots for interaction and actual screenshots for visual hierarchy. Do not report Web Vitals, accessibility conformance, visual parity or device behavior as measured without the relevant tool/artifact.
+Use `production-ui-systems.md` and `aesthetic-web-and-motion-design.md` to choose between a token-efficient browser CLI, persistent browser MCP, DevTools/trace tooling, design-tool integration or simple static inspection. Prefer accessibility-tree/semantic snapshots for interaction and actual screenshots for visual hierarchy. Do not report Web Vitals, accessibility conformance, visual parity or device behavior as measured without the relevant tool/artifact.

@@ -14,4 +14,4 @@ Confirm the host accepted the instructions for the current session/context. Do n
 
 ## Warnings
 
-Read `../../START_HERE.md` and `../../docs/WARNINGS.md`. Do not silently execute scripts or install integrations.
+Read `../../START_HERE.md` and `../../SECURITY.md`. Do not silently execute scripts or install integrations.

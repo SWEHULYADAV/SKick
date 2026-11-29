@@ -7,10 +7,10 @@ Research informs implementation; the actual project constrains implementation; t
 
 `understand -> inspect project -> resolve versions/environment -> research current behavior -> inspect implementation -> define success -> smallest correct change -> red/green verification -> review -> regression check`
 
-Load `implementation-discipline.md` before non-trivial edits and `engineering-feedback-loops.md` for bugs, TDD, prototypes, or review.
+Load `implementation-discipline.md` before non-trivial edits and `superpowers-engineering.md` for bugs, TDD, prototypes, or review.
 
 ## New-project / major-redesign gate
-For substantial greenfield work or a major redesign, load `project-planning-and-structure.md` and complete research/context -> architecture/UI/filesystem/test planning before broad production code. Do not let framework scaffolding substitute for understanding the product.
+For substantial greenfield work or a major redesign, load `file-based-planning-and-checkpointing.md` and `system-design-and-architecture.md` and complete research/context -> architecture/UI/filesystem/test planning before broad production code. Do not let framework scaffolding substitute for understanding the product.
 
 ## Before editing
 - inspect existing abstractions and project conventions;

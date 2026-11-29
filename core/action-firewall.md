@@ -3,7 +3,7 @@
 ## Purpose
 Bind consequential tool actions to the user's actual intent and the exact proposal that was authorized, so stale approvals, poisoned tool output, or scope drift cannot silently widen an action.
 
-Use this module with `action-safety-transactions.md` for consequential mutations and with `untrusted-content-boundary.md` when external content can influence the proposed action.
+Use this module with `security-firewall.md` for consequential mutations and with `untrusted-content-boundary.md` when external content can influence the proposed action.
 
 ## Firewall loop
 
@@ -17,7 +17,7 @@ Before a consequential call, capture a compact proposal:
 - operation/tool/provider;
 - target resources and scope;
 - important arguments or an argument digest;
-- effect class from `action-safety-transactions.md`;
+- effect class and rollback boundary;
 - expected external side effects;
 - rollback/compensation path;
 - source of each material parameter.

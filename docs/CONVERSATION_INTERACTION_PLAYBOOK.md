@@ -32,7 +32,6 @@ Run:
 ```bash
 python scripts/skick_runtime.py enhance --task 'GUI modern karo' --project-id alpha --history-file /tmp/skick-history.json --mode strict_spec --interaction
 python scripts/skick_runtime.py compile --task 'GUI modern karo' --project . --project-id alpha --history-file /tmp/skick-history.json --interaction
-python scripts/evaluate_conversation.py --suite evals/conversation-rc7-cases.json --output /tmp/skick-rc7-conversation-eval.json
 ```
 
 The JSON includes inherited project-scoped constraints, a source trace, a deterministic consistency check, optional clarification question(s), and for `compile` an `execution_gate` (`AWAITING_CLARIFICATION` or `READY_FOR_EXECUTION`). No commands automatically take consequential actions. Answers can be appended as another user turn and the command rerun.
@@ -64,8 +63,6 @@ In the local fixture, adding the last user turn with `reply_to_question=design_s
 
 Create equivalent isolated host sessions for no-SKick, stable SKick and candidate. Freeze task prompts, project file snapshots, tool permissions, model/version and research window. Run repeated trials, capture actual host traces, grade outcomes with independent or predeclared rules, then compare task-level successes, constraint losses, question overhead, errors and cost/latency (when measured). Use held-out tasks not tuned to these tests. When a run is missing, report `NOT_RUN` instead of fabricating a percentage.
 
-For already captured externally graded runs, `python scripts/compare_conversation_runs.py --baseline base.json --candidate candidate.json --output comparison.json` checks paired IDs, booleans and identical declared environment fingerprints. Its outputs remain **imported self-reports** until independently validated. No baseline host agent executions are included in the package.
-
 ## Release gate
 
-Run the full unit suite and existing nine local eval suites, new conversation cases and adversarial tests, package/provenance/metadata validators and clean ZIP extraction checks. Preserve the previous package. Do not call an uninstalled candidate stable or claim any of 62 routes live-tested without host traces.
+Run the full unit suite (`python -m unittest discover tests`), system health checks (`python scripts/skick_doctor.py`), and runtime verification (`python scripts/skick_runtime.py status`). Do not call an uninstalled candidate stable or claim routes live-tested without host traces.
