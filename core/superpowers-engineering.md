@@ -1,65 +1,90 @@
 # Superpowers Engineering Protocol
 
-Inspired by the [obra/superpowers](https://github.com/obra/superpowers) methodology created by Jesse Vincent. This module enforces strict software engineering discipline, eliminates AI momentum-driven guesswork, and mandates test-driven execution.
+Comprehensive engineering, coordination, and debugging methodology synthesized from **Jesse Vincent's Superpowers Framework** (`obra/superpowers`). Enforces strict operational invariants across all phases of software delivery.
 
 ---
 
-## 1. The Systematic Debugging Protocol
+## 1. Decide & Plan
 
-AI agents frequently fall into **trial-and-error momentum**: modifying code blindly, introducing regressions, and guessing root causes. This protocol strictly replaces guesswork with evidence-based debugging.
+### A. Brainstorming (Divergent Exploration)
+Before converging on an implementation plan for non-trivial features:
+1. **Explore 2–3 Viable Architectural Alternatives:** Compare complexity, performance, maintenance cost, and dependency footprints.
+2. **Adversarial Evaluation:** Specifically identify why each alternative might fail or scale poorly.
+3. **Explicit Decision Rationale:** State why the selected approach is superior for the user's specific constraints.
 
+### B. Writing Concrete Plans
+Never modify production source files without an explicit plan:
+1. Break down the task into 3–8 atomic, sequentially ordered steps.
+2. For each step, define:
+   - Target files and interfaces.
+   - Verification command or assertion.
+   - Expected outcome.
+
+---
+
+## 2. Implement & Coordinate
+
+### A. Executing Plans (Inline Discipline)
+- Execute one step at a time.
+- Verify each step immediately after editing.
+- Never batch 10 untested edits across different modules.
+
+### B. Subagent-Driven Development
+When delegating independent task slices to subagents:
+1. **Unambiguous Completion Condition:** Define exactly what "done" looks like (e.g., "All tests in `tests/test_x.py` pass with code 0").
+2. **Context Bounding:** Provide only the raw files and constraints required for that specific task. Do not pass unnecessary context clutter.
+3. **Reactive Wakeup:** Never poll subagents in a loop. Await the system event.
+
+### C. Git Worktrees for Isolated Concurrent Execution
+When multiple agents or parallel tasks edit or build simultaneously:
+- Avoid editing the same working directory concurrently.
+- Provision an isolated Git worktree:
+  ```bash
+  git worktree add ../feature-worktree-name feature-branch
+  ```
+- Run builds, test runs, and edits inside the isolated worktree directory.
+- After merging changes back, clean up cleanly:
+  ```bash
+  git worktree remove ../feature-worktree-name
+  ```
+
+---
+
+## 3. Test & Investigate
+
+### A. Agent TDD (RED-GREEN-REFACTOR)
+1. **RED:** Write a failing test first. Verify it fails specifically due to the missing feature/bug, not a syntax error.
+2. **GREEN:** Write the minimal sufficient code to pass the test. No gold-plating.
+3. **REFACTOR:** Clean up code smells, adherence to style guidelines, and remove dead code while keeping tests green.
+
+### B. Systematic Debugging Protocol
+When encountering unexpected errors or test failures:
 ```text
-OBSERVE ERROR -> REPRODUCE -> ISOLATE & TRACE -> FORMULATE HYPOTHESIS -> MINIMAL SURGICAL FIX -> VERIFY & REGRESSION TEST
+OBSERVE ERROR -> REPRODUCE -> ISOLATE TRACE -> SINGLE HYPOTHESIS -> MINIMAL SURGICAL FIX -> VERIFY
 ```
-
-### Phase 1: Minimal Reproduction (Before Editing Code)
-- Never change production code based on a stack trace alone.
-- First create a minimal reproduction script or automated unit test that triggers the exact bug reliably with a single command.
-- If reproduction is non-deterministic (e.g. race condition, network timeout), instrument the code with targeted logging to capture the exact state transitions.
-
-### Phase 2: Trace & State Isolation
-- Inspect the data flow upstream of the failure point.
-- Verify variable types, nullability, boundary values, and asynchronous sequence.
-- Distinguish between the **symptom** (e.g., `NullReferenceException` at line 84) and the **cause** (unvalidated state transition at line 22).
-
-### Phase 3: Single Hypothesis Testing
-- State the exact hypothesis before making an edit: *"The bug occurs because function X returns None when input Y has empty whitespace."*
-- Change **one variable or logic block at a time**. Multi-variable edits obscure causality.
-
-### Phase 4: Surgical Fix
-- Write the minimum necessary lines of code to fix the root cause.
-- Avoid sweeping refactors or unnecessary dependency additions while fixing a specific bug.
-
-### Phase 5: The Braking Rule (Hard Guardrail)
-- **Max 3 Attempts Rule:** If a proposed fix fails 3 consecutive times, **STOP IMMEDIATELY**.
-- Do not compound errors by guessing further. Step back, re-evaluate assumptions, inspect architecture, or ask the developer for clarification.
+1. **Minimal Reproduction:** Create a single test or script reproducing the failure deterministically before altering production code.
+2. **Isolate Root Cause:** Trace upstream state. Differentiate symptom from underlying root cause.
+3. **Single Hypothesis:** Formulate a single falsifiable hypothesis and change one variable at a time.
+4. **Surgical Fix:** Make the minimum code changes necessary to resolve the root cause.
+5. **The Braking Rule (Hard Stop):** If a fix attempt fails 3 consecutive times, **STOP IMMEDIATELY**. Do not guess further. Re-evaluate foundational assumptions or escalate to the user.
 
 ---
 
-## 2. Test-Driven Development (Agent TDD)
+## 4. Review & Finish
 
-Writing code before tests creates unverified assumptions. Agent TDD mandates the **RED-GREEN-REFACTOR** lifecycle for every feature and bugfix.
+### A. Requesting Code Review
+Package the pull request or commit with:
+- Summary of changes and motivating requirement.
+- Exact test commands executed with terminal output proof.
+- Blast-radius analysis (modules touched, potential side effects).
 
-### Step 1: RED (Failing Test First)
-- Write a focused test defining the expected behavior or bug reproduction.
-- Run the test suite and confirm:
-  1. The test **fails**.
-  2. The test fails **for the expected reason** (matching the targeted feature/bug), not due to a syntax or import error.
+### B. Receiving Code Review
+- Triage feedback objectively: `BLOCKER` -> `CRITICAL` -> `MAJOR` -> `MINOR`.
+- Fix blockers first; never argue with deterministic linters or failing test proofs.
 
-### Step 2: GREEN (Minimal Implementation)
-- Write the absolute minimum production code required to make the failing test pass.
-- Resist premature optimization, gold-plating, or writing unrequested features.
-- Run the test suite: verify it turns **green**.
-
-### Step 3: REFACTOR (Clean Code)
-- Clean up duplication, improve variable names, and adhere to architecture patterns.
-- Ensure all tests remain **green** after each refactoring step.
-
----
-
-## 3. Pull Request & Verification Quality Gate
-
-Before declaring any engineering task complete:
-1. **Full Test Suite Verification:** Run all unit and integration tests locally. Zero failing tests allowed.
-2. **Diff Review:** Inspect `git diff` to ensure no debug statements, unintended formatting changes, or secret credentials are left behind.
-3. **Evidence Log:** Provide the exact test command executed and its passing output in the final report.
+### C. Finishing a Development Branch
+Before merging or creating the final pull request:
+1. Rebase or merge latest main/target branch.
+2. Run full test suite (`python -m unittest discover tests`).
+3. Verify `git status` is clean with zero leftover debug logs or scratch artifacts.
+4. Prune temporary branches or worktrees.

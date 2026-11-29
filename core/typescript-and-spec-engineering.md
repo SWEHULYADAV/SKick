@@ -1,12 +1,12 @@
-# TypeScript Wizardry & Spec-Driven Engineering
+# TypeScript Wizardry & Matt Pocock Engineering Spine
 
-Structured specification and type-safety methodology synthesized from **Matt Pocock's Skills & Total TypeScript** (`mattpocock/skills`). Eliminates "vibe coding" in favor of disciplined idea-to-ship workflows and rock-solid TypeScript architecture.
+Structured specification, domain modeling, and type-safety methodology synthesized from **Matt Pocock's Skills & Total TypeScript** (`mattpocock/skills`). Eliminates "vibe coding" in favor of disciplined idea-to-ship workflows and rock-solid TypeScript architecture.
 
 ---
 
 ## 1. The Idea-to-Ship Engineering Spine
 
-Never jump straight into writing unverified code. Follow the 4-stage pipeline:
+Never jump straight into writing unverified code. Follow the 6-stage pipeline:
 
 ```text
 IDEA / FEATURE REQUEST
@@ -21,13 +21,54 @@ IDEA / FEATURE REQUEST
         ├──► Phase 3: Atomic Task Tickets (/to-tickets)
         │         └── Deconstruct into independent, testable ticket slices.
         │
-        └──► Phase 4: Type-Safe Implementation (/implement)
-                  └── Execute using TDD and zero-compromise type ergonomics.
+        ├──► Phase 4: Codebase Wayfinding (/wayfinder)
+        │         └── Map architectural seams, frontiers, and boundaries before refactoring.
+        │
+        ├──► Phase 5: Type-Safe Implementation (/implement)
+        │         └── Execute using TDD and zero-compromise type ergonomics.
+        │
+        └──► Phase 6: Pull Request & Blast Radius (/pr)
+                  └── High-signal PR format with risk analysis, test proofs, and visual evidence.
 ```
 
 ---
 
-## 2. Matt Pocock's Total TypeScript Rules
+## 2. Interactive Alignment & Productivity Protocols
+
+### A. Grill Me (`/grill-me`)
+When requirements contain ambiguity or unstated assumptions:
+- Conduct a relentless interactive interview.
+- Ask targeted multi-choice questions probing edge cases, failure recovery, caching limits, and scale expectations before writing a single line of implementation.
+
+### B. Asynchronous Stakeholder Questionnaire (`/to-questionnaire`)
+When architectural decisions require external stakeholder consensus:
+- Generate a self-contained Markdown questionnaire.
+- Structure each question with: Context, Recommended Option, Alternatives with Pros/Cons, and Blast Radius.
+
+### C. Persistent Context Handoff (`/handoff`)
+To ensure zero context loss across agent sessions or token compaction:
+- Summarize: High-level goal, verified completed items, uncommitted working tree state, known blockers, and immediate next 3 actions.
+
+### D. Cognitive Realignment (`/wait-what`)
+When instructions contradict the existing codebase or previous decisions:
+- Pause immediately. Contrast the user's latest statement with codebase reality.
+- Present the contradiction neutrally with evidence before proceeding.
+
+---
+
+## 3. Domain Modeling & Architectural Seams
+
+### A. Ubiquitous Language & Domain Glossary (`/domain-modeling`)
+- Define explicit domain vocabulary before writing types.
+- Ensure every entity name matches real business concepts, preventing confusing abstractions.
+
+### B. Clean Seam Architecture (`/improve-codebase-architecture`)
+- Identify natural seams in the code: modules with single responsibility, explicit input/output boundaries, and decoupled side effects.
+- Refactor across seams incrementally, never performing sprawling codebase-wide rewrites in one pass.
+
+---
+
+## 4. Matt Pocock's Total TypeScript Rules
 
 Writing robust TypeScript requires treating types as runtime contract verifiers, not superficial annotations:
 
@@ -98,7 +139,7 @@ function handleState(state: State<string>): string {
 
 ---
 
-## 3. Spec Interrogation Checklist (Grill with Docs)
+## 5. Spec Interrogation Checklist (Grill with Docs)
 
 Before approving any architectural plan, verify:
 1. **Source of Truth:** Is every state property owned by a single source, or is state duplicated across components?

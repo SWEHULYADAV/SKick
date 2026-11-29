@@ -22,9 +22,14 @@ class PowerModulesIntegrationTests(unittest.TestCase):
 
     def test_superpowers_protocol_contains_core_invariants(self):
         text = (ROOT / "core/superpowers-engineering.md").read_text(encoding="utf-8")
+        self.assertIn("Brainstorming", text)
+        self.assertIn("Writing Concrete Plans", text)
+        self.assertIn("Subagent-Driven Development", text)
+        self.assertIn("Git Worktrees", text)
         self.assertIn("Systematic Debugging Protocol", text)
         self.assertIn("RED-GREEN-REFACTOR", text)
         self.assertIn("Braking Rule", text)
+        self.assertIn("Finishing a Development Branch", text)
 
     def test_reverse_engineering_module_contains_rea_standards(self):
         text = (ROOT / "core/reverse-engineering.md").read_text(encoding="utf-8")

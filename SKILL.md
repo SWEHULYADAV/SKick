@@ -1,6 +1,8 @@
 ---
 name: skick
 description: Universal AI engineering and research control plane. Use whenever the user explicitly says SKick, /skick, @skick, or asks SKick to research, build, debug, review, secure, design, install, maintain, or deeply analyze technical work. Also auto-use for multi-step repository engineering, current evidence-heavy research, architecture, debugging, security, performance, browser/UI validation, agent/MCP/harness integration, and long-horizon delivery. Route model/provider names to the actual host runtime; research before planning when facts or versions matter; verify before reporting success.
+metadata:
+  short-description: Engineering and research control plane
 ---
 
 # SKick v1.2.0-rc8 — Engineering Control Plane
