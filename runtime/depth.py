@@ -124,13 +124,13 @@ def _actionable_technical_task(text: str) -> bool:
     if not action:
         return False
     subject = re.search(
-        r"\b(?:repo(?:sitory)?|codebase|code|app|api|server|worker|queue|database|db|dependency|"
+        r"\b(?:repo(?:sitory)?|codebase|code|app|api|server|worker|queue|database|db|postgres|postgresql|mysql|sqlite|redis|mongodb|dependency|"
         r"library|framework|compiler|runtime|architecture|security|oauth|auth|permission|cve|"
         r"endpoint|build|project|system|model|benchmark|tests?|release|skill|skick|"
         r"integration|microservices|gateway|ci|frontend|backend|website|web|tool|"
         r"mcp|connector|pipeline|copyright|prompt[- ]injection|threat[- ]model|automation|authorization|saas|tenant|installer|path traversal|symlinks?|"
         r"production|incident|migration|linux|windows|cloud|iac|terraform|"
-        r"workflow|content-based|retrieval|protocol)\b|"
+        r"workflow|content-based|retrieval|protocol|race[- ]condition|deadlock|panic|concurrency|memory leak)\b|"
         r"(?:\u090f\u092a|\u0910\u092a|\u0938\u0930\u094d\u0935\u0930|\u0938\u093f\u0938\u094d\u091f\u092e|"
         r"\u0915\u094b\u0921|\u091c\u093e\u0902\u091a|\u0938\u0941\u0930\u0915\u094d\u0937\u093e|\u091f\u093e\u0907\u092e\u0906\u0909\u091f)",
         visible,

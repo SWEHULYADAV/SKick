@@ -40,6 +40,18 @@ class TestDoctorAndDiagnostics(unittest.TestCase):
         self.assertIn("capabilities", data)
         self.assertEqual(data["capabilities"]["filesystem_read"]["state"], "available")
 
+    def test_skick_runtime_classify_runs_cleanly(self):
+        result = subprocess.run(
+            [sys.executable, str(ROOT / "scripts" / "skick_runtime.py"), "classify", "--task", "debug postgres race condition", "--json"],
+            capture_output=True,
+            text=True,
+            check=True,
+        )
+        data = json.loads(result.stdout)
+        self.assertTrue(data.get("activate"))
+        self.assertEqual(data.get("mode"), "debug")
+        self.assertIn("score", data)
+
 
 if __name__ == "__main__":
     unittest.main()

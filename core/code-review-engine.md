@@ -80,7 +80,7 @@ Never write vague conversational nitpicks. Every review observation must provide
 
 ```markdown
 ### [CRITICAL] Race Condition in Concurrent Cache Invalidation
-**Location:** [cache/store.go#L84-L91](file:///cache/store.go#L84-L91)
+**Location:** `cache/store.go#L84-L91`
 **Issue:** `cacheMap[key]` is read and deleted across multiple goroutines without holding the mutex lock, leading to concurrent map read/write panics in Go.
 
 ```diff
