@@ -94,6 +94,11 @@ Load only what the active task requires from `core/`:
 - **Security & Action Firewall:** [core/security-firewall.md](core/security-firewall.md), [core/action-firewall.md](core/action-firewall.md), [core/untrusted-content-boundary.md](core/untrusted-content-boundary.md)
 - **Production UI/UX & Accessibility:** [core/production-ui-systems.md](core/production-ui-systems.md), [core/webapp-validation.md](core/webapp-validation.md)
 - **Modern Web Platform Standards (Google Chrome/MDN):** [core/modern-web-platform-standards.md](core/modern-web-platform-standards.md)
+- **Agent-UI Protocol & High-Performance Data Grids (AG-UI / Univer):** [core/agent-ui-protocol.md](core/agent-ui-protocol.md)
+- **Local Multimedia & FFmpeg Processing (kajisho5):** [core/media-and-ffmpeg-engine.md](core/media-and-ffmpeg-engine.md)
+- **Enterprise AI Code Review & Quality Gates (Alibaba):** [core/code-review-engine.md](core/code-review-engine.md)
+- **Temporal Freshness & 30-Day Recency Research (last30days):** [core/temporal-freshness-research.md](core/temporal-freshness-research.md)
+- **TypeScript Wizardry & Spec-Driven Engineering (Matt Pocock):** [core/typescript-and-spec-engineering.md](core/typescript-and-spec-engineering.md)
 
 - **Intent & Prompt Enhancement:** [core/semantic-intent-resolution.md](core/semantic-intent-resolution.md), [core/prompt-enhancement.md](core/prompt-enhancement.md)
 - **Research & Discovery:** [core/research-core.md](core/research-core.md)
