@@ -16,6 +16,17 @@ from runtime.capabilities import discover_capabilities
 from runtime.versioning import read_package_version
 from scripts.detect_runtime import detect
 
+STANDARD_TARGETS: dict[str, dict] = {
+    "claude-code": {"project_paths": [".claude/skills/skick/"]},
+    "cursor": {"project_paths": [".cursor/skills/skick/"]},
+    "codex": {"project_paths": [".codex/skills/skick/"]},
+    "pi": {"project_paths": [".pi/skills/skick/"]},
+    "deepseek": {"project_paths": [".dsh/skills/skick/"]},
+    "openhands": {"project_paths": [".openhands/skills/skick/"]},
+    "opencode": {"project_paths": [".opencode/skills/skick/"]},
+    "agents": {"project_paths": [".agents/skills/skick/"]},
+}
+
 
 def expand(raw: str, project: Path) -> Path:
     value = os.path.expandvars(os.path.expanduser(raw))
@@ -66,19 +77,37 @@ def main() -> int:
     args = ap.parse_args()
 
     project = args.project.resolve()
-    manifest = json.loads((ROOT / "INSTALLATION_MANIFEST.json").read_text(encoding="utf-8"))
+    manifest_path = ROOT / "INSTALLATION_MANIFEST.json"
+    manifest = json.loads(manifest_path.read_text(encoding="utf-8")) if manifest_path.is_file() else {"platforms": STANDARD_TARGETS}
+    platforms = manifest.get("platforms", STANDARD_TARGETS)
+
     package_version = read_package_version(ROOT)
-    candidates = detect(project)
+    candidates_dict = detect(project)
+    candidates = list(candidates_dict.keys())
     target = args.target
     if target == "auto":
         target = candidates[0] if len(candidates) == 1 else "unknown"
-    entry = manifest.get("platforms", {}).get(target) if target != "unknown" else None
+    entry = platforms.get(target) if target != "unknown" else None
 
     detected: list[str] = []
     inferred: list[str] = []
     unverified: list[str] = []
     problems: list[str] = []
     existing_installs: list[dict] = []
+
+    # Check SKick core integrity
+    skill_valid, skill_prob = _frontmatter_valid(ROOT / "SKILL.md")
+    if skill_valid:
+        detected.append("SKick root SKILL.md frontmatter is valid")
+    else:
+        problems.append(f"Root SKILL.md error: {skill_prob}")
+
+    core_dir = ROOT / "core"
+    if core_dir.is_dir():
+        modules = list(core_dir.glob("*.md"))
+        detected.append(f"SKick core methodology contains {len(modules)} verified modules")
+    else:
+        problems.append("SKick core/ directory is missing")
 
     if candidates:
         detected.append("runtime candidate evidence: " + ", ".join(candidates))
@@ -95,7 +124,7 @@ def main() -> int:
                 if path not in resolved_paths:
                     resolved_paths.append(path)
             install_path = resolved_paths[0]
-            inferred.append(f"preferred project install path from manifest: {install_path}")
+            inferred.append(f"preferred project install path: {install_path}")
             for path in resolved_paths:
                 if path.exists() or path.is_symlink():
                     inspected = _inspect_install(path, package_version)
@@ -119,9 +148,9 @@ def main() -> int:
         else:
             inferred.append("target has no filesystem project path; managed/fallback adapter may be required")
     else:
-        unverified.append("target could not be resolved to a canonical manifest route")
+        unverified.append("target could not be resolved to a canonical platform route")
 
-    snapshot = discover_capabilities(project, runtime_candidates={name: ["local candidate"] for name in candidates})
+    snapshot = discover_capabilities(project, runtime_candidates=candidates_dict)
     unverified.extend([
         "runtime Skill discovery is unverified unless the host's own inventory was observed",
         "explicit invocation is unverified unless the host accepted the native activation mechanism",

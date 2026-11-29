@@ -159,13 +159,13 @@ SKick operates across four distinct environmental tiers:
 3. **DECLARATIVE MODE:** Pure prompt/markdown ingestion by the agent without local script execution.
 4. **PROMPT FALLBACK:** Minimal instruction injection for lightweight chat surfaces.
 
-See [`docs/RUNTIME_AND_GUARANTEE_LEVELS.md`](docs/RUNTIME_AND_GUARANTEE_LEVELS.md) for details.
+See [`docs/USAGE_PLAYBOOK.md`](docs/USAGE_PLAYBOOK.md) and [`docs/INVOCATION_AND_MODES.md`](docs/INVOCATION_AND_MODES.md) for details.
 
 ---
 
 ## Installation
 
-Consult `START_HERE.md` or [`INSTALLATION_MANIFEST.json`](INSTALLATION_MANIFEST.json) for host-specific installation routes.
+Consult `START_HERE.md` or [`docs/INSTALLATION.md`](docs/INSTALLATION.md) for host-specific installation routes.
 
 ### Dry-run installation:
 
@@ -205,10 +205,10 @@ python scripts/skick_runtime.py status --json
 
 Platform support is tracked empirically through evidence states (`live_tested`, `doc_verified`, `host_dependent`, `community_verified`) rather than subjective marketing claims.
 
-Detailed compatibility manifests:
-- [`docs/PLATFORM_CATALOG.md`](docs/PLATFORM_CATALOG.md)
-- [`docs/PLATFORM_AUDIT.md`](docs/PLATFORM_AUDIT.md)
-- [`docs/ACTIVATION_MATRIX.md`](docs/ACTIVATION_MATRIX.md)
+Detailed compatibility and setup guides:
+- [`adapters/README.md`](adapters/README.md)
+- [`docs/INVOCATION_AND_MODES.md`](docs/INVOCATION_AND_MODES.md)
+- [`docs/CONVERSATION_INTERACTION_PLAYBOOK.md`](docs/CONVERSATION_INTERACTION_PLAYBOOK.md)
 
 <p align="center">
   <img src="assets/readme/platforms-banner.webp" alt="SKick platform compatibility" />
@@ -284,7 +284,7 @@ Current release: **`v1.2.0-rc8`**
 
 ## Updating
 
-Refer to [`docs/UPDATE_AND_PORTING.md`](docs/UPDATE_AND_PORTING.md) and [`docs/VNEXT_MIGRATION.md`](docs/VNEXT_MIGRATION.md). Always inspect local custom changes before replacing package files.
+Refer to [`docs/USAGE_PLAYBOOK.md`](docs/USAGE_PLAYBOOK.md) and [`docs/INSTALLATION.md`](docs/INSTALLATION.md). Always inspect local custom changes before replacing package files.
 
 ---
 
