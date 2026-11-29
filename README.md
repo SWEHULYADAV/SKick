@@ -74,7 +74,7 @@ REPORT + VERIFIED SUMMARY
 ### Directory Structure
 
 - `SKILL.md` — Core declarative entrypoint and progressive-loading index (~130 lines).
-- `core/` — Canonical engineering, security, modern web, and research methodologies (32 focused modular engines).
+- `core/` — Canonical engineering, security, modern web, and research methodologies (35 focused modular engines).
 - `runtime/` — Streamlined Python engine for intent signals, capability probing, and prompt enhancement.
 - `scripts/` — CLI tools for setup and diagnostics (`install_skick.py`, `skick_doctor.py`, `skick_runtime.py`).
 - `adapters/` — Unified setup guide and universal prompt for all major AI coding platforms and modern harnesses (Claude Code, Cursor, Codex, Pi, DeepSeek, OpenHands, Qoder).
@@ -121,6 +121,9 @@ Rather than stuffing thousands of instructions into an LLM context window:
 1. `SKILL.md` acts as the root index (~130 lines).
 2. The runtime or host agent loads specific `core/` modules on-demand based on keywords and task classification:
    - **TDD & Systematic Debugging:** `core/superpowers-engineering.md`
+   - **Web Performance, Conventions & Lifecycle (Addy Osmani / ECC):** `core/web-performance-and-engineering-standards.md`
+   - **Adversarial Bug Hunting & Boundary Fuzzing (BugHunter / Trail of Bits):** `core/adversarial-bughunting-and-fuzzing.md`
+   - **Design Taste, Art Direction & Editorial Diagrams (Taste / Diagram Design):** `core/design-taste-and-editorial-diagrams.md`
    - **Code Simplification, Clean Architecture & Karpathy Rules:** `core/code-simplification-and-clean-architecture.md`
    - **Human-in-the-Loop Governance & RPI Protocol:** `core/human-in-the-loop-and-rpi.md`
    - **Distributed Systems Matrix (111 Topics):** `core/backend-distributed-systems.md`
