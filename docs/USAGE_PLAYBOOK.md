@@ -59,7 +59,7 @@ This dual-lens method never overrides authorization, safety policy, system restr
 
 ### New web project
 
-First resolve explicit user constraints, ecosystem conventions, existing dependencies, deployment needs, and product requirements. If no stronger constraint exists, the project may opt into the low-dependency Python/vanilla starter profile documented in `core/python-vanilla-web-stack.md`; it is not a universal default.
+First resolve explicit user constraints, ecosystem conventions, existing dependencies, deployment needs, and product requirements. If no stronger constraint exists, the project may opt into the low-dependency Python/vanilla starter profile documented in `core/owner-engineering-profile.md`; it is not a universal default.
 
 ## Output expectations
 
@@ -73,24 +73,24 @@ SKick should distinguish:
 - confidence, caveats and unresolved risks.
 
 ### Language/framework-specific engineering
-Before loading a language Skill, fingerprint the actual runtime/compiler/framework/toolchain version. Use `core/language-and-framework-intelligence.md` to decide whether a specialist adds real value, then combine the selected semantic repository capability with native compiler/type/lint/test/profile evidence.
+Before loading a language Skill, fingerprint the actual runtime/compiler/framework/toolchain version. Use `core/system-design-and-architecture.md` and `core/typescript-and-spec-engineering.md` to decide whether a specialist adds real value, then combine the selected semantic repository capability with native compiler/type/lint/test/profile evidence.
 
-Example: `Use SKick to migrate this Android/Kotlin codebase across the installed AGP/Navigation versions. Research the current official guidance, use only the task-matched specialist Skills, inspect the real repo with the strongest available semantic repository capability, then validate with the project toolchain and traces.`
+Example: `Use SKick to migrate this codebase across installed toolchain versions. Research the current official guidance, use only the task-matched specialist Skills, inspect the real repo with the strongest available semantic repository capability, then validate with the project toolchain and traces.`
 
 ### UI / rendered product validation
-Load `core/ui-system-and-render-intelligence.md`. Preserve the design system, choose a representative responsive/accessibility/loading/error state matrix, and use a real browser/device/design artifact before claiming visual parity, accessibility or performance measurements.
+Load `core/aesthetic-web-and-motion-design.md`, `core/production-ui-systems.md` and `core/webapp-validation.md`. Preserve the design system, choose a representative responsive/accessibility/loading/error state matrix, and use a real browser/device/design artifact before claiming visual parity, accessibility or performance measurements.
 
 Example: `Use SKick to redesign this dashboard, preserve our tokens/components, test keyboard/mobile/loading/error/reduced-motion states, and verify the final UI in the browser.`
 
 ### Research with evidence frontier
-For Deep/Exhaustive work load `core/research-evidence-lifecycle.md`: track explored/partial/unexplored areas, opened sources, claim/source lineage, counterevidence and what would flip the recommendation.
+For Deep/Exhaustive work load `core/research-core.md`, `core/deep-and-lateral-research.md` and `core/temporal-freshness-research.md`: track explored/partial/unexplored areas, opened sources, claim/source lineage, counterevidence and what would flip the recommendation.
 
 Example: `Use SKick in exhaustive research mode. Build an evidence frontier, chase primary sources and material citations, compare contrary evidence, and tell me what new evidence would change the recommendation.`
 
 ### Purple-team security validation
-Load `core/purple-team-research-and-validation.md` for authorized red/blue/purple work. Separate threat hypothesis, reachability, safe emulation, telemetry, detection, response/recovery and regression retest rather than calling a control covered because a rule exists.
+Load `core/security-firewall.md`, `core/adversarial-bughunting-and-fuzzing.md` and `core/security-audit-and-e2e-testing.md` for authorized security work. Separate threat hypothesis, reachability, safe emulation, telemetry, detection, response/recovery and regression retest rather than calling a control covered because a rule exists.
 
 Example: `Use SKick for an authorized lab purple-team exercise: research the behavior, emulate the smallest safe stimulus, confirm telemetry and detection, exercise response/recovery, close gaps, and retest.`
 
 ### External Skill/plugin supply-chain audit
-Use `core/skill-supply-chain-and-lifecycle.md` plus `core/external-skill-intelligence.md` before adopting third-party behavior. Inventory Skills, agents, hooks, MCP, LSP, scripts, settings and binaries; pin/hash reviewed versions where appropriate; test composition risk and requalify updates.
+Use `core/security-firewall.md` and `core/untrusted-content-boundary.md` before adopting third-party behavior. Inventory Skills, agents, hooks, MCP, LSP, scripts, settings and binaries; pin/hash reviewed versions where appropriate; test composition risk and requalify updates.

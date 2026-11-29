@@ -24,9 +24,21 @@ FILE_EXCLUDES = {".DS_Store"}
 
 def load_manifest(source: Path) -> dict:
     p = source / "INSTALLATION_MANIFEST.json"
-    if not (source / "SKILL.md").is_file() or not p.is_file():
+    if not (source / "SKILL.md").is_file():
         raise SystemExit(f"Invalid SKick source: {source}")
-    return json.loads(p.read_text(encoding="utf-8"))
+    if p.is_file():
+        return json.loads(p.read_text(encoding="utf-8"))
+    return {
+        "package": {"name": "skick", "version": "1.3.0"},
+        "platforms": {
+            "cursor": {"project_paths": [".cursor/skills/skick/"], "user_paths": ["~/.cursor/skills/skick/"]},
+            "claude-code": {"project_paths": [".claude/skills/skick/"], "user_paths": ["~/.claude/skills/skick/"]},
+            "opencode": {"project_paths": [".opencode/skills/skick/"], "user_paths": ["~/.config/opencode/skills/skick/"]},
+            "windsurf": {"project_paths": [".windsurf/skills/skick/"], "user_paths": ["~/.codeium/windsurf/skills/skick/"]},
+            "codex": {"project_paths": [".agents/skills/skick/"], "user_paths": ["~/.agents/skills/skick/"]},
+            "agents": {"project_paths": [".agents/skills/skick/"], "user_paths": ["~/.agents/skills/skick/"]},
+        }
+    }
 
 
 def filesystem_targets(manifest: dict) -> dict[str, dict]:
@@ -100,7 +112,7 @@ def _assert_manifest_destination_contained(destination: Path, project: Path, sco
 
 def _refuse_unsafe_destination(source: Path, project: Path, destination: Path, *, scope: str) -> None:
     source = source.resolve(strict=True)
-    project = project.resolve(strict=True)
+    project = project.resolve(strict=False)
     destination = destination.resolve(strict=False)
     protected = {Path("/").resolve(), Path.home().resolve(), source, project}
     if destination in protected or destination in source.parents or source in destination.parents:

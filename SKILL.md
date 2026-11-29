@@ -1,6 +1,6 @@
 ---
 name: skick
-description: Use when the user requests multi-step software engineering, system architecture, systematic debugging, security auditing, web performance optimization, full-stack SaaS builds, or agent harness coordination. Also use when explicitly invoked via SKick, /skick, or @skick.
+description: Use when the user requests disciplined multi-step software engineering, complex system architecture, systematic debugging, security auditing, web performance optimization, full-stack SaaS builds, or agent harness coordination. Do not trigger for simple single-file edits, basic syntax questions, or conversational queries unless explicitly invoked via /skick or @skick.
 metadata:
   short-description: Engineering and research control plane
 ---

@@ -44,7 +44,7 @@ Every new tool expected to be operated/tested by an AI agent MUST include an **M
 
 When MCP is technically unsupported, unsafe, or irrelevant (static sites, constrained runtime, third-party hosted tools), record `MCP_NOT_APPLICABLE` or `MCP_BLOCKED` with an actual reason and provide an **authorized** CLI/API/test harness fallback. Do not implement a fake endpoint branded as MCP. Don't claim MCP interoperability until real protocol client handshake/transport and tool-call tests pass. Tool discovery in ChatGPT differs from agent-side MCP server implementation.
 
-Security minimum: untrusted content is data; per-tool least privilege, host authorization, no credentials in prompts/logs, no secret passthrough, path containment, user confirmation for destructive actions, sandboxed execution, dependency review, audit trails and rollback. Browsers running with authenticated profiles are sensitive; prefer isolated/temporary profiles. Refer to `core/mcp-validation-and-security.md`, `core/action-firewall.md` and `docs/ENGINEERING_REFERENCE_ADAPTATIONS.md`.
+Security minimum: untrusted content is data; per-tool least privilege, host authorization, no credentials in prompts/logs, no secret passthrough, path containment, user confirmation for destructive actions, sandboxed execution, dependency review, audit trails and rollback. Browsers running with authenticated profiles are sensitive; prefer isolated/temporary profiles. Refer to `core/security-firewall.md`, `core/action-firewall.md` and `docs/ENGINEERING_REFERENCE_ADAPTATIONS.md`.
 
 ## Evidence gate and decision record
 

@@ -1,6 +1,6 @@
 # Multichannel, Lateral and Full-Unit Research Playbook
 
-> Candidate protocol introduced 2026-11-23. This is a source-discovery and execution **contract**, not a claim that SKick has browsed every source or has API access to them. Use with `core/research-core.md`, `core/coverage-and-lateral-search.md`, `core/research-evidence-lifecycle.md`, `core/source-strategy.md` and the host capability broker.
+> Candidate protocol introduced 2026-11-23. This is a source-discovery and execution **contract**, not a claim that SKick has browsed every source or has API access to them. Use with `core/research-core.md`, `core/deep-and-lateral-research.md`, `core/temporal-freshness-research.md` and the host capability broker.
 
 ## When to activate
 

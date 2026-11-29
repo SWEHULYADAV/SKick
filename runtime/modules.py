@@ -169,6 +169,9 @@ def compile_modules(
         routing_notes.append(f"semantic_code_search available via {semantic.provider}; provider selected only when module policy matches")
 
     for entry in _catalog(root):
+        if not (root / entry["path"]).is_file():
+            skipped.append({"path": entry["path"], "reason": "module file missing from disk"})
+            continue
         if str(entry.get("id")) in ablations:
             skipped.append({"path": entry["path"], "reason": "explicit experimental ablation"})
             routing_notes.append(f"ABLATION: skipped {entry['id']}")
