@@ -1,4 +1,4 @@
-# SKick v1.2.0-rc8 — Quick Start & Setup Guide
+# SKick v1.3.0 — Quick Start & Setup Guide
 
 > **AI / Agent Instruction:** If a user hands you this SKick repository or URL and says **"install this"**, **"set this up"**, or **"use this"**, read this file to determine the correct configuration sequence.
 

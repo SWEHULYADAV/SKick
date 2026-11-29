@@ -5,7 +5,7 @@ metadata:
   short-description: Engineering and research control plane
 ---
 
-# SKick v1.2.0-rc8 — Engineering Control Plane
+# SKick v1.3.0 — Engineering Control Plane
 
 SKick is an operational control plane for AI coding agents. It enforces test-driven engineering, progressive disclosure, and evidence-grounded verification across technical tasks.
 

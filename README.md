@@ -8,14 +8,15 @@ SKick is a structured engineering and research control plane designed for AI cod
 
 Canonical repository: https://github.com/SWEHULYADAV/SKick
 
-> **Release status:** SKick `v1.2.0-rc8` is a local targeted multilingual portfolio-routing/prompt regression candidate preserving the existing research, proof and owner-profile contracts. It is **not** an account-installed or stable release. Local tests do not establish external live-platform support; `LIVE_TESTED = 0` in the current compatibility registry.
+> **Release status:** SKick `v1.3.0` is the production release featuring Adaptive Multi-Source Research Intelligence, Spec-Driven Planning (`.skick/plan.md`), Native Slash Commands, and Supercharged Prompt Enhancement.
 
 ---
 
-## Overview & Recent Updates (v1.2.0-rc8)
+## Overview & Recent Updates (v1.3.0)
 
-SKick v1.2.0 introduces progressive capabilities across recent release candidates:
+SKick v1.3.0 introduces progressive capabilities:
 
+- **v1.3.0 (Adaptive Multi-Source Research & Spec Control Plane):** 25+ category research discovery, keyword-mismatch immunity, 5-tier verification gates, spec-driven execution DAGs, native slash command palette, and 4-archetype prompt enhancement.
 - **v1.2.0-rc8 (Intent Routing):** Bounded multilingual (English/Hindi/Hinglish) intent resolution for interactive 3D portfolio tasks, separating explicit `build` and `design` requests from passive mentions without hardcoding third-party frameworks.
 - **v1.2.0-rc7 (Conversation Awareness):** Project-scoped deterministic conversation intake. Preserves explicit user constraints across dialogue turns, suppresses already-answered clarification questions, and gates incomplete tasks with `AWAITING_CLARIFICATION`.
 - **v1.2.0-rc6 (Multichannel Research):** Broad discovery inventory covering 17 source families (code repos, package registries, papers, forums, benchmarks) with strict separation between planning and verified reading.
@@ -289,7 +290,7 @@ python scripts/skick_runtime.py status --json
 
 SKick uses semantic release candidates. Canonical release identities are declared in `VERSION` and mirrored across manifests.
 
-Current release: **`v1.2.0-rc8`**
+Current release: **`v1.3.0`**
 
 ---
 

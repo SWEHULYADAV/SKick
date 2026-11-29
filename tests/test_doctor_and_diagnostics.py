@@ -23,7 +23,7 @@ class TestDoctorAndDiagnostics(unittest.TestCase):
         )
         data = json.loads(result.stdout)
         self.assertEqual(data.get("schema_version"), 2)
-        self.assertEqual(data.get("package_version"), "1.2.0-rc8")
+        self.assertEqual(data.get("package_version"), "1.3.0")
         self.assertEqual(data.get("problems"), [])
         self.assertIn("SKick root SKILL.md frontmatter is valid", data.get("detected", []))
 
@@ -35,8 +35,8 @@ class TestDoctorAndDiagnostics(unittest.TestCase):
             check=True,
         )
         data = json.loads(result.stdout)
-        self.assertEqual(data.get("skick_package_version"), "1.2.0-rc8")
-        self.assertEqual(data.get("runtime_version"), "1.2.0-rc8")
+        self.assertEqual(data.get("skick_package_version"), "1.3.0")
+        self.assertEqual(data.get("runtime_version"), "1.3.0")
         self.assertIn("capabilities", data)
         self.assertEqual(data["capabilities"]["filesystem_read"]["state"], "available")
 
