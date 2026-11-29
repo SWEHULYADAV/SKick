@@ -68,3 +68,31 @@ class StrictSpecPromptTests(unittest.TestCase):
         self.assertTrue(data["non_goals"])
         self.assertTrue(data["failure_conditions"])
         self.assertIn("public API", "\n".join(data["constraints"]))
+
+
+class EnhancedPromptSynthesisTests(unittest.TestCase):
+    def test_synthesize_directive_contains_persona_invariants_and_dag(self):
+        task = interpret_task("Build Stripe subscription webhooks in Node.js")
+        self.assertTrue(bool(task.enhanced_prompt))
+        self.assertIn("Senior Distributed Systems & Payment Integration Architect", task.enhanced_prompt)
+        self.assertIn("Strict Operational Invariants", task.enhanced_prompt)
+        self.assertIn("Strict TDD & 3-Attempt Braking Rule", task.enhanced_prompt)
+        self.assertIn("Execution DAG", task.enhanced_prompt)
+        self.assertIn("Wave 1", task.enhanced_prompt)
+        self.assertIn("Wave 4", task.enhanced_prompt)
+        self.assertIn("npm test", task.enhanced_prompt)
+        self.assertIn("Anti-Slop", task.enhanced_prompt)
+
+    def test_synthesize_security_persona_and_edge_cases(self):
+        task = interpret_task("Implement OAuth2 JWT refresh token flow with rotation")
+        self.assertTrue(bool(task.enhanced_prompt))
+        self.assertIn("Security", task.enhanced_prompt)
+        self.assertIn("token", task.enhanced_prompt.lower())
+
+    def test_render_spec_includes_enhanced_directive(self):
+        task = interpret_task("Design a responsive accessible landing page hero with CSS motion", mode="visible")
+        rendered = task.render_spec()
+        self.assertIn("Enhanced Production Directive", rendered)
+        self.assertIn("Lead Design Technologist", rendered)
+        self.assertIn("prefers-reduced-motion", rendered)
+
