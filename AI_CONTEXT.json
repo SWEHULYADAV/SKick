@@ -2,7 +2,7 @@
   "schema_version": "1.0",
   "identity": {
     "name": "SKick",
-    "release": "v1.1",
+    "release": "v1.2.0-rc8",
     "tagline": "Research - Build - Secure",
     "type": "portable engineering and research control-plane Agent Skill"
   },

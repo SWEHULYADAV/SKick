@@ -16,7 +16,7 @@ MANIFEST = 'tests/package-manifest.txt'
 
 def canonical_paths(root: Path) -> list[str]:
     paths: list[str] = []
-    for path in root.rglob('*'):
+    for path in sorted(root.rglob('*')):
         if not path.is_file():
             continue
         rel = path.relative_to(root)
@@ -26,7 +26,7 @@ def canonical_paths(root: Path) -> list[str]:
         if name == MANIFEST:
             continue
         paths.append(name)
-    return sorted(paths)
+    return paths
 
 
 def render(root: Path) -> str:
@@ -41,15 +41,14 @@ def main() -> int:
     root = args.root.resolve()
     target = root / MANIFEST
     expected = render(root)
-    expected_bytes = expected.encode('utf-8')
     if args.check:
-        if not target.is_file() or target.read_bytes() != expected_bytes:
+        if not target.is_file() or target.read_text(encoding='utf-8') != expected:
             print('package manifest is stale')
             return 1
         print(f'package manifest in sync ({len(canonical_paths(root))} files)')
         return 0
     target.parent.mkdir(parents=True, exist_ok=True)
-    target.write_bytes(expected_bytes)
+    target.write_text(expected, encoding='utf-8')
     print(f'generated {MANIFEST} ({len(canonical_paths(root))} files)')
     return 0
 

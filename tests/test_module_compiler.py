@@ -69,6 +69,31 @@ class ModuleCompilerTests(unittest.TestCase):
         self.assertLess(ablated.total_estimated_tokens, full.total_estimated_tokens)
         self.assertTrue(any("ABLATION" in note for note in ablated.routing_notes))
 
+    def test_owner_profile_is_selected_for_new_python_web_tool_only(self):
+        policy = {"owner_engineering": {"enabled": True}, "starter_profiles": {"greenfield_web": {"enabled": False}}}
+        caps = discover_capabilities(ROOT)
+        good = "Build a new Python web tool with Bootstrap and an MCP adapter."
+        good_plan = compile_modules(good, ROOT, caps, decision=classify_task(good),
+                                    budget_tokens=13000, project_policy=policy)
+        self.assertIn("core/owner-engineering-profile.md", {m.path for m in good_plan.selected})
+        native_language_task = "Python ka naya web tool banana hai Bootstrap aur MCP ke saath"
+        native_plan = compile_modules(native_language_task, ROOT, caps, decision=classify_task(native_language_task),
+                                      budget_tokens=13000, project_policy=policy)
+        self.assertIn("core/owner-engineering-profile.md", {m.path for m in native_plan.selected})
+        for negative in ("Debug an existing Rails login bug and run regression tests.",
+                         "Research the Python ecosystem's 2026 package management changes."):
+            plan = compile_modules(negative, ROOT, caps, decision=classify_task(negative),
+                                   budget_tokens=13000, project_policy=policy)
+            self.assertNotIn("core/owner-engineering-profile.md", {m.path for m in plan.selected})
+
+    def test_opt_in_starter_profile_not_loaded_for_unrelated_task(self):
+        policy = {"starter_profiles": {"greenfield_web": {"enabled": True}}, "owner_engineering": {"enabled": False}}
+        task = "Investigate a PostgreSQL query regression in our existing service."
+        caps = discover_capabilities(ROOT)
+        plan = compile_modules(task, ROOT, caps, decision=classify_task(task),
+                               budget_tokens=13000, project_policy=policy)
+        self.assertNotIn("core/python-vanilla-web-stack.md", {m.path for m in plan.selected})
+
     def test_plan_exposes_transparent_estimation_method_and_skips(self):
         task = "Research this repository architecture and verify the implementation evidence."
         caps = discover_capabilities(ROOT)

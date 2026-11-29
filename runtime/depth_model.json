@@ -22,6 +22,14 @@
       ]
     },
     {
+      "id": "maintenance_scope",
+      "weight": 2,
+      "patterns": [
+        "\\b(?:maintain|release|upgrade)\\b",
+        "\\bskick\\b.{0,80}\\bupdate\\b"
+      ]
+    },
+    {
       "id": "debug_failure",
       "weight": 1,
       "patterns": [
@@ -110,6 +118,15 @@
         "\\barchitecture\\b",
         "\\bdesign system\\b",
         "\\bmajor redesign\\b"
+      ]
+    },
+    {
+      "id": "deep_research_scope",
+      "weight": 2,
+      "patterns": [
+        "\\bdeep research\\b",
+        "\\bexhaustive research\\b",
+        "\\bevidence[- ]heavy research\\b"
       ]
     }
   ],

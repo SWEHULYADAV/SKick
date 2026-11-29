@@ -12,7 +12,9 @@ from __future__ import annotations
 import argparse
 import json
 import os
+import re
 import shutil
+import tempfile
 from datetime import datetime, timezone
 from pathlib import Path
 
@@ -96,6 +98,84 @@ def _assert_manifest_destination_contained(destination: Path, project: Path, sco
         ) from exc
 
 
+def _refuse_unsafe_destination(source: Path, project: Path, destination: Path, *, scope: str) -> None:
+    source = source.resolve(strict=True)
+    project = project.resolve(strict=True)
+    destination = destination.resolve(strict=False)
+    protected = {Path("/").resolve(), Path.home().resolve(), source, project}
+    if destination in protected or destination in source.parents or source in destination.parents:
+        raise SystemExit(f"Refusing unsafe source/destination overlap: {destination}")
+    if scope == "project" and (destination == project or destination in project.parents):
+        raise SystemExit(f"Refusing destination that contains the project: {destination}")
+    if destination.name != "skick":
+        raise SystemExit(f"Refusing install destination not named 'skick': {destination}")
+
+
+def _refuse_symlink_destination(raw_destination: Path) -> None:
+    for part in (raw_destination.absolute(), *raw_destination.absolute().parents):
+        if part.is_symlink():
+            raise SystemExit(f"Refusing potential symlink escape in destination component: {part}")
+
+
+def _assert_existing_skick(path: Path) -> None:
+    if path.is_symlink() or not path.is_dir():
+        raise SystemExit(f"Refusing overwrite of non-directory or symlink: {path}")
+    marker = path / "SKILL.md"
+    version = path / "VERSION"
+    if not marker.is_file() or marker.is_symlink() or not version.is_file() or version.is_symlink():
+        raise SystemExit(f"Refusing overwrite of non-SKick directory: {path}")
+    content = marker.read_text(encoding="utf-8")[:2000]
+    if "name: skick" not in content.lower() and "skick" not in content[:120].lower():
+        # Historical v1.0/v1.1 installations could have legacy entrypoint text.
+        # Permit their explicit, backup-preserving migration, but not arbitrary files.
+        legacy_version = version.read_text(encoding="utf-8").strip()
+        if not (path.name == "skick" and re.fullmatch(r"1\.[01](?:\.0)?", legacy_version)):
+            raise SystemExit(f"Refusing overwrite: expected SKick identity not found in {marker}")
+
+
+def _publish_install(source: Path, destination: Path, *, force: bool, no_backup: bool,
+                     log) -> None:
+    destination.parent.mkdir(parents=True, exist_ok=True)
+    stage = Path(tempfile.mkdtemp(prefix=".skick-install-stage-", dir=destination.parent))
+    stage.rmdir()
+    backup = None
+    installed = False
+    try:
+        # Copy is staged before moving/removing any previous installation.
+        shutil.copytree(source, stage, ignore=ignore, symlinks=False)
+        _refuse_symlink_destination(destination)
+        if destination.exists() or destination.is_symlink():
+            if not force:
+                raise SystemExit(f"Destination already exists: {destination}; pass --force after review")
+            _assert_existing_skick(destination)
+            if no_backup:
+                backup = Path(tempfile.mkdtemp(prefix=".skick-replace-backup-", dir=destination.parent))
+                backup.rmdir()
+            else:
+                stamp = datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%SZ")
+                backup = destination.with_name(destination.name + f".backup-{stamp}")
+                if backup.exists() or backup.is_symlink():
+                    raise SystemExit(f"Backup already exists: {backup}")
+            os.replace(destination, backup)
+        try:
+            os.replace(stage, destination)
+            installed = True
+        except BaseException:
+            if backup is not None and backup.exists() and not destination.exists():
+                os.replace(backup, destination)
+                backup = None
+            raise
+        if backup is not None:
+            if no_backup:
+                shutil.rmtree(backup)
+                log("Replaced existing confirmed SKick installation without retained backup (--no-backup).")
+            else:
+                log(f"Existing installation backed up to: {backup}")
+    finally:
+        if stage.exists():
+            shutil.rmtree(stage)
+
+
 def ignore(_directory: str, names: list[str]) -> set[str]:
     ignored = {n for n in names if n in REPO_EXCLUDES or n in FILE_EXCLUDES}
     # GitHub README artwork is repository-only and should not be duplicated into runtime installs.
@@ -154,25 +234,23 @@ def main() -> int:
     status = item.get("status", "")
     declared = item.get("project_paths" if args.scope == "project" else "user_paths", [])
     if args.destination:
-        destination = args.destination.expanduser().resolve()
+        raw_destination = args.destination.expanduser()
+        _refuse_symlink_destination(raw_destination)
+        destination = raw_destination.resolve()
     else:
         if not declared:
             raise SystemExit(f"Target {target!r} has no declared {args.scope} path in this release.")
         if args.path_index < 0 or args.path_index >= len(declared):
             raise SystemExit(f"--path-index out of range; available {args.scope} paths: {declared}")
+        raw_destination = Path(os.path.expandvars(os.path.expanduser(declared[args.path_index])))
+        if args.scope == "project" and not raw_destination.is_absolute():
+            raw_destination = project / raw_destination
+        _refuse_symlink_destination(raw_destination)
         destination = expand_path(declared[args.path_index], project, args.scope)
         _assert_manifest_destination_contained(destination, project, args.scope)
 
-    # Refuse obviously dangerous or recursive destinations before any destructive operation.
-    protected = {Path("/").resolve(), Path.home().resolve(), project.resolve(), source.resolve()}
-    if destination in protected:
-        raise SystemExit(f"Refusing unsafe destination: {destination}")
-    try:
-        destination.relative_to(source)
-    except ValueError:
-        pass
-    else:
-        raise SystemExit("Refusing to install SKick inside its own source tree.")
+    # Protect source trees, their ancestors, and real project data regardless of --force.
+    _refuse_unsafe_destination(source, project, destination, scope=args.scope)
 
     log(f"SKick source: {source}")
     log(f"Target runtime: {target}")
@@ -191,26 +269,13 @@ def main() -> int:
         return 0
 
     if destination.exists() or destination.is_symlink():
-        version_file = destination / "VERSION"
-        version = version_file.read_text(encoding="utf-8").strip() if version_file.is_file() else "unknown"
         if not args.force:
+            version_file = destination / "VERSION"
+            version = version_file.read_text(encoding="utf-8").strip() if version_file.is_file() else "unknown"
             raise SystemExit(f"Destination already exists (version {version}): {destination}. Inspect local changes first, then rerun with --force only if replacement is intended.")
-        if args.no_backup:
-            if destination.is_symlink() or destination.is_file():
-                destination.unlink()
-            else:
-                shutil.rmtree(destination)
-            log("Existing installation removed because --no-backup was explicitly supplied.")
-        else:
-            stamp = datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%SZ")
-            backup = destination.with_name(destination.name + f".backup-{stamp}")
-            if backup.exists():
-                raise SystemExit(f"Backup destination unexpectedly exists: {backup}")
-            shutil.move(str(destination), str(backup))
-            log(f"Existing installation backed up to: {backup}")
+        _assert_existing_skick(destination)
 
-    destination.parent.mkdir(parents=True, exist_ok=True)
-    shutil.copytree(source, destination, ignore=ignore)
+    _publish_install(source, destination, force=args.force, no_backup=args.no_backup, log=log)
     log(f"Installed SKick files at: {destination}")
     log("Runtime discovery is NOT proven by the copy. Reload/refresh the host as documented and verify that a Skill named 'skick' is actually discovered and activated.")
     if args.json:

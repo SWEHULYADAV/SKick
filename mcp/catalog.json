@@ -1,6 +1,6 @@
 {
   "schema_version": 2,
-  "release": "v1.1",
+  "release": "v1.2.0-rc8",
   "policy": "host-native first; activate the smallest trusted task-matched capability set; no silent installs, credentials, production writes, or unknown stdio execution",
   "servers": [
     {

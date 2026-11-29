@@ -35,11 +35,6 @@ from pathlib import Path
 from typing import Any
 
 
-def split_command(command: str, *, platform: str | None = None) -> list[str]:
-    platform = platform or __import__("os").name
-    return shlex.split(command, posix=(platform != "nt"))
-
-
 def utc_now() -> str:
     return datetime.now(timezone.utc).isoformat().replace("+00:00", "Z")
 
@@ -229,7 +224,7 @@ def main() -> int:
     if not args.runner:
         ap.error("--runner is required unless --list is used")
 
-    judge_command = split_command(args.judge_command) if args.judge_command else None
+    judge_command = shlex.split(args.judge_command) if args.judge_command else None
     results: list[dict[str, Any]] = []
     for case in cases:
         for run_index in range(args.repetitions):

@@ -1,6 +1,6 @@
 from __future__ import annotations
 
-from typing import Any
+from typing import Any, Callable
 from uuid import uuid4
 
 from .state import evidence_index, utc_now
@@ -37,6 +37,23 @@ PROOF_STATUSES = {"executed", "tested", "verified", "docs_verified", "live_verif
 
 class ClaimFirewallError(ValueError):
     pass
+
+
+# The verifier is an *out-of-band* capability supplied by a trusted execution
+# host, not a field in user/model-writable state. No host verifier = no live
+# certification. Callers must validate raw traces/artifacts themselves.
+LiveProofVerifier = Callable[[dict[str, Any]], bool]
+
+
+def _trusted_live(item: dict[str, Any], verifier: LiveProofVerifier | None) -> bool:
+    if verifier is None or item.get("status") not in SUCCESS_STATUSES:
+        return False
+    if item.get("type") not in {"runtime_observation", "live_platform_test"}:
+        return False
+    try:
+        return verifier(item) is True
+    except Exception:
+        return False
 
 
 def _claim(state: dict[str, Any], claim_id: str) -> dict[str, Any]:
@@ -90,6 +107,7 @@ def status_supported(
     evidence: list[dict[str, Any]],
     *,
     claim: dict[str, Any] | None = None,
+    live_proof_verifier: LiveProofVerifier | None = None,
 ) -> tuple[bool, str | None]:
     if status not in CLAIM_STATUSES:
         return False, f"unsupported claim status: {status}"
@@ -117,7 +135,7 @@ def status_supported(
 
     if status == "live_verified":
         allowed_types = {"live_platform_test"} if claim_type == "platform_compatibility" else {"runtime_observation", "live_platform_test"}
-        if any(item.get("type") in allowed_types and item.get("status") in SUCCESS_STATUSES for item in relevant):
+        if any(item.get("type") in allowed_types and _trusted_live(item, live_proof_verifier) for item in relevant):
             return True, None
         if claim_type == "platform_compatibility":
             return False, "LIVE_VERIFIED platform compatibility requires successful claim-bound live_platform_test evidence"
@@ -126,20 +144,26 @@ def status_supported(
     if status == "verified":
         if claim_type == "current_fact":
             allowed = {"first_party_documentation", "external_documentation", "browser_result", "runtime_observation", "live_platform_test"}
-            if any(item.get("type") in allowed and item.get("status") in {"observed", "verified", "passed"} and _fresh(item) for item in relevant):
+            if any(item.get("type") in allowed and item.get("status") in {"observed", "verified", "passed"}
+                   and _fresh(item) and (item.get("type") not in {"runtime_observation", "live_platform_test"}
+                                         or _trusted_live(item, live_proof_verifier)) for item in relevant):
                 return True, None
             return False, "VERIFIED current facts require claim-bound current/fresh external or runtime evidence"
         if claim_type == "platform_compatibility":
-            if any(item.get("type") == "live_platform_test" and item.get("status") in SUCCESS_STATUSES for item in relevant):
+            if any(item.get("type") == "live_platform_test" and _trusted_live(item, live_proof_verifier) for item in relevant):
                 return True, None
             return False, "VERIFIED platform compatibility requires claim-bound live_platform_test evidence; use DOCS_VERIFIED for documentation-only proof"
         if claim_type in {"code_change", "security"}:
             allowed = {"test_result", "runtime_observation", "live_platform_test", "benchmark"}
-            if any(item.get("type") in allowed and item.get("status") in SUCCESS_STATUSES for item in relevant):
+            if any(item.get("type") in allowed and item.get("status") in SUCCESS_STATUSES
+                   and (item.get("type") not in {"runtime_observation", "live_platform_test"}
+                        or _trusted_live(item, live_proof_verifier)) for item in relevant):
                 return True, None
             return False, f"VERIFIED {claim_type} claims require successful claim-bound behavioral/test evidence"
         strong_types = {"test_result", "runtime_observation", "live_platform_test", "static_analysis", "browser_result", "benchmark", "command_output"}
-        if any(item.get("type") in strong_types and item.get("status") in SUCCESS_STATUSES for item in relevant):
+        if any(item.get("type") in strong_types and item.get("status") in SUCCESS_STATUSES
+               and (item.get("type") not in {"runtime_observation", "live_platform_test"}
+                    or _trusted_live(item, live_proof_verifier)) for item in relevant):
             return True, None
         return False, "VERIFIED requires successful claim-bound verification evidence, not inference alone"
 
@@ -162,6 +186,7 @@ def add_claim(
     status: str = "planned",
     evidence_ids: list[str] | None = None,
     claim_type: str | None = None,
+    live_proof_verifier: LiveProofVerifier | None = None,
 ) -> str:
     if not text:
         raise ValueError("claim text must not be empty")
@@ -179,7 +204,7 @@ def add_claim(
         "evidence_ids": evidence_ids,
         "updated_at": utc_now(),
     }
-    ok, reason = status_supported(status, evidence, claim=claim)
+    ok, reason = status_supported(status, evidence, claim=claim, live_proof_verifier=live_proof_verifier)
     if not ok:
         raise ClaimFirewallError(reason or "claim status is not supported")
     state.setdefault("claims", []).append(claim)
@@ -193,11 +218,12 @@ def set_claim_status(
     status: str,
     *,
     evidence_ids: list[str] | None = None,
+    live_proof_verifier: LiveProofVerifier | None = None,
 ) -> None:
     claim = _claim(state, claim_id)
     selected_ids = list(claim.get("evidence_ids", [])) if evidence_ids is None else list(evidence_ids)
     evidence = _selected_evidence(state, selected_ids)
-    ok, reason = status_supported(status, evidence, claim=claim)
+    ok, reason = status_supported(status, evidence, claim=claim, live_proof_verifier=live_proof_verifier)
     if not ok:
         raise ClaimFirewallError(reason or "claim status is not supported")
     claim["status"] = status

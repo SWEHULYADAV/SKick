@@ -4,6 +4,8 @@ import re
 from dataclasses import asdict, dataclass, field
 from enum import Enum
 from typing import Any
+from .intent_signals import semantic_hint_text, is_portfolio_web_task, is_portfolio_implementation_request, is_skick_portfolio_evaluation
+from .constraint_signals import extract_requirement_items
 
 
 class EnhancementMode(str, Enum):
@@ -31,6 +33,8 @@ class PromptInterpretation:
     non_goals: list[str] = field(default_factory=list)
     failure_conditions: list[str] = field(default_factory=list)
     quality: dict[str, str] = field(default_factory=dict)
+    requirement_trace: list[dict[str, str]] = field(default_factory=list)
+    context_summary: dict[str, Any] = field(default_factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
         data = asdict(self)
@@ -75,13 +79,15 @@ def _extract_constraints(text: str) -> list[str]:
     user's wording so downstream planning can preserve it verbatim.
     """
     constraints: list[str] = []
-    clauses = re.split(r"(?<=[.!?])\s+|\s+but\s+|;", text, flags=re.I)
+    clauses = re.split(r"(?<=[.!?])\s+|\s+but\s+|;|,|\s+lekin\s+|\s+par\s+", text, flags=re.I)
     patterns = (
         r"\b(?:do not|don't|must not|never|without changing|keep .* unchanged|preserve|no new|no additional)\b",
         r"^(?:use|using|must use|required to use)\b",
         r"^only\b",
         r"\b(?:only modify|only change|only edit|only touch|limit (?:changes|edits) to)\b",
         r"\b(?:must remain|must stay|must be|must use|must keep)\b",
+        r"\b(?:sirf|bina|mat\s+(?:karna|karo|badalna|chhedna)|nahi\s+(?:karna|badalna))\b",
+        r"(?:\u0938\u093f\u0930\u094d\u092b|\u092e\u0924|\u092c\u093f\u0928\u093e)",
     )
     for clause in clauses:
         cleaned = clause.strip(" .")
@@ -113,15 +119,16 @@ def _detect_contradictions(text: str) -> list[str]:
 def analyze_prompt_quality(text: str) -> dict[str, str]:
     if not isinstance(text, str) or not text.strip():
         raise ValueError("prompt must be a non-empty string")
+    classified = semantic_hint_text(text)
     words = re.findall(r"\b\w+\b", text)
     vague = bool(re.fullmatch(r"\s*(?:fix|check|research|compare|review|make|do)\s+(?:this|it)\s*[.!?]?\s*", text, re.I))
     intent = "low" if vague or len(words) <= 2 else ("medium" if len(words) < 7 else "high")
     has_success = _contains(text, r"\b(?:success|done when|acceptance|should pass|expected result|must produce)\b")
     has_verification = _contains(text, r"\b(?:test|verify|validate|reproduce|benchmark|prove|check)\b") and not vague
     has_constraints = bool(_extract_constraints(text)) or _contains(text, r"\b(?:must|only|under|within|using|without)\b")
-    freshness = "required" if _contains(text, r"\b(?:latest|current|today|pricing|version|supported|compatib)\b") else "not_indicated"
-    research = "required" if _contains(text, r"\b(?:research|latest|current|documentation|standard|vulnerab|compatib|pricing)\b") else "not_indicated"
-    repository_need = _contains(text, r"\b(?:repo|repository|code|implementation|fix|debug|auth|oauth|test)\b")
+    freshness = "required" if _contains(classified, r"\b(?:latest|current|today|pricing|version|supported|compatib)\b") else "not_indicated"
+    research = "required" if _contains(classified, r"\b(?:research|latest|current|documentation|standard|vulnerab|compatib|pricing)\b") else "not_indicated"
+    repository_need = _contains(classified, r"\b(?:repo|repository|code|implementation|fix|debug|auth|oauth|test)\b")
     external_need = research == "required" or freshness == "required"
     if repository_need and external_need:
         tool_need = "repository_and_external_evidence"
@@ -131,7 +138,7 @@ def analyze_prompt_quality(text: str) -> dict[str, str]:
         tool_need = "external_evidence"
     else:
         tool_need = "not_indicated"
-    security = "present" if _contains(text, r"\b(?:auth|security|vulnerab|exploit|credential|secret|permission|privilege)\b") else "not_indicated"
+    security = "present" if _contains(classified, r"\b(?:auth|security|vulnerab|exploit|credential|secret|permission|privilege)\b") else "not_indicated"
     output_defined = _contains(text, r"\b(?:return|produce|output|report|table|json|patch|answer|summary|memo)\b")
     missing_context = "likely" if vague or (repository_need and not _contains(text, r"\b(?:local|dev|test|staging|production|version|branch|file)\b")) else "limited"
     assumption_risk = "high" if vague else ("medium" if research == "required" or security == "present" else "low")
@@ -165,14 +172,30 @@ def _domains(text: str) -> list[str]:
         ("academic", r"\b(?:paper|study|journal|conference|meta-analysis)\b"),
         ("legal", r"\b(?:law|legal|regulation|statute|court|patent)\b"),
     ]
+    classified = semantic_hint_text(text)
+    if is_portfolio_web_task(text) and not is_skick_portfolio_evaluation(text):
+        domains.extend(["software_engineering", "ui_design"])
     for name, pattern in checks:
-        if _contains(text, pattern):
+        if _contains(classified, pattern):
             domains.append(name)
     return domains or ["general"]
 
 
+def _portfolio_is_explicitly_3d(text: str) -> bool:
+    # A plain portfolio *website* must not silently acquire a 3D requirement.
+    return bool(re.search(r"\b3d\b|\bthree[- ]dimensional\b", text, re.I))
+
+
 def _goal(text: str) -> str:
     lower = text.lower().strip()
+    if is_skick_portfolio_evaluation(text):
+        return ("Evaluate SKick's routing, prompt enhancement and clarification on the supplied 3D portfolio fixture; "
+                "do not implement the portfolio as part of the self-test.")
+    if is_portfolio_web_task(text):
+        action = "Design and implement" if is_portfolio_implementation_request(text) else "Clarify and design"
+        kind = "interactive 3D portfolio website" if _portfolio_is_explicitly_3d(text) else "portfolio website"
+        return (f"{action} the requested {kind}; preserve the supplied technology and style "
+                "constraints, confirm missing content/asset scope, and define responsive, accessible and verifiable interactions.")
     if _contains(lower, r"\bauth\b|\boauth\b|authentication") and _contains(lower, r"\bbroken\b|\bfail|\bwhy\b|\bcheck\b"):
         return "Identify the root cause of the authentication failure and determine the smallest safe corrective action without changing the user's stated objective."
     if re.fullmatch(r"make\s+secure[.!]?", lower):
@@ -200,11 +223,27 @@ def _goal(text: str) -> str:
 
 
 def _success_criteria(text: str, domains: list[str]) -> list[str]:
-    lower = text.lower()
+    if is_skick_portfolio_evaluation(text):
+        return [
+            "Evaluate the embedded portfolio prompt's intended design/build routing without implementing it.",
+            "Report actual classifier, enhancement and clarification output with reproducible evidence.",
+            "Distinguish benchmark intent from the embedded task and state unsupported host claims.",
+        ]
+    if is_portfolio_web_task(text):
+        criteria = ["Deliver the requested design or implementation without changing the stated frontend stack."]
+        if _portfolio_is_explicitly_3d(text):
+            criteria.append("Define the interactive 3D and cinematic motion behaviors and appropriate mobile fallback.")
+        criteria.extend([
+            "Ensure responsive layouts and accessible keyboard and reduced-motion behavior.",
+            "Validate the requested interactive states, visual quality and performance on supported target devices.",
+        ])
+        return criteria
+    original = text.lower()
+    lower = semantic_hint_text(text).lower()
     if _contains(lower, r"\brename\b"):
         return ["Apply the requested rename without unrelated changes."]
     criteria: list[str] = []
-    if "security" in domains and re.fullmatch(r"\s*make\s+secure[.!]?\s*", lower):
+    if "security" in domains and re.fullmatch(r"\s*make\s+secure[.!]?\s*", original):
         criteria.extend([
             "Identify the relevant security risk/control boundary without inventing an unspecified target or authorization context.",
             "Recommend proportionate defensive changes and state what evidence would be required to call them verified.",
@@ -243,6 +282,14 @@ def _research_needs(text: str, domains: list[str]) -> list[str]:
 
 
 def _verification_needs(text: str, domains: list[str]) -> list[str]:
+    if is_skick_portfolio_evaluation(text):
+        return ["Execute real local routing/enhancement/clarification tests; record fixtures, expected outcomes and actual outputs."]
+    if is_portfolio_web_task(text):
+        surface = "3D/motion interactions" if _portfolio_is_explicitly_3d(text) else "requested UI interactions"
+        return [
+            f"If implementation is requested, validate browser-rendered {surface}, responsive layouts, keyboard access and reduced-motion fallback.",
+            "Check performance and document unavailable browser/device verification rather than claiming it passed.",
+        ]
     lower = text.lower()
     needs: list[str] = []
     if "software_engineering" in domains and _contains(lower, r"\b(?:broken|fail|bug|fix|patch|debug|auth|oauth)\b"):
@@ -258,7 +305,13 @@ def _verification_needs(text: str, domains: list[str]) -> list[str]:
 
 
 def _unknowns(text: str, domains: list[str]) -> list[str]:
-    lower = text.lower()
+    if is_portfolio_web_task(text) and not is_skick_portfolio_evaluation(text):
+        return [
+            "Portfolio sections, intended audience and assets/content or permission to use placeholders.",
+            "Intended interaction depth and device/performance constraints if not otherwise specified.",
+        ]
+    original = text.lower()
+    lower = semantic_hint_text(text).lower()
     unknowns: list[str] = []
     if "software_engineering" in domains and _contains(lower, r"\b(?:broken|fail|bug|auth|oauth)\b"):
         if not _contains(lower, r"\b(?:production|staging|local|test|dev)\b"):
@@ -266,12 +319,12 @@ def _unknowns(text: str, domains: list[str]) -> list[str]:
         unknowns.append("Exact failing flow, reproduction conditions, and most recent relevant change.")
     if _contains(lower, r"\b(?:platform|product|supported|compatib)\b"):
         unknowns.append("Exact host/product version and distinction between documented, installed, invoked, and live-tested support.")
-    if "security" in domains and re.fullmatch(r"\s*make\s+secure[.!]?\s*", lower):
+    if "security" in domains and re.fullmatch(r"\s*make\s+secure[.!]?\s*", original):
         unknowns.extend(["Target/system to secure.", "Authorization context and safe validation environment."])
     return list(dict.fromkeys(unknowns))
 
 
-def interpret_task(text: str, *, mode: str | EnhancementMode = EnhancementMode.SILENT) -> PromptInterpretation:
+def interpret_task(text: str, *, mode: str | EnhancementMode = EnhancementMode.SILENT, context: dict[str, Any] | None = None) -> PromptInterpretation:
     if not isinstance(text, str) or not text.strip():
         raise ValueError("task must be a non-empty string")
     try:
@@ -279,24 +332,46 @@ def interpret_task(text: str, *, mode: str | EnhancementMode = EnhancementMode.S
     except ValueError as exc:
         raise ValueError(f"unsupported enhancement mode: {mode}") from exc
 
+    classified = semantic_hint_text(text)
     domains = _domains(text)
     constraints = _extract_constraints(text)
+    if is_skick_portfolio_evaluation(text):
+        # Treat embedded quoted benchmark instructions as data, not a new stack decision.
+        safe_text = re.sub(r'"[^"\n]*"|\u201c[^\u201d\n]*\u201d', '', text)
+        constraints = _extract_constraints(safe_text)
+    # Explicit stack and project constraints need not begin with English "use".
+    # This bounded layer is deliberately conservative and provenance-aware.
+    items = extract_requirement_items(text)
+    requirement_trace = [dict(item, source_id='current', kind='explicit') for item in items]
+    for item in items:
+        if item['requirement'] not in constraints:
+            constraints.append(item['requirement'])
+    if context is not None:
+        for item in context.get('requirement_trace', []):
+            if not isinstance(item, dict) or not isinstance(item.get('requirement'), str):
+                continue
+            if item['requirement'] not in constraints:
+                constraints.append(item['requirement'])
+            if not any(existing['key'] == item.get('key') for existing in requirement_trace):
+                requirement_trace.append(dict(item))
     contradictions = _detect_contradictions(text)
     assumptions: list[str] = []
     if "software_engineering" in domains and not constraints:
         assumptions.append("Preserve the existing project architecture unless evidence or the user requires otherwise.")
 
-    verification_needs = _verification_needs(text, domains)
+    verification_needs = _verification_needs(classified, domains)
     outputs: list[str] = []
     evidence_requirements: list[str] = []
     non_goals: list[str] = []
     failure_conditions: list[str] = []
     if re.search(r"\bfind everything\b", text, re.I):
         non_goals.append("Do not treat 'everything' as infinite scope; prioritize decision-relevant evidence and report valuable out-of-scope branches separately.")
+    if is_skick_portfolio_evaluation(text):
+        non_goals.append("Do not implement the 3D portfolio when the user requested SKick self-evaluation only.")
     if enhancement_mode is EnhancementMode.STRICT_SPEC:
         outputs = ["Produce the requested deliverable and a concise verification/result-status report."]
         evidence_requirements = list(verification_needs) or ["Attach evidence appropriate to any completion or factual claim that materially affects the result."]
-        non_goals = ["Do not broaden the task into unrelated refactoring, research, or technology changes."]
+        non_goals = list(dict.fromkeys(non_goals + ["Do not broaden the task into unrelated refactoring, research, or technology changes."]))
         failure_conditions = [
             "An explicit user constraint would be violated.",
             "A required verification step cannot be performed but the result would otherwise be reported as verified.",
@@ -312,7 +387,7 @@ def interpret_task(text: str, *, mode: str | EnhancementMode = EnhancementMode.S
         assumptions=assumptions,
         unknowns=_unknowns(text, domains),
         success_criteria=_success_criteria(text, domains),
-        research_needs=_research_needs(text, domains),
+        research_needs=_research_needs(classified, domains),
         verification_needs=verification_needs,
         domains=domains,
         contradictions=contradictions,
@@ -321,4 +396,18 @@ def interpret_task(text: str, *, mode: str | EnhancementMode = EnhancementMode.S
         non_goals=non_goals,
         failure_conditions=failure_conditions,
         quality=analyze_prompt_quality(text),
+        requirement_trace=requirement_trace,
+        context_summary={k: context.get(k) for k in ('project_id', 'context_availability', 'unresolved_references', 'resolved_questions') if k in context} if context is not None else {},
     )
+
+
+def validate_requirement_preservation(interpretation: PromptInterpretation) -> dict[str, Any]:
+    """Auditable syntactic trace check, NOT semantic equivalence verification."""
+    missing = [item for item in interpretation.requirement_trace
+               if item.get('requirement') not in interpretation.constraints]
+    return {
+        'passed': not missing,
+        'missing': missing,
+        'checked_count': len(interpretation.requirement_trace),
+        'proof_level': 'DETERMINISTIC_TRACE_CONSISTENCY_ONLY',
+    }

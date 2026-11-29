@@ -143,6 +143,88 @@
           "blocked"
         ]
       }
+    },
+    "research_source_trail": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "channel",
+          "source",
+          "direction",
+          "status",
+          "verification"
+        ],
+        "properties": {
+          "channel": {
+            "type": "string"
+          },
+          "source": {
+            "type": "string"
+          },
+          "direction": {
+            "enum": [
+              "direct",
+              "lateral"
+            ]
+          },
+          "status": {
+            "enum": [
+              "discovered",
+              "opened",
+              "read_relevant_unit",
+              "blocked",
+              "skipped"
+            ]
+          },
+          "verification": {
+            "const": "SELF_RECORDED_NOT_HOST_ATTESTED"
+          }
+        },
+        "additionalProperties": true
+      }
+    },
+    "research_hypotheses": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "hypothesis",
+          "alternative",
+          "discriminating_test",
+          "outcome",
+          "proof_level"
+        ],
+        "properties": {
+          "hypothesis": {
+            "type": "string"
+          },
+          "alternative": {
+            "type": "string"
+          },
+          "discriminating_test": {
+            "type": "string"
+          },
+          "outcome": {
+            "enum": [
+              "supported",
+              "refuted",
+              "inconclusive",
+              "not_run"
+            ]
+          },
+          "evidence_ids": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "proof_level": {
+            "const": "SELF_REPORTED_NOT_HOST_ATTESTED"
+          }
+        },
+        "additionalProperties": true
+      }
     }
   },
   "additionalProperties": false

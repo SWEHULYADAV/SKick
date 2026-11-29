@@ -80,3 +80,7 @@ Delegation never transfers proof. A Skill, MCP, model or scanner saying â€œdoneâ
 
 ## Domain fingerprint before specialist selection
 Before selecting a coding specialist, fingerprint the active language/framework/toolchain/version with `language-and-framework-intelligence.md`. Before selecting a UI specialist, fingerprint the product/design-system/render surface with `ui-system-and-render-intelligence.md`. Before selecting a security specialist, classify whether the phase is context-building, vulnerability/variant analysis, detection, emulation, DFIR or response using `purple-team-research-and-validation.md`. This prevents a popular but mismatched Skill from winning routing merely because its description is broad.
+
+## Optional local selection evidence (RC7)
+
+The optional `runtime.capabilities.select_capability` provides an **observation-only** fallback. It skips unavailable/unknown capabilities, disallows unapproved external tools, and rejects explicitly high-risk/untrusted external providers. `AVAILABLE` means a route is locally observed/host-declared, not that a connected MCP handshake, authorization grant, task outcome or independent security verification happened. Only actual host actions and audit traces can prove those.

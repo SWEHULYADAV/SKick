@@ -159,3 +159,150 @@ def set_research_coverage(state: dict[str, Any], dimension: str, status: str) ->
         raise ResearchLedgerError("coverage dimension must be non-empty")
     state.setdefault("research_coverage", {})[dimension] = status
     state["updated_at"] = utc_now()
+
+
+SOURCE_INSPECTION_STATUSES = {"discovered", "opened", "read_relevant_unit", "blocked", "skipped"}
+SOURCE_INSPECTION_DIRECTIONS = {"direct", "lateral"}
+
+
+def record_source_inspection(
+    state: dict[str, Any], *, channel: str, source: str, direction: str,
+    status: str, evidence_id: str | None = None, inspected_units: list[str] | None = None,
+    reason: str | None = None,
+) -> dict[str, Any]:
+    """Record an inspectable *self-reported* retrieval step, never host attestation.
+
+    A relevant-unit read must reference an existing evidence record for the
+    same locator and identify specific units inspected. This is a consistency
+    check; an independently verified tool trace is still required for proof.
+    """
+    if not channel or not channel.replace("_", "").isalnum() or not channel[0].isalpha():
+        raise ResearchLedgerError("source channel identifier is invalid")
+    if not isinstance(source, str) or not source.strip():
+        raise ResearchLedgerError("source locator must be non-empty")
+    if direction not in SOURCE_INSPECTION_DIRECTIONS:
+        raise ResearchLedgerError(f"unsupported discovery direction: {direction}")
+    if status not in SOURCE_INSPECTION_STATUSES:
+        raise ResearchLedgerError(f"unsupported source inspection status: {status}")
+    if status in {"blocked", "skipped"} and not (reason and reason.strip()):
+        raise ResearchLedgerError("blocked/skipped source requires a reason")
+    units = [item.strip() for item in (inspected_units or []) if isinstance(item, str) and item.strip()]
+    if status == "read_relevant_unit":
+        if not units:
+            raise ResearchLedgerError("read_relevant_unit requires specific inspected units")
+        if not evidence_id:
+            raise ResearchLedgerError("read_relevant_unit requires source-linked evidence")
+        evidence = evidence_index(state).get(evidence_id)
+        if not evidence:
+            raise ResearchLedgerError("unknown evidence id for source inspection")
+        if evidence.get("source") != source:
+            raise ResearchLedgerError("source locator does not match referenced evidence")
+        if evidence.get("status") not in {"observed", "verified", "passed"}:
+            raise ResearchLedgerError("source evidence has not been observed")
+    elif evidence_id is not None and evidence_id not in evidence_index(state):
+        raise ResearchLedgerError("unknown evidence id for source inspection")
+    record: dict[str, Any] = {
+        "channel": channel,
+        "source": source,
+        "direction": direction,
+        "status": status,
+        "evidence_id": evidence_id,
+        "inspected_units": units,
+        "reason": reason,
+        "verification": "SELF_RECORDED_NOT_HOST_ATTESTED",
+        "recorded_at": utc_now(),
+    }
+    state.setdefault("research_source_trail", []).append(record)
+    state["updated_at"] = utc_now()
+    return record
+
+
+def summarize_source_inspections(state: dict[str, Any], planned_channels: list[str]) -> dict[str, Any]:
+    """Report declared inspection breadth; never infer global recall or accuracy."""
+    records = state.get("research_source_trail", [])
+    visited = {str(item["channel"]) for item in records if item.get("status") not in {"skipped"}}
+    return {
+        "planned_channel_count": len(set(planned_channels)),
+        "recorded_channel_count": len(visited),
+        "read_relevant_unit": sum(item.get("status") == "read_relevant_unit" for item in records),
+        "blocked": sum(item.get("status") == "blocked" for item in records),
+        "never_examined": sorted(set(planned_channels) - visited),
+        "proof_level": "SELF_REPORTED_TRACE_ONLY_NOT_HOST_ATTESTED",
+        "global_completeness": "NOT_MEASURED",
+    }
+
+
+def summarize_candidate_novelty(state: dict[str, Any], candidates: list[dict[str, Any]]) -> dict[str, Any]:
+    """Observed-set novelty; do not equate self-labeled usability with proof.
+
+    Canonicalize exact repository URLs; different URLs are not presumed to be
+    duplicates, and direct candidates precede lateral matches in attribution.
+    """
+    from urllib.parse import urlsplit, urlunsplit
+    records: dict[str, dict[str, Any]] = {}
+    seen_directions: dict[str, set[str]] = {}
+    duplicate_count = 0
+    index = evidence_index(state)
+    for candidate in candidates:
+        if not isinstance(candidate, dict) or candidate.get('direction') not in SOURCE_INSPECTION_DIRECTIONS:
+            raise ResearchLedgerError('candidate must have a direct/lateral direction')
+        url = candidate.get('url')
+        if not isinstance(url, str) or not url.startswith(('https://', 'http://')):
+            raise ResearchLedgerError('candidate must include an HTTP(S) locator')
+        p = urlsplit(url)
+        identity = urlunsplit((p.scheme.lower(), (p.hostname or '').lower(), p.path.rstrip('/').lower(), '', ''))
+        ids = candidate.get('evidence_ids', [])
+        if not isinstance(ids, list) or any(i not in index for i in ids):
+            raise ResearchLedgerError('candidate references unknown evidence ids')
+        seen_directions.setdefault(identity, set()).add(candidate['direction'])
+        if identity in records:
+            duplicate_count += 1
+            # Keep the source with stronger evidence, not simply the first hit.
+            if len(ids) > len(records[identity].get('evidence_ids', [])):
+                records[identity] = dict(candidate)
+            continue
+        records[identity] = dict(candidate)
+    linked_usable = 0
+    for candidate in records.values():
+        candidate_url = str(candidate.get('url', '')).rstrip('/').casefold()
+        if candidate.get('usable') is True and any(
+            index[i]['status'] in {'observed', 'passed', 'verified'}
+            and isinstance(index[i].get('source'), str)
+            and (index[i]['source'].rstrip('/').casefold() == candidate_url
+                 or index[i]['source'].casefold().startswith(candidate_url + '/'))
+            for i in candidate.get('evidence_ids', [])
+        ):
+            linked_usable += 1
+    return {
+        'total_discoveries': len(candidates),
+        'unique_candidates': len(records),
+        'duplicates': duplicate_count,
+        'incremental_lateral_candidates': sum(dirs == {'lateral'} for dirs in seen_directions.values()),
+        'evidence_linked_usable': linked_usable,
+        'global_recall': 'NOT_MEASURED',
+        'proof_level': 'SELF_REPORTED_NOT_HOST_ATTESTED',
+    }
+
+
+def record_hypothesis_assessment(state: dict[str, Any], *, hypothesis: str,
+                                 alternative: str, test: str, outcome: str,
+                                 evidence_ids: list[str] | None = None) -> dict[str, Any]:
+    """Link counterhypothesis outcome to the existing evidence ledger."""
+    if not all(isinstance(x, str) and x.strip() for x in (hypothesis, alternative, test)):
+        raise ResearchLedgerError('hypothesis, alternative and discriminating test must be nonempty')
+    if outcome not in {'supported', 'refuted', 'inconclusive', 'not_run'}:
+        raise ResearchLedgerError('unsupported assessment outcome')
+    ids = list(evidence_ids or [])
+    if outcome in {'supported', 'refuted', 'inconclusive'} and not ids:
+        raise ResearchLedgerError('tested hypothesis outcome needs linked evidence')
+    if any(x not in evidence_index(state) for x in ids):
+        raise ResearchLedgerError('hypothesis references unknown evidence ids')
+    assessment = {
+        'hypothesis': hypothesis, 'alternative': alternative,
+        'discriminating_test': test, 'outcome': outcome, 'evidence_ids': ids,
+        'proof_level': 'SELF_REPORTED_NOT_HOST_ATTESTED',
+        'recorded_at': utc_now(),
+    }
+    state.setdefault('research_hypotheses', []).append(assessment)
+    state['updated_at'] = utc_now()
+    return assessment

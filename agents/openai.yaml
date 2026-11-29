@@ -5,8 +5,6 @@ interface:
   icon_large: assets/icon.png
 policy:
   products:
-  - chatgpt
-  - codex
-  - api
-  - atlas
+  - CHAT
+  - CODEX
   allow_implicit_invocation: true

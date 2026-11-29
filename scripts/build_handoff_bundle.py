@@ -18,6 +18,7 @@ ROOT = Path(__file__).resolve().parents[1]
 if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 from runtime.versioning import read_package_version
+from scripts.safe_release_output import validate_new_output, write_fresh_zip
 
 SELECTED_PACKAGES = [
     "runtime-skill.zip",
@@ -70,6 +71,7 @@ def main() -> int:
         raise SystemExit(f"Invalid SKick source root: {source}")
     if not dist.is_dir():
         raise SystemExit(f"Missing distribution directory: {dist}")
+    out = validate_new_output(source, out, protected_trees=(dist,))
 
     with tempfile.TemporaryDirectory(prefix="skick-handoff-") as td:
         stage = Path(td) / f"skick-{release_label}-universal"
@@ -98,7 +100,7 @@ def main() -> int:
             "AI/agent: read `START_HERE.md` first. For a GitHub/URL-style handoff, also read `BOOTSTRAP_PROMPTS.md` and `source/skick/docs/GITHUB_BOOTSTRAP.md`. Use `INSTALLATION_MANIFEST.json` to identify the actual host runtime (not merely the model/provider) and select either the canonical source under `source/skick/` or the appropriate prebuilt package under `packages/`. Do not execute bundled scripts or install optional dependencies before reading the warnings and runtime adapter.\n",
             encoding="utf-8",
         )
-        zip_tree(stage, out)
+        write_fresh_zip(out, lambda temp: zip_tree(stage, temp))
 
     print(f"Built universal handoff: {out}")
     return 0

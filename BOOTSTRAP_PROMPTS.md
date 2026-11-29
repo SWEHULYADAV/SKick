@@ -1,4 +1,4 @@
-# SKick v1.1 — GitHub Bootstrap Prompts
+# SKick v1.2.0-rc8 — GitHub Bootstrap Prompts
 
 Use these prompts after publishing the **canonical SKick repository root** to GitHub. Replace `<SKICK_GITHUB_URL>` with the repository URL.
 

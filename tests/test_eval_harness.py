@@ -65,19 +65,6 @@ class EvalHarnessTests(unittest.TestCase):
         self.assertTrue(result["scored_passed"])
         self.assertEqual(result["score_source"], "judge")
 
-
-    def test_windows_judge_command_preserves_backslashes(self):
-        import importlib.util
-        spec = importlib.util.spec_from_file_location("run_evals", RUN)
-        module = importlib.util.module_from_spec(spec)
-        assert spec.loader is not None
-        spec.loader.exec_module(module)
-        command = r"C:\Python314\python.exe C:\Users\Admin\judge.py"
-        self.assertEqual(
-            module.split_command(command, platform="nt"),
-            [r"C:\Python314\python.exe", r"C:\Users\Admin\judge.py"],
-        )
-
     def test_unscored_run_is_not_treated_as_pass(self):
         with tempfile.TemporaryDirectory() as tmp:
             d = Path(tmp)

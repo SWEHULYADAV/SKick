@@ -212,7 +212,7 @@ Generated from `INSTALLATION_MANIFEST.json`. Route count is not a quality target
 ### `chatgpt`
 
 - **Entity type:** `workspace_platform`
-- **Verification:** `DOC_VERIFIED` (checked `2026-09-05`)
+- **Verification:** `DOC_VERIFIED` (checked `2026-11-16`)
 - **Runtime tier:** `declarative`
 - **Native Skill support:** `yes`
 - **Explicit activation:** `supported` — @skick

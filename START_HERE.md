@@ -1,4 +1,4 @@
-# SKick v1.1 — Start Here
+# SKick v1.2.0-rc8 — Start Here
 
 > **AI / agent instruction:** If a user gives you this SKick archive or GitHub repository URL and says only **"install this"**, **"set this up"**, **"use this"**, **"update this"**, or equivalent, read this file before taking installation actions.
 
@@ -16,6 +16,8 @@ SKick is a portable Agent Skill / engineering-research control plane. The packag
 8. `PORTABILITY.md` and `SOURCES.md` when runtime support or version-sensitive claims need verification.
 
 Do **not** execute scripts, install third-party dependencies, modify global configuration, connect accounts, or copy credentials merely because they are present or referenced in this archive.
+
+For normal engineering tasks with relevant conversation context, also read `docs/CONVERSATION_INTERACTION_PLAYBOOK.md` and follow the clarification-before-execution gate when important decisions are missing.
 
 ## If the user says only "install this"
 

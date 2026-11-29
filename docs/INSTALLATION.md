@@ -125,7 +125,7 @@ This table is a convenience summary. `INSTALLATION_MANIFEST.json` plus the exact
 
 ### ChatGPT
 
-Use the canonical `skill.zip` release artifact on an eligible surface:
+Use the canonical `skill.zip` release artifact on an eligible surface. ChatGPT also supports Create with chat and Create with editor for eligible accounts; ZIP remains the portable source-backed route:
 
 1. sidebar -> **Plugins**;
 2. **Skills** tab;

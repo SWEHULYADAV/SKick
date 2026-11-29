@@ -14,6 +14,8 @@ Use:
 Search only source families that can materially change the answer. For current facts, prefer structured/current data tools when available and confirm timestamps, units, exchanges, jurisdictions, study status, or effective dates.
 
 ## General web and software
+For a complex tool/library/model search, apply the **multichannel software-source inventory** in `docs/MULTICHANNEL_RESEARCH_PLAYBOOK.md`. It covers search engines, multiple code forges, packages, Hugging Face, Kaggle, literature indexes/papers, Stack Overflow, Reddit/Hacker News/forums, blogs/newsletters/books, YouTube/conference talks, benchmarks and historical/non-English archives. Use only the relevant source families and record exclusions, access blocks and source-reading depth; source names do not imply actual integrations.
+
 - General web search: discovery, current events, vendor docs, standards, public records, and cross-checks.
 - GitHub and other source forges: source code, tests, releases, tags, issues, pull requests, discussions, commits, security advisories, manifests, and CI. For software behavior, source and tests outrank tutorials.
 - Registries and package indexes: version history, dependency metadata, release cadence, provenance, deprecation, and runtime constraints.

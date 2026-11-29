@@ -7,7 +7,8 @@ from typing import Any
 from .model import CapabilitySnapshot
 from .depth import classify_task
 from .modules import compile_modules
-from .prompt_intelligence import EnhancementMode, interpret_task
+from .prompt_intelligence import EnhancementMode, interpret_task, validate_requirement_preservation
+from .conversation import compile_conversation, plan_clarification
 from .research import ResearchLevel, build_research_plan
 from .teaming import TeamRole, build_teaming_plan
 
@@ -59,8 +60,12 @@ def build_execution_plan(
     project_policy: dict[str, Any] | None = None,
     ablations: set[str] | None = None,
     enhancement_mode: str | EnhancementMode = EnhancementMode.SILENT,
+    history: list[dict[str, Any]] | None = None,
+    project_id: str | None = None,
+    interaction: bool = False,
 ) -> dict[str, Any]:
-    interpretation = interpret_task(task, mode=enhancement_mode)
+    context = compile_conversation(task, history=history, project_id=project_id) if history is not None or interaction else None
+    interpretation = interpret_task(task, mode=enhancement_mode, context=context)
     decision = classify_task(task, explicit_depth=explicit_depth)
     research_plan = build_research_plan(task)
     decision = _reconcile_decision(decision, research_plan, explicit_depth=explicit_depth)
@@ -75,7 +80,7 @@ def build_execution_plan(
         ablations=ablations,
         forced_modules=_forced_modules(research_plan, teaming_plan),
     )
-    return {
+    plan = {
         "schema_version": 1,
         "task": task,
         "task_interpretation": interpretation.to_dict(),
@@ -85,3 +90,11 @@ def build_execution_plan(
         "capability_snapshot": capabilities.to_dict(),
         "module_plan": module_plan.to_dict(),
     }
+    if context is not None:
+        plan['conversation_context'] = context
+        plan['constraint_check'] = validate_requirement_preservation(interpretation)
+        if interaction:
+            plan['clarification'] = plan_clarification(context)
+            plan['execution_gate'] = ('AWAITING_CLARIFICATION' if plan['clarification']['needs_user_answer']
+                                      else 'READY_FOR_EXECUTION')
+    return plan

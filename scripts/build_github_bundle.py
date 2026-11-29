@@ -13,7 +13,13 @@ import hashlib
 import shutil
 import tempfile
 import zipfile
+import sys
 from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+if str(ROOT) not in sys.path:
+    sys.path.insert(0, str(ROOT))
+from scripts.safe_release_output import validate_new_output, write_fresh_zip
 
 SKIP_PARTS = {".git", "dist", "releases", "release-artifacts", "__pycache__"}
 SKIP_NAMES = {".DS_Store"}
@@ -68,6 +74,7 @@ def main() -> int:
         raise SystemExit(f"Missing skill.zip: {skill_zip}")
     if not dist.is_dir():
         raise SystemExit(f"Missing distribution directory: {dist}")
+    output = validate_new_output(source, output, protected_inputs=(skill_zip,), protected_trees=(dist,))
 
     with tempfile.TemporaryDirectory(prefix="skick-github-bundle-") as td:
         stage_parent = Path(td)
@@ -95,7 +102,7 @@ def main() -> int:
             "- `SHA256SUMS.txt` — checksums for the generated artifacts in this directory.\n",
             encoding="utf-8",
         )
-        zip_tree(stage, output)
+        write_fresh_zip(output, lambda temp: zip_tree(stage, temp))
 
     print(f"Built GitHub-ready bundle: {output}")
     return 0

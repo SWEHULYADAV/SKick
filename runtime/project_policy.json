@@ -8,5 +8,9 @@
       "profile": "python-vanilla-web",
       "note": "Opt-in starter preference only. Existing project architecture and explicit user constraints always win."
     }
+  },
+  "owner_engineering": {
+    "enabled": true,
+    "note": "User-provided defaults for newly created web-tools; never overwrite user constraints or restructure existing projects."
   }
 }

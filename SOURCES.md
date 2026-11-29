@@ -107,6 +107,18 @@ Where a platform/model still lacks a verified standalone Skill importer, the man
 - Serena repository/documentation: https://github.com/oraios/serena
 
 ## Software and standards research destinations
+### 2026-11-23 cross-channel discovery and review-method recheck
+- GitHub code search syntax and limitations: https://docs.github.com/en/search-github/github-code-search/understanding-github-code-search-syntax and https://docs.github.com/en/search-github/github-code-search/about-github-code-search
+- Hugging Face Hub models/datasets/Spaces search: https://huggingface.co/docs/huggingface_hub/guides/search
+- Kaggle dataset discovery and licenses: https://www.kaggle.com/docs/datasets
+- OpenAlex keyword and semantic discovery: https://help.openalex.org/api/searching/ and https://help.openalex.org/api/semantic-search/
+- Stack Exchange API advanced search: https://api.stackexchange.com/docs/advanced-search
+- YouTube search/caption access limits: https://developers.google.com/youtube/data/reference/rest/v3/search/list and https://developers.google.com/youtube/data/reference/rest/v3/captions
+- Garousi, Felderer and Mantyla (2019), multivocal software engineering reviews: https://doi.org/10.1016/j.infsof.2018.09.006
+- Wohlin (2014), forward/backward snowballing: https://doi.org/10.1145/2601248.2601268
+- PRISMA 2020, transparent inclusion/exclusion reporting (use when appropriate): https://pmc.ncbi.nlm.nih.gov/articles/PMC8005925/
+
+
 Use the owner of the claim where possible: official project docs/source/tests/releases, GitHub/GitLab or native issue tracker, package registries, language/runtime specifications, IETF RFCs, W3C/WHATWG, vendor security advisories, OSV, GitHub Security Advisories, NVD/CVE context, CISA KEV, SBOM/provenance/signature data, and archived tags/docs for historical behavior.
 
 ## Academic / science research destinations
@@ -439,3 +451,28 @@ Skill/design ecosystems were used as reference material only unless separately c
   - Evidence used: documented `.iflow/skills/` project/personal structure, `SKILL.md` contract and `/skills refresh` testing flow.
 - Mux product Skill source: https://github.com/coder/mux/blob/main/.mux/skills/tbench/SKILL.md and https://github.com/coder/mux/blob/main/docs/hooks/tools.mdx
   - Evidence used: product-source `.mux/skills` usage and Agent Skill list/read/write tooling; active release still requires runtime verification.
+
+## 2026-11-16 targeted partial review (candidate; not a blanket platform refresh)
+- OpenAI ChatGPT Skills creation/editor/upload and surface boundaries: https://help.openai.com/en/articles/20001066-skills-in-chatgpt/ (checked 2026-11-16).
+- OpenAI plugin Skill authoring and MCP workflow guidance: https://developers.openai.com/plugins/build/skills (checked 2026-11-16).
+- OpenAI Skills in API, packaging and operational boundaries (API only, not ChatGPT upload limits): https://developers.openai.com/api/docs/guides/tools-skills (checked 2026-11-16).
+- Agent Skills open specification, progressive disclosure, frontmatter: https://agentskills.io/specification (checked 2026-11-16).
+- OpenAI ChatGPT Work and Codex surface distinction: https://help.openai.com/en/articles/20001275-chatgpt-work-and-codex (checked 2026-11-16).
+- Other manifest routes remain at their prior evidence dates until separately reverified; `DOC_VERIFIED` is not a live-host test.
+
+## 2026-11-17 targeted OpenAI contract verification
+
+- `agents/openai.yaml` for plugin-bundled Skills: documented `policy.products` values `CHAT` / `CODEX`; relative icon metadata and `interface` constraints: https://developers.openai.com/plugins/deploy/submission-errors
+- Current ChatGPT Skill creation, upload, edit and workspace gating: https://help.openai.com/en/articles/20001066-skills-in-chatgpt/
+- Skill shape, concise instructions and tool boundaries: https://developers.openai.com/plugins/build/skills
+
+This targeted check does **not** refresh all 62 compatibility routes or establish live ChatGPT account installation.
+
+## RC7 conversation evaluation/security references (reviewed 2026-11-23)
+
+- https://developers.openai.com/api/docs/guides/agent-evals — traces, graders, datasets and repeatable agent evaluation.
+- https://genai.owasp.org/llm2026/llm012026-prompt-injection/ — untrusted retrieved content and memory/context poisoning boundaries.
+- https://owasp.github.io/DevSecOpsGuideline/2-Process/2-2-Develop/2-2-5-AI-Agent-and-MCP-Security/ — least agency, tool vetting, sandboxing and supply-chain controls.
+- https://github.com/agentskills/agentskills — Agent Skills specification and authoring references.
+
+These are guidance sources, not runtime certification or copied third-party modules.

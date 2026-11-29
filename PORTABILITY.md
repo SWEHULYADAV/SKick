@@ -10,17 +10,17 @@ A MiniMax, MiMo, Qwen, Kimi, LongCat, DeepSeek, GLM, ByteDance/Seed, Llama, Nova
 
 ## Support classes
 
-SKick uses explicit support classes rather than pretending all platforms are equivalent:
+`INSTALLATION_MANIFEST.json` is the canonical registry and uses these proof-aware states:
 
-- **VERIFIED** — current first-party documentation/source establishes the relevant Skill/upload contract.
-- **VERIFIED_REPO** — current first-party evidence establishes repository-scoped Skill support, while user/org/global scope may still require separate verification.
-- **VERIFIED_MANAGED_IMPORT** — current product documentation establishes a managed Skill import/share surface without asserting a filesystem root.
-- **VERIFIED_HOST_SPLIT / VERIFIED_INHERITED** — a provider or fork is routed through a documented host/upstream mechanism, with runtime verification still required.
-- **ECOSYSTEM_VERIFIED_RECHECK_FIRST_PARTY** — credible ecosystem tooling documents a path, but first-party confirmation must be rechecked before unattended automation.
-- **HOST_RUNTIME_OR_GENERIC_FALLBACK** — no independent provider-specific Skill root is asserted; install in the actual host or use a non-persistent prompt fallback.
-- **GENERIC_CAPABILITY_BASED** — custom/future runtime; detect capability and implement the open Agent Skills lifecycle when possible.
+- **LIVE_TESTED** - Reproducible, current live host invocation evidence with runtime/version/task.
+- **DOC_VERIFIED** - First-party documentation establishes a supported Skill contract; not live proof.
+- **COMMUNITY_VERIFIED** - Ecosystem/source evidence exists without sufficient current first-party confirmation.
+- **HOST_DEPENDENT** - Model/provider capabilities depend on the actual host agent.
+- **GENERIC_PROMPT_FALLBACK** - Session instructions only; no persistent Skill installation asserted.
+- **BROKEN_UNSUPPORTED** - Verified failure/unsupported route in the scoped environment.
+- **UNKNOWN** - Insufficient evidence to claim compatibility.
 
-These statuses are stored in `INSTALLATION_MANIFEST.json` and rendered in `docs/PLATFORM_CATALOG.md`. Plan, region, account and surface gates are tracked separately in `docs/PLANS_AND_SURFACES.md`; a technically supported Skill format does not imply every account can use it.
+Historical `VERIFIED*` classifications were pre-v1.1 labels; do not treat them as equivalent to live tests. Refresh individual routes against official evidence, without silently upgrading the others. See `docs/PLATFORM_CATALOG.md` and `docs/PLANS_AND_SURFACES.md` for account/surface gates.
 
 ## Portable representations
 

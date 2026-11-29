@@ -10,6 +10,90 @@ ROOT = Path(__file__).resolve().parents[1]
 if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 from runtime.versioning import read_package_version
+
+
+def release_identity_errors(root: Path) -> list[str]:
+    """Check *current* release identities without rejecting historical changelog entries.
+
+    This is intentionally a dependency-free check of the canonical release contract,
+    not a YAML parser or a claim about what any remote ChatGPT installation loaded.
+    """
+    errors: list[str] = []
+    try:
+        release = read_package_version(root)
+    except (ValueError, OSError) as exc:
+        return [f"invalid release identity: {exc}"]
+    label = f"v{release}"
+
+    def read(rel: str) -> str:
+        path = root / rel
+        if not path.is_file():
+            errors.append(f"release identity file missing: {rel}")
+            return ""
+        return path.read_text(encoding="utf-8")
+
+    for rel in ("SKILL.md", "START_HERE.md", "AI_HANDOFF.md", "BOOTSTRAP_PROMPTS.md", "adapters/generic/PROMPT.md"):
+        content = read(rel)
+        match = re.search(r"(?m)^# SKick (v[^\s]+)\b", content)
+        if not match or match.group(1) != label:
+            errors.append(f"release heading mismatch in {rel}: expected {label}")
+
+    handoff = read("AI_HANDOFF.md")
+    match = re.search(r"(?m)^- \*\*Release:\*\*\s*(v[^\s]+)", handoff)
+    if not match or match.group(1) != label:
+        errors.append(f"AI_HANDOFF.md product release mismatch: expected {label}")
+
+    readme = read("README.md")
+    match = re.search(r"(?m)^> \*\*Release status:\*\* SKick `([^`]+)`", readme)
+    if not match or match.group(1) != label:
+        errors.append(f"README.md current release-status mismatch: expected {label}")
+
+    changelog = read("CHANGELOG.md")
+    match = re.search(r"(?m)^## (v[^\s]+)\s", changelog)
+    if not match or match.group(1) != label:
+        errors.append(f"CHANGELOG.md latest section mismatch: expected {label}")
+
+    for rel, keys in (("AI_CONTEXT.json", ("identity", "release")),
+                      ("INSTALLATION_MANIFEST.json", ("package", "release")),
+                      ("mcp/catalog.json", ("release",)),
+                      ("integrations/catalog.json", ("release",)),
+                      ("evals/evals.json", ("release",)),
+                      ("evals/trigger-evals.json", ("release",)),
+                      ("evals/portability-evals.json", ("release",))):
+        try:
+            document = json.loads(read(rel))
+            value = document
+            for key in keys:
+                value = value[key]
+            if value != label:
+                errors.append(f"{rel} release mismatch: expected {label}")
+        except (ValueError, KeyError, TypeError) as exc:
+            errors.append(f"{rel} release identity cannot be parsed: {exc}")
+
+    try:
+        manifest_version = json.loads(read("INSTALLATION_MANIFEST.json"))["package"]["version"]
+        if manifest_version != release:
+            errors.append(f"INSTALLATION_MANIFEST.json package version mismatch: expected {release}")
+    except (ValueError, KeyError, TypeError) as exc:
+        errors.append(f"INSTALLATION_MANIFEST.json package version missing: {exc}")
+
+    metadata = read("agents/openai.yaml")
+    icons = re.findall(r"(?m)^\s*icon_(?:small|large):\s*([^\s#]+)", metadata)
+    if len(icons) != 2:
+        errors.append("agents/openai.yaml must reference both icons")
+    for icon in icons:
+        name = icon.strip("\"'")
+        path = (root / name).resolve()
+        if not name.startswith("assets/") or not name.endswith(".png") or not path.is_relative_to(root.resolve()):
+            errors.append(f"agents/openai.yaml has unsafe/non-PNG icon: {name}")
+        elif not path.is_file() or path.read_bytes()[:8] != b"\x89PNG\r\n\x1a\n":
+            errors.append(f"agents/openai.yaml references missing/invalid PNG icon: {name}")
+    policy = metadata.split("policy:", 1)[-1]
+    products = re.findall(r"(?m)^\s*-\s*(CHAT|CODEX|[A-Za-z_-]+)\s*$", policy)
+    if "policy:" not in metadata or set(products) != {"CHAT", "CODEX"} or len(products) != 2:
+        errors.append("agents/openai.yaml products must be exactly CHAT and CODEX for this package")
+    return errors
+
 REQUIRED = [
     ".gitignore", ".gitattributes", ".github/workflows/validate.yml", "LICENSE", "SECURITY.md",
     "VERSION", "SKILL.md", "SPEC.md", "START_HERE.md", "AI_HANDOFF.md", "AI_CONTEXT.json", "INSTALLATION_MANIFEST.json", "CONTRIBUTING.md", "agents/openai.yaml", "README.md", "CHANGELOG.md",
@@ -67,6 +151,9 @@ REQUIRED = [
     "runtime/depth_model.json", "runtime/module_catalog.json", "runtime/module_policies.json", "runtime/project_policy.json",
     "schemas/runtime-state.schema.json", "schemas/evidence-ledger.schema.json", "schemas/claim.schema.json", "schemas/module-plan.schema.json", "schemas/project-policy.schema.json", "schemas/eval-result.schema.json", "schemas/installation-manifest.schema.json",
     "schemas/task-interpretation.schema.json", "schemas/research-plan.schema.json", "schemas/teaming-plan.schema.json", "schemas/research-finding.schema.json",
+    "core/owner-engineering-profile.md", "docs/ENGINEERING_REFERENCE_ADAPTATIONS.md",
+    "scripts/verify_owner_project.py", "evals/owner-engineering-behavioral-fixture.json",
+    "tests/test_owner_project_contract.py", "tests/test_owner_skill_contract.py",
     "tests/research-prompts.md", "tests/package-manifest.txt",
 ]
 
@@ -132,6 +219,8 @@ def main() -> int:
     release = read_package_version(root)
     release_label = f"v{release}"
     errors: list[str] = []
+
+    errors.extend(release_identity_errors(root))
 
     for rel in REQUIRED:
         if not (root / rel).is_file():

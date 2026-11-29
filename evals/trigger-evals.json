@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "release": "v1.1",
+  "release": "v1.2.0-rc8",
   "note": "Balanced static trigger set; run repeatedly in each target runtime to measure actual trigger behavior.",
   "cases": [
     {

@@ -213,3 +213,33 @@ def load_declared_capabilities(path: Path) -> dict[str, dict[str, Any]]:
     if not isinstance(data, dict):
         raise ValueError("capability declaration must be an object or contain a capabilities object")
     return {str(k): dict(v) for k, v in data.items() if isinstance(v, dict)}
+
+
+def select_capability(snapshot: CapabilitySnapshot, phase: str, *,
+                      preferred: tuple[str, ...] | list[str],
+                      allow_external: bool = False) -> dict[str, Any]:
+    """Resolve observable availability, never automatically invoke a provider.
+
+    Host declarations are useful hints; the resulting route is not a handshake,
+    permission grant, security attestation, or evidence of successful action.
+    """
+    external = {'mcp', 'external_skill', 'web_search', 'web_open', 'browser_automation', 'subagents'}
+    blocked: list[str] = []
+    unknown: list[str] = []
+    for name in preferred:
+        record = snapshot.capabilities.get(name)
+        if record is None or record.state in {CapabilityState.UNKNOWN, CapabilityState.HOST_DEPENDENT}:
+            unknown.append(name)
+            continue
+        if record.state is not CapabilityState.AVAILABLE:
+            blocked.append(name)
+            continue
+        if name in external and (not allow_external or record.trust_level == 'untrusted'
+                                 or record.safety_risk in {'high', 'critical'}):
+            blocked.append(name)
+            continue
+        return {'phase': phase, 'status': 'AVAILABLE', 'provider': name, 'selected': [name],
+                'observed_state': record.state.value, 'execution': 'NOT_RUN',
+                'unknown': unknown, 'blocked': blocked}
+    return {'phase': phase, 'status': 'BLOCKED', 'provider': None, 'selected': [],
+            'execution': 'NOT_RUN', 'unknown': unknown, 'blocked': blocked}

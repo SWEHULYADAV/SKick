@@ -2,7 +2,7 @@ from __future__ import annotations
 
 from typing import Any
 
-from .claims import status_supported
+from .claims import LiveProofVerifier, status_supported
 from .state import evidence_index
 
 
@@ -24,16 +24,17 @@ LABELS = {
 }
 
 
-def _effective_status(claim: dict[str, Any], index: dict[str, dict[str, Any]]) -> tuple[str, str | None]:
+def _effective_status(claim: dict[str, Any], index: dict[str, dict[str, Any]], *,
+                      live_proof_verifier: LiveProofVerifier | None = None) -> tuple[str, str | None]:
     status = str(claim.get("status", "unknown"))
     evidence = [index[eid] for eid in claim.get("evidence_ids", []) if eid in index]
-    ok, reason = status_supported(status, evidence, claim=claim)
+    ok, reason = status_supported(status, evidence, claim=claim, live_proof_verifier=live_proof_verifier)
     if ok:
         return status, None
     return "unknown", f"claim firewall downgraded unsupported status {status}: {reason}"
 
 
-def render_report(state: dict[str, Any]) -> str:
+def render_report(state: dict[str, Any], *, live_proof_verifier: LiveProofVerifier | None = None) -> str:
     index = evidence_index(state)
     lines = [
         f"SKick run: {state.get('run_id', 'unknown')}",
@@ -45,7 +46,7 @@ def render_report(state: dict[str, Any]) -> str:
     if not state.get("claims"):
         lines.append("- [UNKNOWN] No explicit completion claim recorded.")
     for claim in state.get("claims", []):
-        status, note = _effective_status(claim, index)
+        status, note = _effective_status(claim, index, live_proof_verifier=live_proof_verifier)
         lines.append(f"- [{LABELS.get(status, status.upper())}] {claim.get('text', '')}")
         if claim.get("evidence_ids"):
             lines.append("  Evidence: " + ", ".join(str(x) for x in claim["evidence_ids"]))

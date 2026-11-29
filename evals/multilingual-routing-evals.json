@@ -1,0 +1,223 @@
+{
+  "schema_version": 1,
+  "description": "Deterministic multilingual fallback routing tests; not live model behavior.",
+  "cases": [
+    {
+      "id": "hi-repo-debug",
+      "operation": "classify",
+      "task": "Mere repo ka bug theek karo aur tests chalao",
+      "expect": {
+        "activate": true,
+        "depth": [
+          "standard",
+          "deep",
+          "exhaustive"
+        ],
+        "mode": [
+          "debug"
+        ]
+      }
+    },
+    {
+      "id": "hi-security",
+      "operation": "classify",
+      "task": "Is repository ki suraksha janch karo",
+      "expect": {
+        "activate": true,
+        "depth": [
+          "standard",
+          "deep",
+          "exhaustive"
+        ],
+        "mode": [
+          "security"
+        ]
+      }
+    },
+    {
+      "id": "devanagari-security",
+      "operation": "classify",
+      "task": "इस रिपॉजिटरी की सुरक्षा जांच करो",
+      "expect": {
+        "activate": true,
+        "depth": [
+          "standard",
+          "deep",
+          "exhaustive"
+        ],
+        "mode": [
+          "security"
+        ]
+      }
+    },
+    {
+      "id": "hinglish-maintain",
+      "operation": "classify",
+      "task": "@SKick isko update karo aur poora test karo",
+      "expect": {
+        "activate": true,
+        "depth": [
+          "standard",
+          "deep",
+          "exhaustive"
+        ],
+        "mode": [
+          "maintain"
+        ]
+      }
+    },
+    {
+      "id": "hinglish-research",
+      "operation": "classify",
+      "task": "Isko detail me research karo",
+      "expect": {
+        "activate": true,
+        "depth": [
+          "standard",
+          "deep",
+          "exhaustive"
+        ],
+        "mode": [
+          "research"
+        ]
+      }
+    },
+    {
+      "id": "hi-fix-file",
+      "operation": "classify",
+      "task": "Sirf is file ko change karo, baaki touch mat karna",
+      "expect": {
+        "activate": false,
+        "depth": [
+          "quick"
+        ],
+        "mode": [
+          "build"
+        ]
+      }
+    },
+    {
+      "id": "hinglish-debug",
+      "operation": "classify",
+      "task": "Yeh error kyu aa raha hai? Theek karo aur tests chalao",
+      "expect": {
+        "activate": true,
+        "depth": [
+          "standard",
+          "deep",
+          "exhaustive"
+        ],
+        "mode": [
+          "debug"
+        ]
+      }
+    },
+    {
+      "id": "hinglish-skill-maintain",
+      "operation": "classify",
+      "task": "SKick ko update karo security review ke saath",
+      "expect": {
+        "activate": true,
+        "depth": [
+          "standard",
+          "deep",
+          "exhaustive"
+        ],
+        "mode": [
+          "maintain"
+        ]
+      }
+    },
+    {
+      "id": "hi-creative-negative",
+      "operation": "classify",
+      "task": "Hindi mein 2 line ki kavita likho",
+      "expect": {
+        "activate": false,
+        "depth": [
+          "quick"
+        ],
+        "mode": [
+          "research"
+        ]
+      }
+    },
+    {
+      "id": "tiny-format-negative",
+      "operation": "classify",
+      "task": "Format this one-line JSON object",
+      "expect": {
+        "activate": false,
+        "depth": [
+          "quick"
+        ],
+        "mode": [
+          "research"
+        ]
+      }
+    },
+    {
+      "id": "plain-explain-negative",
+      "operation": "classify",
+      "task": "Explain what recursion means",
+      "expect": {
+        "activate": false,
+        "depth": [
+          "quick"
+        ],
+        "mode": [
+          "research"
+        ]
+      }
+    },
+    {
+      "id": "explicit-overrides-tiny",
+      "operation": "classify",
+      "task": "@SKick simple line typo fix kar do",
+      "expect": {
+        "activate": true,
+        "depth": [
+          "quick",
+          "standard",
+          "deep",
+          "exhaustive"
+        ],
+        "mode": [
+          "build"
+        ]
+      }
+    },
+    {
+      "id": "devanagari-research",
+      "operation": "classify",
+      "task": "इस विषय पर गहराई से शोध करो",
+      "expect": {
+        "activate": true,
+        "depth": [
+          "standard",
+          "deep",
+          "exhaustive"
+        ],
+        "mode": [
+          "research"
+        ]
+      }
+    },
+    {
+      "id": "english-regression",
+      "operation": "classify",
+      "task": "Fix failing tests in this repo and verify the change",
+      "expect": {
+        "activate": true,
+        "depth": [
+          "standard",
+          "deep",
+          "exhaustive"
+        ],
+        "mode": [
+          "debug"
+        ]
+      }
+    }
+  ]
+}

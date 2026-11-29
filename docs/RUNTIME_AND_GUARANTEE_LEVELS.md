@@ -51,3 +51,17 @@ SKick never upgrades one proof layer into another automatically:
 ## Capability state vocabulary
 
 Use `available`, `unavailable`, `unknown`, `restricted`, `permission_required`, or `host_dependent`. Unknown is a first-class state and must not be filled with an optimistic guess.
+
+## Live-proof authenticity boundary (v1.2.0-rc4)
+
+The local evidence ledger is caller/model-writable JSON; a record claiming
+`type=live_platform_test` and `status=passed` does not authenticate itself.
+`LIVE_VERIFIED`, or platform `VERIFIED` derived from live evidence, now fail
+closed without an **out-of-band, trusted host-supplied** `live_proof_verifier`.
+A verifier must check actual independent tool traces, raw test output and
+artifact identity, and must be passed again when rendering reports. The
+public Python callback is an integration contract, **not a privilege boundary**:
+code controlling the callback can lie. When no independently trusted host is
+available, report `NOT TESTED` or `BLOCKED` and never claim live success.
+Ordinary `TESTED` statuses are still local ledger assertions unless their
+underlying output artifacts are independently checked.

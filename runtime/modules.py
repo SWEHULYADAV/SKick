@@ -7,6 +7,7 @@ from pathlib import Path
 from typing import Any
 
 from .budget import DEFAULT_MODULE_BUDGETS, ESTIMATE_METHOD, estimate_file_tokens
+from .intent_signals import semantic_hint_text
 from .model import CapabilitySnapshot, CapabilityState, DepthDecision
 
 
@@ -114,11 +115,14 @@ def _activation_reasons(entry: dict[str, Any], task: str, decision: DepthDecisio
             break
     project_policy = entry.get("project_policy")
     if project_policy:
-        if _policy_value(policy, project_policy) is True:
-            reasons.append(f"project policy enabled: {project_policy}")
-        else:
+        if _policy_value(policy, project_policy) is not True:
             # Policy-gated modules cannot be selected merely by task keywords.
             return []
+        if reasons:
+            reasons.append(f"project policy enabled: {project_policy}")
+        elif not (entry.get("task_patterns") or entry.get("modes") or entry.get("always_for_activated")):
+            # Policy-only modules intentionally activate on enabled policy alone.
+            reasons.append(f"project policy enabled: {project_policy}")
     return reasons
 
 
@@ -133,6 +137,7 @@ def compile_modules(
     ablations: set[str] | None = None,
     forced_modules: dict[str, str] | None = None,
 ) -> ModulePlan:
+    task = semantic_hint_text(task)
     root = root.resolve()
     budget = int(budget_tokens if budget_tokens is not None else DEFAULT_MODULE_BUDGETS[decision.depth])
     root_tokens = estimate_file_tokens(root / "SKILL.md")

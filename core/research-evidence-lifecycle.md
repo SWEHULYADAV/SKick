@@ -37,6 +37,9 @@ A search snippet, catalog card, AI summary or citation list is discovery metadat
 
 Follow promising discovery leads to the canonical source whenever practical.
 
+For broad software/tool searches use `docs/MULTICHANNEL_RESEARCH_PLAYBOOK.md` to separate `selected/considered` source families from `NOT_RUN/SEARCHED/OPENED/READ/BLOCKED` *executed* source actions. A record marked `read_relevant_unit` must identify the exact inspected unit and source-linked evidence, but remains self-reported until an independent host trace verifies it.
+
+
 ## Claim ledger
 For each load-bearing conclusion capture:
 
@@ -106,3 +109,9 @@ When external research causes a durable SKick/Skill change, record:
 - eval or failure mode that should protect the new rule.
 
 A researched idea becomes a durable Skill rule only after it survives overlap/security/portability checks and has a plausible validation path.
+
+## Observed-set novelty and counterhypothesis reporting (RC7)
+
+Use existing evidence/source trails and `runtime/research_ledger.py` to report **observed** unique candidates, duplicates, incremental *lateral-only* candidates, and source-linked usable candidates. Do not count repeated direct+lateral matches twice, or treat self-declared viability without source-linked evidence as verified. These metrics do not estimate global search recall.
+
+Record important competing hypotheses and a discriminating test; claim supported/refuted/inconclusive only with linked evidence IDs. Self-reported test/evidence entries are not independent host execution traces. Stop when further branches cannot materially change the decision, and preserve rejected alternatives and decision-flip conditions.

@@ -48,6 +48,83 @@ SOURCE_ROUTES: dict[str, list[str]] = {
 }
 
 
+# A discovery SURFACE inventory, not a claim that any site was searched. The
+# actual host chooses permitted browser/API/MCP tools; no site is scraped here.
+# Keyed channel IDs deliberately refer to evidence families, not one vendor.
+SOFTWARE_DISCOVERY_CHANNELS: dict[str, tuple[str, str]] = {
+    "search_engines": ("official documentation project tool", "alternate name synonyms translated terminology site searches"),
+    "primary_official": ("official architecture API release notes", "limitations migration historical names configuration changes"),
+    "code_forges": ("GitHub GitLab Codeberg repository implementation", "unique project names similar behavior symbol code search forks"),
+    "code_history": ("commits issues pull requests discussions", "rejected proposals regressions feature requests hidden flags"),
+    "package_registries": ("PyPI npm crates.io package releases license", "renamed packages dependency alternatives deprecated modules"),
+    "model_hubs": ("Hugging Face models Spaces model cards", "related tags alternate architectures checkpoints tasks"),
+    "dataset_notebooks": ("Kaggle Hugging Face datasets notebooks benchmarks", "dataset aliases competition solutions derived datasets"),
+    "academic_indexes": ("OpenAlex Semantic Scholar Crossref citation graph", "semantic equivalents backward forward citation snowballing"),
+    "papers_publishers": ("arXiv conferences journals full papers", "negative results limitations supplementary materials replicas"),
+    "developer_qa": ("Stack Overflow Stack Exchange accepted fixes", "question wording error messages obscure workarounds"),
+    "public_communities": ("Reddit Hacker News forums public mailing lists", "field failures niche tools non-English reports comparisons"),
+    "engineering_blogs": ("maintainer blog engineering articles technical writeups", "production incidents architecture alternatives version caveats"),
+    "newsletters_books": ("technical newsletters books chapters bibliographies", "outdated names historical origins adjacent domain vocabulary"),
+    "videos_talks": ("YouTube talks demos tutorials conference sessions", "transcripts demos named alternatives linked slides code"),
+    "benchmarks_artifacts": ("benchmark repositories reproducibility evaluation data", "failure cases benchmark exclusion datasets metrics"),
+    "archives_non_english": ("archives old documentation international project mirrors", "renamed archived translations alternative ecosystems"),
+    "standards_security": ("protocol specifications security advisories licenses", "abuse cases policy caveats deprecated protocols"),
+}
+
+
+def _software_discovery(text: str, domain: str) -> bool:
+    if domain in {"software_library", "open_source_project"}:
+        return True
+    lower = text.lower()
+    software_term = re.search(r"\b(?:tool|software|repository|repos?|github|gitlab|library|framework|plugin|mcp|model|app|codebase|open[ -]source)\b", lower)
+    discovery_term = re.search(r"\b(?:find|discover|search|research|compare|select|choose|evaluate|investigate|build|recommend|alternatives?|khoj(?:na|ni|o|e)?|dhund(?:o|na)|dhoond(?:o|na))\b", lower)
+    return bool(software_term and discovery_term)
+
+
+def plan_discovery_channels(text: str, level: ResearchLevel, domain: str) -> dict[str, dict[str, str]]:
+    """Consider a wide software source universe while keeping search non-mechanical.
+
+    Selected = intended search, NOT evidence of access, search, reading or proof.
+    Unselected channels retain a reason for audit. Runtime tool limitations
+    must later be marked BLOCKED, never silently treated as searched.
+    """
+    if level is ResearchLevel.NONE or not _software_discovery(text, domain):
+        return {}
+    if level is ResearchLevel.EXHAUSTIVE:
+        initial_count = len(SOFTWARE_DISCOVERY_CHANNELS)
+    elif level in {ResearchLevel.DEEP, ResearchLevel.LATERAL, ResearchLevel.ADVERSARIAL}:
+        initial_count = 12
+    elif level is ResearchLevel.STANDARD:
+        initial_count = 5
+    else:
+        initial_count = 2
+    # Explicitly named surfaces are selected even in otherwise selective plans.
+    named = {
+        "github": "code_forges", "gitlab": "code_forges", "hugging face": "model_hubs",
+        "huggingface": "model_hubs", "kaggle": "dataset_notebooks", "youtube": "videos_talks",
+        "reddit": "public_communities", "stack overflow": "developer_qa",
+        "stackoverflow": "developer_qa", "newsletter": "newsletters_books",
+        "books": "newsletters_books", "paper": "papers_publishers",
+    }
+    explicit = {channel for term, channel in named.items() if term in text.lower()}
+    # Original task lives once in question_map; do not repeat up to 200 task
+    # characters in every channel and explode the context window.
+    result: dict[str, dict[str, str]] = {}
+    for i, (channel, (direct, lateral)) in enumerate(SOFTWARE_DISCOVERY_CHANNELS.items()):
+        selected = i < initial_count or channel in explicit
+        record = {
+            "selection": "selected" if selected else "considered",
+            "reason": "candidate" if selected else "defer: lower expected information gain at this depth",
+            "execution": "NOT_RUN",
+        }
+        if selected:
+            # Query extensions; prepend the user's canonical task when executing.
+            record["direct_query"] = direct
+            record["lateral_query"] = lateral
+        result[channel] = record
+    return result
+
+
 RESEARCH_BUDGETS: dict[ResearchLevel, dict[str, int]] = {
     ResearchLevel.NONE: {"max_queries": 0, "max_sources": 0, "max_source_classes": 0},
     ResearchLevel.LIGHT: {"max_queries": 2, "max_sources": 3, "max_source_classes": 2},
@@ -79,6 +156,7 @@ class ResearchPlan:
     output_mode: str = "answer"
     hypothesis_dimensions: list[str] = field(default_factory=list)
     graph: dict[str, Any] = field(default_factory=dict)
+    source_channels: dict[str, dict[str, str]] = field(default_factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
         data = asdict(self)
@@ -105,6 +183,9 @@ def _research_level(text: str) -> ResearchLevel:
     if re.search(r"\b(?:latest|current|supported|compatib|pricing|release|version|vulnerab|security advisory)\b", lower):
         return ResearchLevel.STANDARD
     if re.search(r"\b(?:research|look up|documentation|standard|specification|paper|study)\b", lower):
+        return ResearchLevel.STANDARD
+    # Romanized Hindi discovery verbs are opt-in research cues, not general conversation triggers.
+    if re.search(r"\b(?:khoj(?:na|ni|o|e)?|dhund(?:o|na)|dhoond(?:o|na))\b", lower):
         return ResearchLevel.STANDARD
     if re.search(r"\b(?:why|how does|compare)\b", lower):
         return ResearchLevel.LIGHT
@@ -232,6 +313,7 @@ def build_research_plan(
         )
 
     sources = route_source_classes(domain)
+    source_channels = plan_discovery_channels(text, level, domain)
     strategies = ["direct"]
     if level in {ResearchLevel.STANDARD, ResearchLevel.DEEP, ResearchLevel.LATERAL, ResearchLevel.ADVERSARIAL, ResearchLevel.EXHAUSTIVE}:
         strategies.append("cross_check")
@@ -301,6 +383,15 @@ def build_research_plan(
             "data", "state", "timing", "concurrency", "environment", "dependency", "configuration",
             "network", "cache", "authentication", "authorization", "permissions", "version_mismatch",
         ]
+
+    # A ceiling, not a promise of exhaustive retrieval. Allow wide software
+    # discovery without pretending that planned source families were visited.
+    budget = dict(RESEARCH_BUDGETS[level])
+    selected_count = sum(item["selection"] == "selected" for item in source_channels.values())
+    if level is ResearchLevel.EXHAUSTIVE and source_channels:
+        budget["max_source_classes"] = max(budget["max_source_classes"], selected_count)
+        budget["max_queries"] = max(budget["max_queries"], selected_count * 2)
+        budget["max_sources"] = max(budget["max_sources"], selected_count * 3)
     output_mode = _select_output_mode(text, level)
     return ResearchPlan(
         level=level,
@@ -316,7 +407,8 @@ def build_research_plan(
             "Stop when material contradictions are resolved or explicitly remain unresolved.",
             "Stop when additional search is repetitive/diminishing-return or the declared budget is reached.",
         ],
-        budget=dict(RESEARCH_BUDGETS[level]),
+        budget=budget,
+        source_channels=source_channels,
         failure_taxonomy=[
             "NO_AUTHORITATIVE_SOURCE", "STALE_EVIDENCE", "CONFLICTING_SOURCES", "INSUFFICIENT_ACCESS", "PAYWALL",
             "RUNTIME_TEST_UNAVAILABLE", "VERSION_UNKNOWN", "SOURCE_CODE_UNAVAILABLE", "NETWORK_UNAVAILABLE", "AMBIGUOUS_ENTITY",

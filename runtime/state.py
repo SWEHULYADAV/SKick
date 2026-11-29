@@ -69,6 +69,8 @@ def new_run_state(
         "research_findings": [],
         "research_frontier": dict((research_plan or {}).get("frontier", {"resolved": [], "unresolved": []})),
         "research_coverage": dict((research_plan or {}).get("coverage", {})),
+        "research_source_trail": [],
+        "research_hypotheses": [],
         "budget": {},
         "evidence": [],
         "claims": [],
@@ -177,4 +179,8 @@ def validate_state(state: dict[str, Any]) -> list[str]:
         errors.append("research_frontier must be an object")
     if "research_coverage" in state and not isinstance(state["research_coverage"], dict):
         errors.append("research_coverage must be an object")
+    if "research_hypotheses" in state and not isinstance(state["research_hypotheses"], list):
+        errors.append("research_hypotheses must be an array")
+    if "research_source_trail" in state and not isinstance(state["research_source_trail"], list):
+        errors.append("research_source_trail must be an array")
     return errors

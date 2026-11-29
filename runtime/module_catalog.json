@@ -123,7 +123,7 @@
       "optional_capabilities": [],
       "required_provider": null,
       "project_policy": null,
-      "estimated_context_tokens": 1542,
+      "estimated_context_tokens": 1673,
       "estimate_method": "utf8_bytes_div_4"
     },
     {
@@ -169,7 +169,7 @@
       "optional_capabilities": [],
       "required_provider": null,
       "project_policy": null,
-      "estimated_context_tokens": 729,
+      "estimated_context_tokens": 1001,
       "estimate_method": "utf8_bytes_div_4"
     },
     {
@@ -192,7 +192,7 @@
       "optional_capabilities": [],
       "required_provider": null,
       "project_policy": null,
-      "estimated_context_tokens": 1809,
+      "estimated_context_tokens": 2369,
       "estimate_method": "utf8_bytes_div_4"
     },
     {
@@ -1074,6 +1074,38 @@
       "estimate_method": "utf8_bytes_div_4"
     },
     {
+      "id": "owner-engineering-profile",
+      "path": "core/owner-engineering-profile.md",
+      "title": "Owner Engineering Profile - Structure, Vanilla UI, Proof and MCP",
+      "priority": 74,
+      "mandatory": false,
+      "always_for_activated": false,
+      "modes": [],
+      "depths": [
+        "quick",
+        "standard",
+        "deep",
+        "exhaustive"
+      ],
+      "task_patterns": [
+        "\\b(?:build|create|develop|implement|scaffold|design)\\b.{0,100}\\b(?:new|greenfield|from scratch)\\b.{0,100}\\b(?:web|gui|dashboard|app|tool|site)\\b",
+        "\\b(?:new|greenfield)\\s+(?:python\\s+|flask\\s+|fastapi\\s+)?(?:web\\s+|gui\\s+|dashboard\\s+)?(?:tool|app|application|project|site)\\b",
+        "\\b(?:build|create|develop|design)\\b.{0,80}\\b(?:python|flask|fastapi)\\b.{0,80}\\b(?:web|gui|dashboard|app|tool)\\b"
+      ],
+      "domains": [
+        "owner_conventions",
+        "greenfield",
+        "engineering",
+        "web"
+      ],
+      "required_capabilities": [],
+      "optional_capabilities": [],
+      "required_provider": null,
+      "project_policy": "owner_engineering.enabled",
+      "estimated_context_tokens": 2154,
+      "estimate_method": "utf8_bytes_div_4"
+    },
+    {
       "id": "performance-and-reliability",
       "path": "core/performance-and-reliability.md",
       "title": "Performance and Reliability Research",
@@ -1148,7 +1180,7 @@
       "optional_capabilities": [],
       "required_provider": null,
       "project_policy": null,
-      "estimated_context_tokens": 1506,
+      "estimated_context_tokens": 2309,
       "estimate_method": "utf8_bytes_div_4"
     },
     {
@@ -1373,7 +1405,7 @@
       "optional_capabilities": [],
       "required_provider": null,
       "project_policy": null,
-      "estimated_context_tokens": 1291,
+      "estimated_context_tokens": 1582,
       "estimate_method": "utf8_bytes_div_4"
     },
     {
@@ -1419,7 +1451,7 @@
       "optional_capabilities": [],
       "required_provider": null,
       "project_policy": null,
-      "estimated_context_tokens": 3196,
+      "estimated_context_tokens": 3330,
       "estimate_method": "utf8_bytes_div_4"
     },
     {
@@ -1652,7 +1684,7 @@
       "optional_capabilities": [],
       "required_provider": null,
       "project_policy": null,
-      "estimated_context_tokens": 1518,
+      "estimated_context_tokens": 1586,
       "estimate_method": "utf8_bytes_div_4"
     },
     {
@@ -1752,7 +1784,7 @@
       "optional_capabilities": [],
       "required_provider": null,
       "project_policy": null,
-      "estimated_context_tokens": 834,
+      "estimated_context_tokens": 917,
       "estimate_method": "utf8_bytes_div_4"
     },
     {
@@ -1840,7 +1872,7 @@
       "optional_capabilities": [],
       "required_provider": null,
       "project_policy": null,
-      "estimated_context_tokens": 654,
+      "estimated_context_tokens": 1197,
       "estimate_method": "utf8_bytes_div_4"
     },
     {

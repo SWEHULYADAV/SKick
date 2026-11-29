@@ -8,7 +8,7 @@ The core rule is: **identify the exact surface and use its native Skill mechanis
 
 ### Web
 
-Use canonical `skill.zip` through **Plugins -> Skills -> Create -> Upload from your computer** when the account/workspace exposes Skill upload.
+On eligible accounts, use **Plugins -> Skills -> Create**, then **Create with chat**, **Create with editor**, or **Upload from your computer**. For updates, preserve the installed version while testing a reviewed candidate; never equate an editable working copy with an account-level update. Official source rechecked 2026-11-16: https://help.openai.com/en/articles/20001066-skills-in-chatgpt/.
 
 ### Desktop
 

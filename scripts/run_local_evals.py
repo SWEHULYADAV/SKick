@@ -93,7 +93,10 @@ def eval_claim(case: dict[str, Any]) -> tuple[dict[str, Any], list[dict[str, Any
     allowed = True
     error = None
     try:
-        set_claim_status(state, claim_id, case["target_status"], evidence_ids=evidence_ids)
+        # This fixture-only callback must not be mistaken for a real host proof.
+        verifier = (lambda evidence: evidence.get("type") in {"runtime_observation", "live_platform_test"}) if case.get("mock_host_verifier") else None
+        set_claim_status(state, claim_id, case["target_status"], evidence_ids=evidence_ids,
+                         live_proof_verifier=verifier)
     except ClaimFirewallError as exc:
         allowed = False
         error = str(exc)

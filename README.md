@@ -8,7 +8,11 @@ SKick is a portable engineering/research Skill with an **optional executable run
 
 Canonical repository: https://github.com/SWEHULYADAV/SKick
 
-> **Release status:** SKick `1.1` packages the optional executable runtime after a second-pass hardening audit. Local deterministic proof is reported separately from model-behavior and external live-platform proof; unexecuted layers remain `NOT_MEASURED` or `LIVE_TESTED = 0`.
+> **Release status:** SKick `v1.2.0-rc8` is a local targeted multilingual portfolio-routing/prompt regression candidate preserving the existing research, proof and owner-profile contracts. It is **not** an account-installed or stable release. Local tests do not establish external live-platform support; `LIVE_TESTED = 0` in the current compatibility registry.
+
+## RC7 conversation-aware engineering (candidate)
+
+The optional local runtime can now accept a host-provided, project-scoped conversation history and compile **constraint-locked** enhanced prompts with concise clarification questions where needed. It also reports observed-set research novelty, counterhypothesis assessments, read-only change-proof summaries and safe capability selection. This does not grant ChatGPT memory access, real MCP connections, an authenticated user-history source or independently measured host-level reliability. See `docs/CONVERSATION_INTERACTION_PLAYBOOK.md`.
 
 ## What SKick is
 
@@ -274,7 +278,7 @@ CI is split into `STATIC`, `UNIT`, and `INTEGRATION` proof layers. Behavioral mo
 
 `VERSION` and package metadata identify the released SKick package. Compatibility evidence stores check dates and, for any future `LIVE_TESTED` status, the tested SKick/host version and environment. Project/package pinning is the portable reproducibility mechanism; SKick does not invent version-selection syntax on hosts that lack it.
 
-SKick v1.1 is the first released line containing the optional executable runtime. Declarative-only and prompt-fallback modes remain supported; external live-host compatibility must still be reported per-route rather than inferred from the release version.
+SKick v1.2.0-rc8 is an updated candidate with the optional executable runtime. Declarative-only and prompt-fallback modes remain supported; external live-host compatibility must still be reported per-route rather than inferred from the release version.
 
 ## Updating
 

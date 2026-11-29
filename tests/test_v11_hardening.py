@@ -105,7 +105,8 @@ class ClaimRelevanceHardeningTests(unittest.TestCase):
             status="passed",
             metadata={"supports_claim_ids": [claim]},
         )
-        set_claim_status(self.state, claim, "live_verified", evidence_ids=[live])
+        set_claim_status(self.state, claim, "live_verified", evidence_ids=[live],
+                         live_proof_verifier=lambda evidence: evidence["id"] == live)
 
 
 class CapabilityProbeHardeningTests(unittest.TestCase):
@@ -168,12 +169,7 @@ class InstallerPathHardeningTests(unittest.TestCase):
             project = d / "project"
             outside = d / "outside"
             project.mkdir(); outside.mkdir()
-            try:
-                (project / ".opencode").symlink_to(outside, target_is_directory=True)
-            except OSError as exc:
-                if os.name == "nt" and getattr(exc, "winerror", None) == 1314:
-                    self.skipTest("Windows symlink privilege unavailable; enable Developer Mode or run elevated")
-                raise
+            (project / ".opencode").symlink_to(outside, target_is_directory=True)
             proc = subprocess.run([
                 sys.executable, str(ROOT / "scripts" / "install_skick.py"),
                 "--source", str(ROOT), "--target", "opencode", "--scope", "project",
@@ -358,9 +354,9 @@ class PlatformEvidenceSecondPassTests(unittest.TestCase):
         self.assertEqual(platforms["chatgpt"]["activation"]["literal_at_skick"], "yes")
 
 class ReleaseIdentitySecondPassTests(unittest.TestCase):
-    def test_v11_identity_is_consistent_across_canonical_metadata(self):
+    def test_release_identity_is_consistent_across_canonical_metadata(self):
         version = (ROOT / "VERSION").read_text(encoding="utf-8").strip()
-        self.assertEqual(version, "1.1")
+        self.assertRegex(version, r"^\d+\.\d+(?:\.\d+)?(?:[-+][0-9A-Za-z.-]+)?$")
         release = "v" + version
         manifest = json.loads((ROOT / "INSTALLATION_MANIFEST.json").read_text(encoding="utf-8"))
         self.assertEqual(manifest["package"]["version"], version)
@@ -368,7 +364,7 @@ class ReleaseIdentitySecondPassTests(unittest.TestCase):
         self.assertEqual(json.loads((ROOT / "AI_CONTEXT.json").read_text())["identity"]["release"], release)
         for rel in ("integrations/catalog.json", "mcp/catalog.json", "evals/evals.json", "evals/trigger-evals.json", "evals/portability-evals.json"):
             self.assertEqual(json.loads((ROOT / rel).read_text())["release"], release, rel)
-        self.assertIn("SKick v1.1", (ROOT / "SKILL.md").read_text(encoding="utf-8"))
+        self.assertIn("SKick " + release, (ROOT / "SKILL.md").read_text(encoding="utf-8"))
         self.assertNotIn("vNext runtime development", (ROOT / "SKILL.md").read_text(encoding="utf-8"))
 
     def test_active_policy_sources_do_not_reintroduce_serena_first_or_starter_stack_bias(self):

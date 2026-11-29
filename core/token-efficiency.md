@@ -19,6 +19,9 @@ Batch query families:
 `broad discovery -> canonical terminology -> authoritative source -> highest-value reads -> linked evidence -> verification`.
 Do not deeply read many pages before knowing which matter.
 
+For consequential findings, targeted retrieval is a locator, not a substitute for full reading of the decision-relevant function, issue, paper section or documentation segment. Preserve source handles, exact caveats and neighboring context; skip genuinely unrelated material rather than pretending to have read the entire web.
+
+
 ## Targeted reading
 For long docs, use navigation/TOC/find/headings/API index and then read relevant sections plus a lightweight coverage scan.
 

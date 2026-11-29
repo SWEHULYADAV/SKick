@@ -1,6 +1,6 @@
 # Plans, Surfaces, and Skill Availability
 
-Last reviewed: **2026-09-03**.
+Initial platform snapshot: **2026-09-03**. Partial ChatGPT surface recheck: **2026-11-16**; other routes are not presumed reverified.
 
 Plan names, regional rollouts, admin controls, and product surfaces change faster than SKick's core methodology. Treat this page as a routing snapshot, not a permanent entitlement guarantee. Before a consequential or automated install, re-check the linked first-party source.
 

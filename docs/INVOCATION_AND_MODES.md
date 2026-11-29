@@ -76,3 +76,9 @@ Choose `standard` by default. Escalate only when the request, uncertainty, impac
 When local execution is available, `scripts/skick_runtime.py` can make depth selection, capability state, module compilation, budgets, evidence, and claim state observable. This runtime is optional. On declarative-only hosts, use the same quick/standard/deep/exhaustive semantics and progressive references directly from `SKILL.md`; mark runtime enforcement as unavailable rather than pretending it occurred.
 
 Capability routing uses observed fit first. Named tools such as Serena may be preferred by a project policy or benchmark, but no vendor receives an unconditional global priority. Existing project architecture similarly outranks optional starter-stack profiles.
+
+## Explicit opt-out and self-testing
+
+- A user instruction to not invoke SKick overrides implicit/explicit lexical signals; later explicit reauthorization may override the earlier prohibition. Quoted/code SKick references are task data, not commands.
+- Local Python classifier cannot enforce ChatGPT host-native Skill auto-selection: verify actual invocation separately.
+- Explicit SKick self-tests are review tasks requiring at least standard depth unless the user explicitly selects quick.

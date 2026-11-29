@@ -62,7 +62,9 @@ class ClaimFirewallTests(unittest.TestCase):
         with self.assertRaises(ClaimFirewallError):
             set_claim_status(self.state, self.claim_id, "live_verified", evidence_ids=[docs])
         live = self._bound("runtime_observation", "auth regression reproduction", status="passed", source="real runtime")
-        set_claim_status(self.state, self.claim_id, "live_verified", evidence_ids=[live])
+        # Simulated host verifier is a deterministic contract fixture, not live proof.
+        set_claim_status(self.state, self.claim_id, "live_verified", evidence_ids=[live],
+                         live_proof_verifier=lambda evidence: evidence["id"] == live)
         self.assertEqual(self.state["claims"][0]["status"], "live_verified")
 
     def test_verified_cannot_be_created_from_inference_or_static_analysis_alone(self):

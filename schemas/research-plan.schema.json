@@ -99,6 +99,31 @@
     },
     "graph": {
       "type": "object"
+    },
+    "source_channels": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "object",
+        "required": [
+          "selection",
+          "reason",
+          "execution"
+        ],
+        "properties": {
+          "selection": {
+            "enum": [
+              "selected",
+              "considered"
+            ]
+          },
+          "execution": {
+            "const": "NOT_RUN"
+          }
+        },
+        "additionalProperties": {
+          "type": "string"
+        }
+      }
     }
   }
 }

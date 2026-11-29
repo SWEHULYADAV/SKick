@@ -160,6 +160,12 @@
       "project_policy": "starter_profiles.greenfield_web.enabled",
       "domains": ["starter_profile", "web"]
     },
+    "core/owner-engineering-profile.md": {
+      "priority": 74,
+      "task_patterns": ["\\b(?:build|create|develop|implement|scaffold|design)\\b.{0,100}\\b(?:new|greenfield|from scratch)\\b.{0,100}\\b(?:web|gui|dashboard|app|tool|site)\\b", "\\b(?:new|greenfield)\\s+(?:python\\s+|flask\\s+|fastapi\\s+)?(?:web\\s+|gui\\s+|dashboard\\s+)?(?:tool|app|application|project|site)\\b", "\\b(?:build|create|develop|design)\\b.{0,80}\\b(?:python|flask|fastapi)\\b.{0,80}\\b(?:web|gui|dashboard|app|tool)\\b"],
+      "project_policy": "owner_engineering.enabled",
+      "domains": ["owner_conventions", "greenfield", "engineering", "web"]
+    },
     "extensions/web3d-experience-design.md": {
       "priority": 35,
       "task_patterns": ["\\b3d\\b", "\\bwebgl\\b", "\\bthree\\.?js\\b"],

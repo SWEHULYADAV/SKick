@@ -16,7 +16,8 @@ from runtime.claims import ClaimFirewallError, add_claim, set_claim_status
 from runtime.depth import classify_task
 from runtime.modules import compile_modules
 from runtime.orchestrator import build_execution_plan
-from runtime.prompt_intelligence import interpret_task
+from runtime.prompt_intelligence import interpret_task, validate_requirement_preservation
+from runtime.conversation import compile_conversation, plan_clarification
 from runtime.research import build_research_plan
 from runtime.research_ledger import ResearchLedgerError, add_research_finding
 from runtime.teaming import build_teaming_plan
@@ -86,24 +87,56 @@ def cmd_compile(args: argparse.Namespace) -> int:
         active_network_probe=args.probe_network,
         runtime_candidates=candidates,
     )
+    try:
+        history = _history(args.history_file)
+    except (ValueError, OSError, TypeError) as exc:
+        print(f"invalid conversation context: {exc}", file=sys.stderr)
+        return 2
     payload = build_execution_plan(
         args.task,
         ROOT,
         snapshot,
         explicit_depth=args.depth,
         budget_tokens=args.budget,
+        history=history,
+        project_id=args.project_id,
+        interaction=args.interaction,
     )
     print(json.dumps(payload, indent=2))
     return 0
 
 
 
+def _history(path: Path | None) -> list[dict] | None:
+    if path is None:
+        return None
+    if path.stat().st_size > 1024 * 1024:
+        raise ValueError("history file exceeds 1 MiB")
+    data = json.loads(path.read_text(encoding='utf-8'))
+    if not isinstance(data, list):
+        raise ValueError('history JSON must be a list of turns')
+    return data
+
+
 def cmd_enhance(args: argparse.Namespace) -> int:
-    interpretation = interpret_task(args.task, mode=args.mode)
+    context = None
+    if args.history_file or args.interaction:
+        try:
+            turns = _history(args.history_file)
+            context = compile_conversation(args.task, history=turns, project_id=args.project_id)
+        except (ValueError, OSError, TypeError) as exc:
+            print(f"invalid conversation context: {exc}", file=sys.stderr)
+            return 2
+    interpretation = interpret_task(args.task, mode=args.mode, context=context)
     payload = interpretation.to_dict()
+    if context is not None:
+        payload['context'] = context
+    if args.interaction and context is not None:
+        payload['clarification'] = plan_clarification(context, mode=args.interaction_mode)
+    payload['constraint_check'] = validate_requirement_preservation(interpretation)
     if args.mode in {"visible", "strict_spec"}:
         payload["rendered_spec"] = interpretation.render_spec()
-    print(json.dumps(payload, indent=2))
+    print(json.dumps(payload, indent=2, ensure_ascii=False))
     return 0
 
 
@@ -213,12 +246,19 @@ def build_parser() -> argparse.ArgumentParser:
     compile_cmd.add_argument("--budget", type=int)
     compile_cmd.add_argument("--capabilities-file", type=Path)
     compile_cmd.add_argument("--probe-network", action="store_true")
+    compile_cmd.add_argument("--history-file", type=Path, help="JSON history; must be explicitly supplied by host")
+    compile_cmd.add_argument("--project-id")
+    compile_cmd.add_argument("--interaction", action="store_true")
     compile_cmd.set_defaults(func=cmd_compile)
 
 
     enhance = sub.add_parser("enhance", help="structure and improve task framing without changing user intent")
     enhance.add_argument("--task", required=True)
     enhance.add_argument("--mode", choices=["silent", "visible", "execution", "strict_spec"], default="silent")
+    enhance.add_argument("--history-file", type=Path, help="host-supplied JSON user turns; no automatic access to hidden chat history")
+    enhance.add_argument("--project-id", help="strict project scope for prior user turns")
+    enhance.add_argument("--interaction", action="store_true", help="include optional clarification plan")
+    enhance.add_argument("--interaction-mode", choices=["auto", "quick", "interactive", "deep_discovery", "execute", "prompt_only"], default="auto")
     enhance.set_defaults(func=cmd_enhance)
 
     research_plan = sub.add_parser("research-plan", help="build a question/source/query/budget research plan")

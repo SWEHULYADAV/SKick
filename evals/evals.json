@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "release": "v1.1",
+  "release": "v1.2.0-rc8",
   "note": "Static evaluation definitions. They are not claims that any target runtime/model has passed them.",
   "cases": [
     {

@@ -2,10 +2,14 @@
 """Synchronize adapter install-contract blocks from INSTALLATION_MANIFEST.json."""
 from __future__ import annotations
 
+import argparse
 import json
+import os
 import re
+import stat
 import sys
-from pathlib import Path
+import tempfile
+from pathlib import Path, PurePosixPath
 
 BEGIN = "<!-- SKICK-AI-INSTALL-BEGIN -->"
 END = "<!-- SKICK-AI-INSTALL-END -->"
@@ -94,43 +98,121 @@ Always read `../../docs/GITHUB_BOOTSTRAP.md` before treating a repository URL as
 {END}"""
 
 
+def _contained_adapter(root: Path, adapter: str) -> Path:
+    """Accept only regular, non-symlink adapters/<runtime>/README.md files."""
+    if not isinstance(adapter, str) or not adapter or "\\" in adapter or "\x00" in adapter:
+        raise ValueError("adapter path must be a nonempty POSIX relative path")
+    value = PurePosixPath(adapter)
+    parts = value.parts
+    if (value.is_absolute() or len(parts) != 3 or parts[0] != "adapters"
+            or parts[2] != "README.md" or parts[1] in {".", ".."}
+            or any(component in {".", ".."} for component in adapter.split("/"))
+            or ":" in adapter):
+        raise ValueError("adapter path must be adapters/<runtime>/README.md without traversal")
+    root = root.resolve(strict=True)
+    candidate = root
+    for component in parts:
+        candidate = candidate / component
+        if candidate.is_symlink():
+            raise ValueError(f"adapter symlink is not allowed: {adapter}")
+    try:
+        actual = candidate.resolve(strict=True)
+    except (OSError, RuntimeError) as exc:
+        raise ValueError(f"adapter path not accessible: {adapter}") from exc
+    if not actual.is_relative_to(root) or not candidate.is_file():
+        raise ValueError(f"adapter outside root or not a regular file: {adapter}")
+    return candidate
+
+
+def _atomic_write(path: Path, content: str) -> None:
+    """Replace one previously validated regular adapter file with no partial writes."""
+    fd, temp_name = tempfile.mkstemp(prefix=f".{path.name}.", suffix=".tmp", dir=path.parent)
+    temp_path = Path(temp_name)
+    try:
+        original_mode = stat.S_IMODE(path.stat().st_mode)
+        with os.fdopen(fd, "w", encoding="utf-8", newline="\n") as stream:
+            stream.write(content)
+            stream.flush()
+            os.fsync(stream.fileno())
+        os.chmod(temp_path, original_mode)
+        # The destination must not have become a symlink after the preflight.
+        if path.is_symlink():
+            raise ValueError(f"adapter became symlink during sync: {path}")
+        os.replace(temp_path, path)
+    finally:
+        if temp_path.exists():
+            temp_path.unlink()
+
+
 def main() -> int:
-    root = Path(sys.argv[1] if len(sys.argv) > 1 else ".").resolve()
-    manifest = json.loads((root / "INSTALLATION_MANIFEST.json").read_text(encoding="utf-8"))
-    errors: list[str] = []
-    updated = 0
-    platforms = manifest.get("platforms", {})
-    adapter_counts: dict[str, int] = {}
-    for entry in platforms.values():
-        adapter = entry.get("adapter") if isinstance(entry, dict) else None
-        if isinstance(adapter, str):
-            adapter_counts[adapter] = adapter_counts.get(adapter, 0) + 1
-    for platform_id, entry in platforms.items():
-        adapter = entry.get("adapter")
-        if not isinstance(adapter, str):
-            errors.append(f"{platform_id}: missing adapter path")
-            continue
-        path = root / adapter
-        if not path.is_file():
-            errors.append(f"{platform_id}: adapter not found: {adapter}")
-            continue
-        if adapter_counts.get(adapter, 0) > 1:
-            # Shared/provider adapters describe several model routes and should not be
-            # overwritten repeatedly with one platform-specific install block.
-            continue
-        text = path.read_text(encoding="utf-8")
-        block = build_block(platform_id, entry)
-        if BLOCK_RE.search(text):
-            new = BLOCK_RE.sub(block, text, count=1)
-        else:
-            new = text.rstrip() + "\n\n" + block + "\n"
-        path.write_text(new, encoding="utf-8")
-        updated += 1
-    if errors:
-        for e in errors:
-            print(e, file=sys.stderr)
+    ap = argparse.ArgumentParser(description="Synchronize or check generated adapter install blocks")
+    ap.add_argument("root", nargs="?", type=Path, default=Path("."))
+    ap.add_argument("--check", action="store_true", help="report drift without modifying any files")
+    args = ap.parse_args()
+    root = args.root.resolve()
+    manifest_path = root / "INSTALLATION_MANIFEST.json"
+    if manifest_path.is_symlink():
+        print("refusing symlink installation manifest", file=sys.stderr)
         return 1
-    print(f"Synchronized {updated} adapter install blocks")
+    manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
+    platforms = manifest.get("platforms", {})
+    if not isinstance(platforms, dict):
+        print("manifest platforms must be a mapping", file=sys.stderr)
+        return 1
+
+    errors: list[str] = []
+    adapters: dict[str, Path] = {}
+    counts: dict[str, int] = {}
+    # Preflight ALL supplied paths before planning any writes.
+    for platform_id, entry in platforms.items():
+        if not isinstance(entry, dict):
+            errors.append(f"{platform_id}: invalid platform record")
+            continue
+        adapter = entry.get("adapter")
+        try:
+            path = _contained_adapter(root, adapter)
+        except (ValueError, OSError) as exc:
+            errors.append(f"{platform_id}: {exc}")
+            continue
+        adapters[platform_id] = path
+        counts[adapter] = counts.get(adapter, 0) + 1
+    if errors:
+        for error in errors:
+            print(error, file=sys.stderr)
+        return 1
+
+    pending: list[tuple[Path, str]] = []
+    for platform_id, entry in platforms.items():
+        path = adapters[platform_id]
+        if counts[entry["adapter"]] > 1:
+            # Shared/provider adapters must not be overwritten with one platform's block.
+            continue
+        original = path.read_text(encoding="utf-8")
+        block = build_block(platform_id, entry)
+        if BLOCK_RE.search(original):
+            updated = BLOCK_RE.sub(block, original, count=1)
+        else:
+            updated = original.rstrip() + "\n\n" + block + "\n"
+        if updated != original:
+            pending.append((path, updated))
+
+    if args.check:
+        for path, _ in pending:
+            print(f"generated adapter block is stale: {path.relative_to(root)}", file=sys.stderr)
+        if pending:
+            return 1
+        print(f"Adapter install blocks in sync ({sum(count == 1 for count in counts.values())} unique adapters)")
+        return 0
+
+    # Each changed adapter is staged atomically; the complete path set was preflighted.
+    for path, updated in pending:
+        try:
+            _contained_adapter(root, path.relative_to(root).as_posix())
+            _atomic_write(path, updated)
+        except (ValueError, OSError) as exc:
+            print(f"adapter write failed: {path}: {exc}", file=sys.stderr)
+            return 1
+    print(f"Synchronized {len(pending)} changed adapter install blocks")
     return 0
 
 

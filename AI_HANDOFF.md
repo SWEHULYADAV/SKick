@@ -1,11 +1,13 @@
-# SKick v1.1 — AI Handoff Context
+> Candidate note (2026-11-23): v1.2.0-rc8 is an uninstalled bounded portfolio-routing regression candidate derived from rc7; install/behavioral verification remains separate. No claim of installed-account replacement or 62-host live tests. See `docs/CHATGPT_CANDIDATE_EVAL.md`.
+
+# SKick v1.2.0-rc8 — AI Handoff Context
 
 This file is the compact context handoff for any AI/agent asked to continue maintaining, extending, porting, reviewing, or releasing SKick.
 
 ## Product identity
 
 - **Name:** SKick
-- **Release:** v1.1
+- **Release:** v1.2.0-rc8
 - **Tagline:** Research • Build • Secure
 - **Type:** portable engineering and research control-plane Skill
 - **Canonical entrypoint:** `SKILL.md`
@@ -15,6 +17,10 @@ This file is the compact context handoff for any AI/agent asked to continue main
 - **Language for maintained documentation:** English
 
 SKick is maintained as a self-contained project. Preserve external-source attribution and licensing boundaries in `UPSTREAMS.md`, `SOURCES.md`, and `THIRD_PARTY_NOTICES.md`.
+
+## RC7 intake and proof boundaries
+
+For user requests, consume available same-project user context before automatic prompt enhancement. Ask concise follow-ups only when decision-critical and never repeat answered questions. The local `runtime/conversation.py` cannot retrieve host history; it accepts caller-declared turns and does not verify real user approval. New RC7 deterministic research/proof/capability helpers extend the existing ledger/control plane but do not certify real MCP, browser or ChatGPT behavior. See `docs/CONVERSATION_INTERACTION_PLAYBOOK.md`.
 
 ## Non-negotiable invariants
 

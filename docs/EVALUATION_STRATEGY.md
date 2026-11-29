@@ -63,3 +63,9 @@ Preserve raw runs. Comparisons must surface per-task win/loss/tie, regressions, 
 ## Regression budgets
 
 Until a controlled v1 behavioral baseline exists, do not invent numerical model-success thresholds. Deterministic invariants may still be release blockers: package/provenance completeness, zero false claim promotion in claim-firewall fixtures, no injection-guard regressions, generated-doc synchronization, and no activation false positives on the frozen deterministic routing suite.
+
+## RC7 local conversation/trace scope
+
+The RC7 `evals/conversation-rc7-cases.json` fixtures measure deterministic constraint extraction, same-project decision precedence, question selection, source isolation and no-clarification negative controls. They are exposed development fixtures. New tests cover ambiguous follow-ups and quoted/forged tool-content boundaries. This is not proof of actual conversation quality under ChatGPT's private host state.
+
+`python scripts/evaluate_conversation.py --output PATH` writes per-case local checks. `scripts/compare_conversation_runs.py` can compare equal-case/equal-configuration **externally supplied** model traces. It rejects incomplete or environment-mismatched comparisons; its calculated rates are self-reported until an independent host-level trace verifier attests the underlying runs. Zero controlled model A/B runs were executed as part of RC7 local development.

@@ -8,6 +8,9 @@ Find important clues, mechanisms and better ideas that narrow keyword matching m
 
 For non-trivial research, lateral work is a core pass rather than an optional afterthought.
 
+For software/tool discovery, see `docs/MULTICHANNEL_RESEARCH_PLAYBOOK.md`: systematically consider public source families (GitHub and other forges, Hugging Face, Kaggle, Reddit/Stack Overflow/forums, Google/web, papers, newsletters/books, YouTube and talk/video material). Search direct and behavior/name-drift lateral routes where relevant; record any family not searched or blocked. The plan itself does not constitute a search.
+
+
 ## Three complementary directions
 Use the minimum combination that closes the evidence gap:
 
@@ -69,6 +72,8 @@ Capture only material clues: surprising defaults, undocumented flags, maintainer
 
 ## Full relevant reading pass
 After targeted discovery identifies a high-value source, read the **full relevant unit**, not only the matching snippet:
+- Inspect the exact sentences, qualifiers, examples, changelog caveats, tables, footnotes, negative cases and permission limits that can affect the conclusion; reading headings or an AI summary is not enough.
+
 - complete function/class/module when behavior depends on surrounding control flow;
 - complete relevant test file/fixture when tests define intended behavior;
 - complete issue/PR discussion when maintainer rationale matters;
@@ -109,3 +114,11 @@ Multiple pages repeating the same upstream claim are one evidence family, not in
 
 ## Context efficiency
 Use search/indexing to locate candidate units, then read important units completely. Store bulk text outside active context when possible and retain source handles plus exact load-bearing excerpts.
+
+## DISCONFIRMATION CHECK — deliberate lateral thinking
+When a consequential conclusion seems established, produce at least two materially different *falsifiable* explanations or solution paths where uncertainty justifies it. Identify the observation that would distinguish them, then check a negative/limiting source or controlled test. For a codebug this might be application logic versus environment/version versus data mismatch; for research it might be native platform capability versus independently indexed public data. Do not invent a competitor or mechanism to fill a quota; record a single credible alternative when that is all evidence supports.
+
+For each material branch retain `hypothesis | source/version | independence family | contradictory result | next deciding test | state` using the existing research ledger; don't spawn a new registry. Search names, changed API symbols, archived docs, benchmarks' exclusions, tests, failure reports, source-origin and other-language terminology. Source agreement without independent lineage is not corroboration.
+
+## EVIDENCE SATURATION — bounded stopping
+After targeted, mechanism-first and lateral passes, stop when new sources repeat the same upstream evidence, cannot affect the decision, or exceed the justified time/tool budget. Preserve open decision-changing gaps as UNVERIFIED/BLOCKED. For research with no browser/tool available, produce a bounded hypotheses-and-test plan but never assert the search ran. Parallel research agents are optional: their notes become evidence only after origin/deduplication and challenge checks.

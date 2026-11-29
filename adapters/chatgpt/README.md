@@ -16,6 +16,23 @@ Use a current-version technical research prompt, then a repository prompt that a
 
 
 
+## ChatGPT create, edit, update (partial recheck: 2026-11-16)
+
+Official Skills guidance offers **Create with chat**, **Create with editor**, and
+**Upload from your computer** for eligible accounts. For an existing Skill, obtain
+its canonical source and create a reviewed candidate before replacing or
+installing a second copy. Account, workspace, role and product surface determine
+which actions are available. A chat with read-only Skill files can create a
+candidate ZIP, but cannot silently mutate an installed Skill.
+
+On the ChatGPT surface, verify actual visibility and low-risk invocation after
+upload. Personal Skill state can differ between desktop and web/mobile. Codex
+repository Skill discovery is a separate host contract. Do not claim update or
+invocation success from ZIP validation alone.
+
+Primary source (checked 2026-11-16):
+https://help.openai.com/en/articles/20001066-skills-in-chatgpt/
+
 <!-- SKICK-AI-INSTALL-BEGIN -->
 ## Direct ZIP / AI installer contract
 
@@ -61,6 +78,7 @@ Always read `../../docs/GITHUB_BOOTSTRAP.md` before treating a repository URL as
 
 - Managed ChatGPT Skill availability is plan/workspace/surface dependent.
 - Codex has separate Skill support and plan availability; do not infer Codex eligibility from the ChatGPT managed-Skill gate.
+- Candidate upload or invocation in this user account has not been tested; local sandbox cannot edit the installed account Skill.
 
 ### Update and removal
 

@@ -5,6 +5,9 @@ Use the strongest source for the exact claim, not a universal website ranking. L
 
 A source named in the router is a preferred research destination, not a guarantee that the current runtime can query its API/database.
 
+For deep software/tool discovery, `docs/MULTICHANNEL_RESEARCH_PLAYBOOK.md` defines a cross-platform candidate inventory and direct/lateral retrieval with source-reading proof boundaries; it augments this authority hierarchy rather than replacing claim-specific primacy.
+
+
 ## General authority hierarchy
 Use as a trust guide when the domain does not provide a more direct owner.
 

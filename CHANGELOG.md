@@ -1,5 +1,84 @@
 # Changelog
 
+## v1.2.0-rc8 — 2026-11-23 (unpublished targeted routing/regression candidate)
+
+- Added bounded English/Hinglish interactive 3D portfolio web-intent detection to the deterministic fallback. Explicit build requests now route to `build`, design aspirations to `design`; passive mentions and financial portfolios remain negative controls.
+- Protected the outer SKick self-test/review request from an embedded quoted portfolio task. Benchmark input remains evidence, not permission to build the site or adopt a quoted framework.
+- Added focused portfolio scope clarification and response-suppression for already answered questions, without changing the host-only permission boundary.
+- Added practical, non-claiming 3D portfolio acceptance and browser/accessibility/performance verification criteria without inventing 3D for ordinary sites; preserved `React mat use` as a negative framework constraint.
+- Added 13 representative RED/GREEN regression cases. The exact original user portfolio prompt and raw host test logs were not available; real model behavior and host installation remain `NOT_RUN`.
+- This is a compatibility/hardening candidate, **not** a stable release, proof of automatic multilingual semantic understanding, or an account-installed replacement.
+
+## v1.2.0-rc7 — 2026-11-23 (unpublished conversation-aware candidate)
+
+- Added a project-scoped deterministic conversation-context compiler: latest explicit user decisions supersede conflicting earlier choices; unrelated projects, assistant/tool/repository content, quoted README commands, soft preferences and unavailable history remain distinct. History is caller-declared, never authenticated account memory.
+- Extended prompt enhancement with bounded English/Hindi/Hinglish stack/structure extraction, provenance-bearing hard-constraint traces and deterministic preservation checks; repaired the RC6 `constraints: []` regression for an explicit Flask/vanilla/Bootstrap brief.
+- Added adaptive clarification modes and an explicit compile-time `AWAITING_CLARIFICATION` gate for missing consequential decisions, without interviewing clear/simple tasks. Production/destructive operations still require independent host authorization.
+- Extended the existing research ledger with observed-set novelty/dedupe and linked counterhypothesis records; the existing claim/evidence ledger provides read-only proof summaries. Added capability availability/permission-aware route selection without automatic external tool invocation.
+- Added a portable local conversation eval runner, 18 exposed development cases, adversarial regressions and a paired imported-trace comparator. No true ChatGPT-versus-baseline A/B experiment, independent trace attestation, live MCP handshake or 62-route certification occurred.
+- Updated runtime/schema/guide/CLI contracts and preserved original rc6 distribution. This is a candidate, **not** a stable or account-installed release.
+
+## v1.2.0-rc6 — 2026-11-23 (unpublished multichannel research candidate)
+
+- Extended the existing research planner (not a new research engine) with a 17-family software/tool discovery inventory spanning general search, GitHub/other forges, release/issue history, registries, Hugging Face, Kaggle, academic indexes/papers, Stack Overflow, Reddit/forums, blogs, books/newsletters, YouTube/talks, benchmark artifacts, archives/non-English sources, and standards/security evidence.
+- Planned direct and lateral query variants are separate from execution: all channels start `NOT_RUN`. Deep/exhaustive planning considers the broad source universe; ordinary questions are not forced through all platforms. No provider API or account permission is implied.
+- Added `record_source_inspection` and bounded source-coverage summary in the existing research ledger: a claimed full relevant-unit read needs a source-linked evidence ID and named sections. The record is explicitly **self-reported, not host-attested**; it does not certify the agent actually accessed/read the page.
+- Expanded existing source/lateral/evidence/context guidance with full relevant-unit and exact-caveat reading, snowballing, grey literature, source discovery limitations, independent lineage, reasoned exclusions, and licensing/access constraints. Sources reviewed 2026-11-23 in `SOURCES.md`.
+- Added red/green focused tests for direct/lateral coverage plans, nontrivial-vs-trivial scope, blocked access, snippet-vs-full-read distinction, evidence/source mismatch, and no false 100% discovery claim. Preserve all prior feature and host testing limitations.
+- Added bounded Romanized Hindi discovery verbs (e.g., `khojna`, `dhundo`) and GitHub/repo context to the software discovery fallback; negative tests ensure ordinary name changes do not trigger research.
+- **Not a stable release**. No new installed-account verification, live external MCP/search provider coverage guarantee, global index completeness, or real model behavioral benchmark is claimed.
+
+
+## v1.2.0-rc5 — 2026-11-17 (unpublished owner-engineering and research integration candidate)
+
+- Retained SKick's existing prompt enhancement, deep/lateral research, evidence/claim and capability-control-plane owners. Added compact fidelity, counter-hypothesis/evidence saturation and diff-review verification contracts without six new duplicate engines.
+- Added an owner engineering profile, activated by matching new web-tool requests, for new Python web tools: frontend/backend isolation, thin `app.py`, root `requirements.txt`, centralized `APP_NAME`, Bootstrap + vanilla HTML/CSS/JS + SVG, purposeful motion with reduced-motion, MCP adapter or documented exception; existing project frameworks and explicit constraints still take precedence.
+- Added `scripts/verify_owner_project.py`: read-only static profile validation for layout, branding, SVG, Bootstrap, MCP plan and risky placement. This does not establish browser, server, or MCP live behavior. Added red-green, adversarial/ordinary unit cases.
+- Curated current upstream methods from Superpowers, CodeRabbit, Anthropic frontend/Skill Creator, Vercel web guidelines, deep research and MCP references. Adapted patterns only; did not vendor or silently install third-party Skills, MCPs, dependencies or unauthorized services.
+- Added a 10-case behavioral fixture marked `NOT_RUN` for future host evaluation. Fixed hard-coded rc4 release-identity tests to follow canonical VERSION without changing test semantics; refreshed derived catalogs/provenance/distribution checks.
+- Account installation, CodeRabbit authenticated CLI review, browser/MCP live testing, cross-host 62-route certification and any claim of 100% code quality remain **NOT TESTED**. Stable release remains gated on host smoke tests and measured task results.
+
+## v1.2.0-rc4 — 2026-11-17 (unpublished stabilization candidate)
+
+- **Release identity:** synchronized current README, AI handoff, bootstrap and generic fallback headings; extended the existing package validator to check current identity across package metadata, live registries and evaluation catalogs (without rewriting historical v1.1 audits).
+- **Proof boundary:** local `LIVE_VERIFIED` and live-derived platform `VERIFIED` statuses fail closed without a separately supplied trusted host proof verifier. Renderer rechecks before emitting claims. Caller-controlled callbacks cannot by themselves establish real host trust.
+- **Evidence:** added regression coverage for fabricated local live-test records and release-identity drift. No external host execution, live ChatGPT installation or model-behavior red-team pass is implied.
+- **Scope:** targeted rc3 stabilization only. Broader v2.0 architecture/benchmark upgrades deferred until measured task outcomes justify them.
+
+## v1.2.0-rc3 — 2026-11-17 (unpublished local candidate; self-test repairs)
+
+- Fixed explicit negative SKick invocation not being honored by the deterministic fallback classifier. Literal/quoted references remain non-authoritative; later explicit reauthorization is recognized.
+- Improved action-and-context detection for MCP prompt-injection investigations, architecture comparisons, copyright video matching design, pipeline troubleshooting, and CI threat-model reviews. Added independent regression fixtures and preserved simple negative controls.
+- Classified explicit SKick self-test requests as review/standard rather than research/quick in the local fallback.
+- Corrected release checklist local evaluation commands to provide required `--output` arguments; documented all nine available deterministic suites and added regression checks for command shape.
+- This is a local candidate only. User-account installation, host Skill activation accuracy and live model red-team behavior remain NOT TESTED. Preserve installed v1.1 until candidate passes host smoke tests.
+
+## v1.2.0-rc2 — 2026-11-17 (unpublished candidate; local security-hardening)
+
+- **Critical safety:** prevent release builder source/output overlap, non-owned output replacement, symlink redirection, partial builds, and destructive pre-publication deletion. Build into owned staging; atomically publish with rollback and preserve the previous distribution on failure.
+- **Critical safety:** constrain manifest-driven adapter writes to real, regular `adapters/<runtime>/README.md` paths, reject traversal/absolute/symlink paths before any writes, and write changed adapter files atomically.
+- **Additional safety:** reject installer destinations that overlap the source or project ancestors; require SKick identity before `--force` replacement and stage new installs before moving an existing installation. The default retains a backup.
+- **Additional safety:** prevent GitHub/handoff release ZIP generators from overwriting canonical source files, existing artifacts, or their own input directories; stage ZIP output and use exclusive publication.
+- **Metadata:** align `agents/openai.yaml` product values with the OpenAI plugin-skill schema (`CHAT`, `CODEX`). ChatGPT personal Skill upload is still not live-tested.
+- **Classifier:** improve direct-action intent detection and quoted-content exclusions; maintain explicit SKick override and documented deterministic-only scope.
+- **Regression tests:** add isolated adversarial source-preservation, traversal, symlink, foreign-output and installer/ZIP safety cases. Retain local evaluation results separately from actual ChatGPT host behavior.
+- **Evidence caveats:** no live external host or model-behavioral security testing is claimed. Previous 62-route verification dates are preserved pending recheck.
+
+
+## v1.2.0-rc1 — 2026-11-16 (candidate; not published/installed)
+
+- Reproduced and corrected stale v1.1 package manifest caused by a leftover `assets/icon.svg` not declared in package-manifest.txt. ChatGPT icon metadata now references the existing canonical PNG asset.
+- Added bounded Hindi/Hinglish routing hints for deterministic fallback classification and preservation of simple user constraints, with conservative non-trigger controls.
+- Added dedicated multilingual deterministic routing fixture and isolated-harness adversarial model-behavior fixture (`NOT_RUN`; no model security claim).
+- Updated ChatGPT create/edit/upload guidance from current first-party documentation; separated editor/source editing from installed account permissions and Codex runtime.
+- Aligned the high-level status taxonomy and made the optional Python/vanilla-web starter profile subordinate to existing architecture and user constraints.
+- Fixed the adapter sync script to honor the documented `--check` argument without writing, with drift-detection regression tests.
+- Fixed weak-prompt handling regression after adding multilingual classifier hints; existing exact-match fallback semantics are preserved.
+- Made release-identity test derive the version dynamically instead of hard-coding v1.1.
+- Reduced the root control-plane instruction estimate by removing duplicated prose while retaining direct links to all canonical core/extension modules and preserving safety/claim gates.
+- Regenerated/revalidated release metadata and test fixtures where possible. All other host routes remain at their previous evidence dates and have not been live-tested by this patch.
+- Release candidate is subject to actual ChatGPT account installation smoke tests and external platform validation before promotion to a stable release.
+
 ## v1.1 — 2026-09-05
 
 ### Added
