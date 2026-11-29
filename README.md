@@ -201,10 +201,14 @@ Activation depends on your host environment:
 - **Web Chat (ChatGPT / Claude / Gemini):** Upload `SKILL.md` or copy instructions from [`adapters/generic/PROMPT.md`](adapters/generic/PROMPT.md).
 - **Automated Routing:** For complex, multi-step engineering tasks, activate SKick explicitly by prefixing your prompt with `Use SKick to ...`.
 
-Inspect runtime status:
+Inspect runtime status and enhance prompts:
 
 ```bash
+# Verify runtime engine status
 python scripts/skick_runtime.py status --json
+
+# Synthesize production engineering directives (clean, copy-ready Markdown)
+python scripts/skick_runtime.py enhance --task "Build Stripe webhooks in Node.js" --prompt-only
 ```
 
 <p align="center">
@@ -237,7 +241,7 @@ Benchmarking and validation adhere to strict isolation rules:
 Run the test suite and diagnostics:
 
 ```bash
-# Run complete test suite (112 tests covering routing, security, distributed systems, modern web, harnesses)
+# Run complete test suite (121 tests covering routing, security, distributed systems, modern web, harnesses)
 python -m unittest discover -s tests -p "test_*.py" -v
 
 # Run system health diagnostics

@@ -3,13 +3,14 @@
 ## v1.3.0 — 2026-11-29 (Adaptive Multi-Source Research Intelligence & Spec-Driven Engineering Control Plane)
 
 - **Version Milestone:** Promoted from candidate `v1.2.0-rc8` to stable release `v1.3.0`.
-- **Adaptive Multi-Source Research Intelligence:** Expanded research universe across 25+ categories (global code search via `grep.app`/`Sourcegraph`, regional ecosystems for Chinese/Japanese/Russian via Gitee/Qiita/Habr, hidden repositories, patents, cybersecurity via MITRE ATT&CK/OWASP, OpenReview, mobile/browser ecosystems).
+- **Dynamic Prompt Directive Synthesis (`--prompt-only` / `--raw`):** Senior-engineer prompt synthesis engine emitting ready-to-paste production directives with Persona, Stack, strict TDD & 3-attempt invariants, 4-wave DAGs, and concrete test commands.
+- **Adaptive Multi-Source Research Intelligence:** Expanded research universe across 25+ categories (global code search via `grep.app`/`Sourcegraph`, regional ecosystems for Chinese/Japanese/Russian via Gitee/Qiita/Habr, hidden repositories, patents, cybersecurity via MITRE ATT&CK/OWASP, OpenReview, mobile/browser ecosystems) with technical triggers (`investigate`, `analyze`, `audit`, `explore`, `evaluat`, `zero-day`, `cve`, `pata lagao`).
+- **Modern Full-Stack Runtime Support:** Native discovery and test runner support for `Bun` (`bun test`, `bun build`) and `Deno` (`deno test`, `deno check/lint`).
 - **The Zero-Miss Mandate & Keyword-Mismatch Immunity:** Codified lateral terminology lattices and mechanism-first search so tools with creative or renamed titles are never missed.
 - **5-Tier Epistemic Verification Gates:** Integrated typed finding classification: `Runtime verified` (🟢), `Source verified` (🔵), `Documentation verified` (🟡), `Unverified` (🟠), and `Disproved` (🔴).
-- **Spec-Driven Planning Engine (`.skick/plan.md`):** Integrated 4-Phase Spec Spine (`/spec` -> `/breakdown` -> `/execute` -> `/verify`), DAG waves, git worktree isolation, Red-Green-Refactor TDD loops, and the 3-Attempt Braking Rule.
-- **Native Slash Command Palette:** Added direct routing and activation for `/skick`, `/spec`, `/plan`, `/breakdown`, `/execute`, `/verify`, `/review`, `/research`, `/enhance`, `/simplify`, `/bughunt`, and `/doctor`.
-- **Supercharged Prompt Enhancement Engine:** 4 universal prompt archetypes (Software Engineering, Aesthetic Web UI & Motion, Generative Visuals, Autonomous Agent Prompts) with verbatim constraint locking and anti-slop de-puffing.
-- **Zero Problems & 100% Test Coverage:** 103/103 tests passing locally with zero doctor diagnostic problems.
+- **Spec-Driven Planning Engine (`.skick/plan.md`):** Integrated 4-Phase Spec Spine (`/skick spec` -> `/skick plan` -> `/skick execute` -> `/skick verify`), DAG waves, git worktree isolation, Red-Green-Refactor TDD loops, and the 3-Attempt Braking Rule.
+- **Native Slash Command Palette:** Added direct routing and activation for `/skick`, `/skick spec`, `/skick plan`, `/skick execute`, `/skick verify`, `/skick review`, `/skick research`, `/skick enhance`, `/skick simplify`, `/skick bughunt`, and `/skick doctor`.
+- **Zero Problems & 100% Test Coverage:** 121/121 tests passing locally with zero doctor diagnostic problems.
 
 ## v1.2.0-rc8 — 2026-11-23 (unpublished targeted routing/regression candidate)
 
