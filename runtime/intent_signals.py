@@ -25,6 +25,16 @@ _CUES = (
     (r"\b(?:latest|naya|nayi|abhi|recent)\s+(?:version|release|update|news)\b|\u0928\u0935\u0940\u0928\u0924\u092e", "current"),
     (r"\b(?:poora|pura|detail\s*me|gehrai\s*se|gaharai\s*se)\s+(?:analysis|research|audit|review|janch)\b|\u0917\u0939\u0930\u093e\u0908\s*\u0938\u0947", "deep research"),
     (r"\b(?:skick|skill)\b.{0,80}\b(?:update|upgrade|maintain|sudhar|theek)\b|\b(?:update|upgrade)\b.{0,80}\bskick\b", "maintain release"),
+    (r"^\s*[/@](?:skick)\b", "skick control plane"),
+    (r"^\s*[/@](?:spec)\b", "spec design architecture"),
+    (r"^\s*[/@](?:plan|breakdown)\b", "plan build task dag"),
+    (r"^\s*[/@](?:execute)\b", "build execute tdd"),
+    (r"^\s*[/@](?:verify|doctor)\b", "review verify audit"),
+    (r"^\s*[/@](?:review)\b", "review audit code"),
+    (r"^\s*[/@](?:research)\b", "deep research"),
+    (r"^\s*[/@](?:enhance)\b", "prompt builder enhance"),
+    (r"^\s*[/@](?:simplify)\b", "refactor clean architecture build"),
+    (r"^\s*[/@](?:bughunt)\b", "debug failure bughunt"),
 )
 
 

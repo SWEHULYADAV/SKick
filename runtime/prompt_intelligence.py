@@ -191,6 +191,35 @@ def _goal(text: str) -> str:
     if is_skick_portfolio_evaluation(text):
         return ("Evaluate SKick's routing, prompt enhancement and clarification on the supplied 3D portfolio fixture; "
                 "do not implement the portfolio as part of the self-test.")
+    slash_match = re.match(r"^[/@](skick|spec|plan|breakdown|execute|verify|review|research|enhance|simplify|bughunt|doctor)(?:\s+(.*))?$", text.strip(), re.I)
+    if slash_match:
+        cmd, rest = slash_match.group(1).lower(), (slash_match.group(2) or "").strip()
+        if cmd == "skick":
+            return _goal(rest) if rest else "Execute with SKick engineering control plane."
+        if cmd == "spec":
+            return f"Draft the engineering specification, RFC, and non-goals: {rest}" if rest else "Draft the engineering specification, RFC, and non-goals for the current project."
+        if cmd == "plan":
+            return f"Create the file-based task execution plan (.skick/plan.md): {rest}" if rest else "Create and inspect the file-based task execution plan (.skick/plan.md)."
+        if cmd == "breakdown":
+            return f"Break down into atomic 2-5 min TDD tasks with dependency DAG: {rest}" if rest else "Break down into atomic 2-5 min TDD tasks with dependency DAG."
+        if cmd == "execute":
+            return f"Execute next pending step using isolated TDD: {rest}" if rest else "Execute next pending step using isolated TDD."
+        if cmd == "verify":
+            return "Execute the full verification suite including unit tests, E2E specs, and security audit."
+        if cmd == "review":
+            return f"Perform comprehensive code review and quality gate analysis: {rest}" if rest else "Perform comprehensive code review and quality gate analysis."
+        if cmd == "research":
+            return f"Execute deep multi-channel research across primary source families: {rest}" if rest else "Execute deep multi-channel research across primary source families."
+        if cmd == "enhance":
+            return f"Enhance prompt into production-grade execution brief: {rest}" if rest else "Enhance prompt into production-grade execution brief."
+        if cmd == "simplify":
+            return f"Refactor and simplify code for minimal complexity and clean architecture: {rest}" if rest else "Refactor and simplify code for minimal complexity and clean architecture."
+        if cmd == "bughunt":
+            return f"Adversarially probe boundary conditions, null inputs, and concurrency race conditions: {rest}" if rest else "Adversarially probe boundary conditions, null inputs, and concurrency race conditions."
+        if cmd == "doctor":
+            return "Diagnose SKick runtime, installation, and environment integrity."
+        return ("Evaluate SKick's routing, prompt enhancement and clarification on the supplied 3D portfolio fixture; "
+                "do not implement the portfolio as part of the self-test.")
     if is_portfolio_web_task(text):
         action = "Design and implement" if is_portfolio_implementation_request(text) else "Clarify and design"
         kind = "interactive 3D portfolio website" if _portfolio_is_explicitly_3d(text) else "portfolio website"

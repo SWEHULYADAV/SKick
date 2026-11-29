@@ -71,7 +71,7 @@ def _explicitly_forbids_skick(text: str) -> bool:
     )
     positive_patterns = (
         r"\b(?:use|invoke|run|activate|load|trigger|call|install|update|test|audit|review)\s+@?skick\b",
-        r"(?:^|\n)\s*[@/]skick\b",
+        r"(?:^|\n)\s*[@/](?:skick|spec|plan|breakdown|execute|verify|review|research|enhance|simplify|bughunt|doctor)\b",
     )
     directives: list[tuple[int, bool]] = []
     negated_spans: list[tuple[int, int]] = []
@@ -95,7 +95,7 @@ def _explicit_skick(text: str) -> bool:
     if _explicitly_forbids_skick(text):
         return False
     patterns = (
-        r"(?:^|\n)\s*(?:please\s+)?[@/]skick\b",
+        r"(?:^|\n)\s*(?:please\s+)?[@/](?:skick|spec|plan|breakdown|execute|verify|review|research|enhance|simplify|bughunt|doctor)\b",
         r"\b(?:use|invoke|run|with|activate)\s+@?skick\b",
         r"(?:^|\n)\s*(?:install|update|upgrade|maintain|audit|review|test|debug)\s+skick\b",
         r"(?:^|\n)\s*skick\b.{0,100}\b(?:audit|review|update|upgrade|maintain|test|install|debug)\b",
@@ -151,6 +151,17 @@ def _mode(text: str) -> str:
         return "maintain"
     if re.search(r"(?:^|\n)\s*(?:please\s+)?(?:install|setup|set up)\b",lower):
         return "install"
+    # Explicit slash commands mode mapping
+    if re.search(r"(?:^|\n)\s*[/@](?:bughunt)\b", lower):
+        return "debug"
+    if re.search(r"(?:^|\n)\s*[/@](?:verify|review|doctor)\b", lower):
+        return "review"
+    if re.search(r"(?:^|\n)\s*[/@](?:research)\b", lower):
+        return "research"
+    if re.search(r"(?:^|\n)\s*[/@](?:spec|enhance)\b", lower):
+        return "design"
+    if re.search(r"(?:^|\n)\s*[/@](?:plan|breakdown|execute|simplify)\b", lower):
+        return "build"
     # An explicit security *assessment* takes precedence over an ordinary review.
     if (re.search(r"\b(?:vulnerab\w*|exploit\w*|authorization bypass|authentication bypass|auth bypass|xss|cves?\b|threat[- ]model|prompt[- ]injection|attack surface)\b",lower)
         or (re.search(r"\b(?:security|secure|harden|suraksha)\b",lower) and re.search(r"\b(?:audit|review|assess|test|verify|check|hardening|harden|investigate)\b",lower))):
