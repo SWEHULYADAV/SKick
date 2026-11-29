@@ -82,6 +82,17 @@ class TestDeepResearchCapabilities(unittest.TestCase):
         fid = add_research_finding(state, "Does X work?", "X is functional", kind="fact", evidence_ids=["ev-1"])
         self.assertEqual(state["research_findings"][0]["verification_gate"], "runtime_verified")
 
+    def test_research_level_technical_triggers(self):
+        from runtime.research import ResearchLevel, _research_level
+
+        self.assertEqual(_research_level("investigate zero-day in openssl"), ResearchLevel.STANDARD)
+        self.assertEqual(_research_level("analyze memory leak in node"), ResearchLevel.STANDARD)
+        self.assertEqual(_research_level("explore alternative databases"), ResearchLevel.STANDARD)
+        self.assertEqual(_research_level("audit authentication flows"), ResearchLevel.STANDARD)
+        self.assertEqual(_research_level("pata lagao yeh error kyu aa raha hai"), ResearchLevel.STANDARD)
+        self.assertEqual(_research_level("rename variable foo to bar"), ResearchLevel.NONE)
+
+
 
 if __name__ == "__main__":
     unittest.main()

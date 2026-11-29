@@ -96,3 +96,28 @@ class EnhancedPromptSynthesisTests(unittest.TestCase):
         self.assertIn("Lead Design Technologist", rendered)
         self.assertIn("prefers-reduced-motion", rendered)
 
+    def test_enhance_cli_prompt_only_flag(self):
+        import subprocess, sys
+        from pathlib import Path
+        root = Path(__file__).resolve().parents[1]
+        res = subprocess.run(
+            [sys.executable, str(root / "scripts" / "skick_runtime.py"), "enhance", "--task", "Build webhooks in Node.js", "--prompt-only"],
+            capture_output=True,
+            text=True,
+            cwd=str(root),
+        )
+        self.assertEqual(res.returncode, 0)
+        self.assertTrue(res.stdout.startswith("# Production Engineering Directive:"))
+        self.assertNotIn('{\n  "original_request"', res.stdout)
+
+    def test_synthesize_bun_and_deno_stacks(self):
+        bun_task = interpret_task("Build an API server using Bun and TypeScript")
+        self.assertIn("Bun / TypeScript", bun_task.enhanced_prompt)
+        self.assertIn("bun test", bun_task.enhanced_prompt)
+
+        deno_task = interpret_task("Build a microservice in Deno")
+        self.assertIn("Deno / TypeScript", deno_task.enhanced_prompt)
+        self.assertIn("deno test", deno_task.enhanced_prompt)
+
+
+

@@ -186,14 +186,14 @@ def _research_level(text: str) -> ResearchLevel:
         return ResearchLevel.ADVERSARIAL
     if re.search(r"\blateral research\b", lower):
         return ResearchLevel.LATERAL
-    if re.search(r"\bdeep(?:ly)?\s+(?:research|investigat)|\bdeep dive\b", lower):
+    if re.search(r"\bdeep(?:ly)?\s+(?:research|investigat\w*|analyz\w*|analys\w*|audit\w*)|\bdeep dive\b", lower):
         return ResearchLevel.DEEP
-    if re.search(r"\b(?:latest|current|supported|compatib|pricing|release|version|vulnerab|security advisory)\b", lower):
+    if re.search(r"\b(?:latest|current|supported|compatib|pricing|release|version|vulnerab\w*|security advisory|zero-day|cve)\b", lower):
         return ResearchLevel.STANDARD
-    if re.search(r"\b(?:research|look up|documentation|standard|specification|paper|study)\b", lower):
+    if re.search(r"\b(?:research|look up|documentation|standard|specification|paper|study|investigat\w*|analyz\w*|analys\w*|audit\w*|explor\w*|evaluat\w*)\b", lower):
         return ResearchLevel.STANDARD
     # Romanized Hindi discovery verbs are opt-in research cues, not general conversation triggers.
-    if re.search(r"\b(?:khoj(?:na|ni|o|e)?|dhund(?:o|na)|dhoond(?:o|na))\b", lower):
+    if re.search(r"\b(?:khoj(?:na|ni|o|e)?|dhund(?:o|na)|dhoond(?:o|na)|pata\s+(?:lagao|karo|lagana)|chhanbin\s*(?:karo|karna)?)\b", lower):
         return ResearchLevel.STANDARD
     if re.search(r"\b(?:why|how does|compare)\b", lower):
         return ResearchLevel.LIGHT

@@ -392,7 +392,11 @@ def synthesize_enhanced_prompt(
 
     # Detect primary technical domain and stack
     stack_tags = []
-    if _contains(lower, r"\bnode(?:\.js)?\b|\bexpress\b|\btypescript\b|\bts\b|\bjavascript\b|\bjs\b|\bnpm\b"):
+    if _contains(lower, r"\bbun\b"):
+        stack_tags.append("Bun / TypeScript")
+    elif _contains(lower, r"\bdeno\b"):
+        stack_tags.append("Deno / TypeScript")
+    elif _contains(lower, r"\bnode(?:\.js)?\b|\bexpress\b|\btypescript\b|\bts\b|\bjavascript\b|\bjs\b|\bnpm\b"):
         stack_tags.append("Node.js / TypeScript")
     if _contains(lower, r"\bpython\b|\bflask\b|\bfastapi\b|\bdjango\b|\bpip\b|\buv\b"):
         stack_tags.append("Python")
@@ -458,7 +462,13 @@ def synthesize_enhanced_prompt(
         wave4 = "Cross-viewport responsive testing (mobile, tablet, desktop) and interaction smoke tests."
 
     v_commands = []
-    if _contains(lower, r"\bnode\b|\btypescript\b|\bjs\b|\breact\b|\bnext\b"):
+    if _contains(lower, r"\bbun\b"):
+        v_commands.append("`bun test` (100% passing tests)")
+        v_commands.append("`bun build` / `bunx tsc --noEmit` (zero type/compiler errors)")
+    elif _contains(lower, r"\bdeno\b"):
+        v_commands.append("`deno test` (100% passing tests)")
+        v_commands.append("`deno check` / `deno lint` (zero type or lint errors)")
+    elif _contains(lower, r"\bnode\b|\btypescript\b|\bjs\b|\breact\b|\bnext\b"):
         v_commands.append("`npm test` / `npx vitest` / `npx jest` (100% passing tests)")
         v_commands.append("`npm run build` / `npx tsc --noEmit` (zero type/compiler errors)")
     elif _contains(lower, r"\bpython\b|\bflask\b|\bfastapi\b|\bdjango\b"):

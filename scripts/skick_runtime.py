@@ -148,6 +148,12 @@ def cmd_enhance(args: argparse.Namespace) -> int:
             print(f"invalid conversation context: {exc}", file=sys.stderr)
             return 2
     interpretation = interpret_task(args.task, mode=args.mode, context=context)
+    if getattr(args, "prompt_only", False):
+        if interpretation.enhanced_prompt:
+            print(interpretation.enhanced_prompt)
+        else:
+            print(interpretation.render_spec())
+        return 0
     payload = interpretation.to_dict()
     if context is not None:
         payload['context'] = context
@@ -285,6 +291,8 @@ def build_parser() -> argparse.ArgumentParser:
     enhance.add_argument("--project-id", help="strict project scope for prior user turns")
     enhance.add_argument("--interaction", action="store_true", help="include optional clarification plan")
     enhance.add_argument("--interaction-mode", choices=["auto", "quick", "interactive", "deep_discovery", "execute", "prompt_only"], default="auto")
+    enhance.add_argument("--prompt-only", action="store_true", help="output clean raw markdown directive directly to stdout for copy-pasting")
+    enhance.add_argument("--raw", action="store_true", dest="prompt_only", help="alias for --prompt-only")
     enhance.set_defaults(func=cmd_enhance)
 
     research_plan = sub.add_parser("research-plan", help="build a question/source/query/budget research plan")

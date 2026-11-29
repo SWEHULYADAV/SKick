@@ -55,14 +55,16 @@ def semantic_hint_text(task: str) -> str:
     return task + (" " + " ".join(hints) if hints else "")
 
 
-# Portfolio is also a finance term. Require an explicit web/design context.
+# Portfolio / interactive showcase is also a finance term. Require an explicit web/design context.
 def is_portfolio_web_task(task: str) -> bool:
     if not isinstance(task, str):
         return False
     text = unicodedata.normalize("NFKC", task).casefold()
-    return bool(re.search(r"\bportfolio\b", text) and re.search(
-        r"\b(?:3d|website|web\s*site|webpage|landing\s*page|frontend|ui|ux|interactive|cinematic)\b", text
+    has_target = bool(re.search(r"\b(?:portfolio|showcase|landing\s*page|interactive\s+site)\b", text))
+    has_web = bool(re.search(
+        r"\b(?:3d|website|web\s*site|webpage|landing\s*page|frontend|ui|ux|interactive|cinematic|canvas|three\.?js|webgl)\b", text
     ))
+    return has_target and has_web
 
 
 def is_skick_portfolio_evaluation(task: str) -> bool:

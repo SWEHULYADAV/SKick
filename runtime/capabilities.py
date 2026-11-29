@@ -29,7 +29,7 @@ LOCAL_EXECUTABLE_CAPABILITIES: dict[str, tuple[str, ...]] = {
     "shell": ("bash", "sh", "pwsh", "powershell", "cmd"),
     "git": ("git",),
     "repository_search": ("rg", "grep", "findstr"),
-    "package_manager": ("uv", "pip", "pip3", "npm", "pnpm", "yarn", "cargo", "go", "winget", "nuget"),
+    "package_manager": ("uv", "pip", "pip3", "bun", "deno", "npm", "pnpm", "yarn", "cargo", "go", "winget", "nuget"),
 }
 
 LSP_EXECUTABLES = (

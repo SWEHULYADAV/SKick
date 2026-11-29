@@ -71,6 +71,13 @@ class CapabilityDiscoveryTests(unittest.TestCase):
             self.assertIn("Pi coding agent harness", evidence)
             self.assertIn("DeepSeek harness", evidence)
 
+    def test_package_manager_executables_include_bun_and_deno(self):
+        from runtime.capabilities import LOCAL_EXECUTABLE_CAPABILITIES
+        pms = LOCAL_EXECUTABLE_CAPABILITIES["package_manager"]
+        self.assertIn("bun", pms)
+        self.assertIn("deno", pms)
+
+
 
 
 if __name__ == "__main__":
