@@ -1,25 +1,29 @@
-# SKick Runtime Adapters
+# SKick Universal Adapters Guide
 
-Adapters contain installation/discovery details for a specific host. The canonical engineering/research method remains in `../SKILL.md` and `../core/`; do not fork that method into runtime copies.
+SKick is designed to be host-agnostic. Whether your AI agent supports native Skills, system prompts, or IDE configuration files, you can use SKick easily.
 
-## Rule for choosing an adapter
+The core prompt is located at [`generic/PROMPT.md`](generic/PROMPT.md).
 
-Identify the **host runtime and surface**, not only the model provider. A DeepSeek model running inside Cursor uses the Cursor adapter; Gemini inside another coding agent uses that host's adapter. When no native Skill importer is verified, use `generic/PROMPT.md` rather than inventing a path.
+---
 
-## Main adapters
+## Quick Setup by Environment
 
-- `chatgpt/` — ChatGPT managed Skill upload
-- `openai-plugin/`, `codex/` — OpenAI/Codex plugin and Agent Skill forms
-- `claude-app/`, `claude-code/` — Claude managed Skills and Claude Code
-- `cursor/`, `github-copilot/` — IDE/cloud/CLI Agent Skills
-- `gemini-apps/`, `gemini-cli/` — Gemini managed upload and Gemini CLI
-- `antigravity/`, `antigravity-cli/` — distinct Antigravity Agent/IDE and CLI surfaces
-- `opencode/`, `qwen/`, `kimi/`, `zcode/`, `mistral/`, `grok/` — coding-agent runtimes
-- `factory-droid/`, `crush/` — verified Agent Skills coding-agent runtimes
-- `manus/` — managed Skill upload/direct GitHub import surface
-- `deepcode/` — Deep Code third-party host documented by DeepSeek
-- `deepseek/`, `glm/`, `minimax/`, `longcat/`, `meta-muse/`, `sarvam/` — model/provider routing to the real host or generic fallback
-- `mimo/` — MiMoCode plus host-runtime split
-- `generic/`, `custom-cli/`, `future-agent/` — capability-based fallbacks
+| Environment | Setup Method | Instructions |
+| :--- | :--- | :--- |
+| **ChatGPT / Custom GPTs** | Instructions / Skill Upload | Copy contents of `generic/PROMPT.md` into your Custom GPT's **Instructions** box. |
+| **Claude (Web / Projects)** | Project Instructions | Paste `generic/PROMPT.md` into **Project Knowledge / Custom Instructions**. |
+| **Claude Code** | Global/Local Instructions | Add the contents of `generic/PROMPT.md` to `~/.claude/config.json` or `.clauderc`. |
+| **Cursor IDE** | `.cursorrules` / System Rules | Copy `generic/PROMPT.md` into `.cursorrules` in your repository root. |
+| **GitHub Copilot** | `.github/copilot-instructions.md` | Save `generic/PROMPT.md` as `.github/copilot-instructions.md` in your repository. |
+| **Antigravity / Gemini CLI** | Skill / Rules | Add `SKILL.md` to your skill path or import the prompt into your configuration. |
+| **Windsurf / Codeium** | `.windsurfrules` | Paste the prompt into `.windsurfrules` in your workspace root. |
+| **Aider / OpenCode / CLI Tools** | `--system-prompt` / config | Pass `generic/PROMPT.md` via system prompt parameter or config file. |
 
-Use `../INSTALLATION_MANIFEST.json` and `../docs/PLATFORM_CATALOG.md` for the machine-readable and human-readable support matrices.
+---
+
+## Core Rule
+
+Always configure the **active runtime surface**, not just the underlying LLM provider:
+- If running DeepSeek inside Cursor $\to$ use Cursor `.cursorrules`.
+- If running Claude inside ChatGPT $\to$ use ChatGPT Custom Instructions.
+- For all other tools $\to$ use the universal [`generic/PROMPT.md`](generic/PROMPT.md).

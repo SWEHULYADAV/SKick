@@ -72,13 +72,12 @@ REPORT + VERIFIED SUMMARY
 ### Directory Structure
 
 - `SKILL.md` — Core declarative entrypoint and progressive-loading index.
-- `core/` — Canonical engineering, security, and research methodologies.
-- `runtime/` — Optional Python engine for deterministic planning, intent signals, and claim tracking.
-- `scripts/` — CLI tools for installation, validation, runtime execution, and evals.
-- `schemas/` — JSON schemas specifying contracts for state, plans, and claims.
-- `adapters/` — Integration instructions for supported agent environments.
-- `evals/` & `tests/` — Test suites, behavioral fixtures, and regression cases.
-- `docs/` — Detailed architectural playbooks, guides, and platform compatibility audits.
+- `core/` — Canonical engineering, security, and research methodologies (12 focused modules).
+- `runtime/` — Streamlined Python engine for intent signals, capability probing, and prompt enhancement.
+- `scripts/` — CLI tools for setup and diagnostics (`install_skick.py`, `skick_doctor.py`, `skick_runtime.py`).
+- `adapters/` — Unified setup guide and universal prompt for all major AI coding platforms.
+- `tests/` — Fast, automated unit test suite.
+- `docs/` — Core architecture, security threat model, and usage playbooks.
 
 <p align="center">
   <img src="assets/readme/capabilities-banner.webp" alt="SKick capabilities" />
