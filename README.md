@@ -74,7 +74,7 @@ REPORT + VERIFIED SUMMARY
 ### Directory Structure
 
 - `SKILL.md` — Core declarative entrypoint and progressive-loading index (~130 lines).
-- `core/` — Canonical engineering, security, modern web, and research methodologies (26 focused modular engines).
+- `core/` — Canonical engineering, security, modern web, and research methodologies (30 focused modular engines).
 - `runtime/` — Streamlined Python engine for intent signals, capability probing, and prompt enhancement.
 - `scripts/` — CLI tools for setup and diagnostics (`install_skick.py`, `skick_doctor.py`, `skick_runtime.py`).
 - `adapters/` — Unified setup guide and universal prompt for all major AI coding platforms and modern harnesses (Claude Code, Cursor, Codex, Pi, DeepSeek, OpenHands, Qoder).
@@ -123,6 +123,10 @@ Rather than stuffing thousands of instructions into an LLM context window:
    - **TDD & Systematic Debugging:** `core/superpowers-engineering.md`
    - **Distributed Systems Matrix (111 Topics):** `core/backend-distributed-systems.md`
    - **Modern Web Platform Standards (Chrome / MDN):** `core/modern-web-platform-standards.md`
+   - **Frontend Design, Anti-Slop & shadcn/ui (unslop / stitch):** `core/frontend-design-and-unslop.md`
+   - **File-Based Planning & Checkpoint Resilience (planning-with-files):** `core/file-based-planning-and-checkpointing.md`
+   - **Full-Stack SaaS, Supabase RLS & Stripe (saas-toolkit / vercel):** `core/fullstack-saas-and-supabase.md`
+   - **Security Auditing, E2E Testing & CRO (trailofbits / marketingskills):** `core/security-audit-and-e2e-testing.md`
    - **Aesthetic Web, Motion Design & UI Prompting (MotionSites / Dribbble):** `core/aesthetic-web-and-motion-design.md`
    - **Agent-UI Protocol & Canvas Grids (AG-UI / Univer):** `core/agent-ui-protocol.md`
    - **Local Multimedia & FFmpeg (kajisho5):** `core/media-and-ffmpeg-engine.md`
