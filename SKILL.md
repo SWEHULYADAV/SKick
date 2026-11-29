@@ -86,6 +86,7 @@ Run adaptively:
 
 Load only what the active task requires from `core/`:
 
+- **Backend, Distributed Systems & Reliability (Priorities 1–5):** [core/backend-distributed-systems.md](core/backend-distributed-systems.md)
 - **Superpowers TDD & Systematic Debugging:** [core/superpowers-engineering.md](core/superpowers-engineering.md), [core/implementation-discipline.md](core/implementation-discipline.md)
 - **Reverse Engineering & Decompilation:** [core/reverse-engineering.md](core/reverse-engineering.md)
 - **Autonomous Ratchet Optimization:** [core/autonomous-ratchet.md](core/autonomous-ratchet.md)
@@ -96,6 +97,7 @@ Load only what the active task requires from `core/`:
 - **Architecture & System Design:** [core/system-design-and-architecture.md](core/system-design-and-architecture.md), [core/owner-engineering-profile.md](core/owner-engineering-profile.md)
 - **Review, Testing & Simplification:** [core/verified-review-and-simplification.md](core/verified-review-and-simplification.md), [core/code-integration.md](core/code-integration.md)
 - **Performance & Reliability:** [core/performance-and-reliability.md](core/performance-and-reliability.md)
+
 
 For host agent setup, consult [adapters/README.md](adapters/README.md) and [adapters/generic/PROMPT.md](adapters/generic/PROMPT.md).
 

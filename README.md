@@ -28,9 +28,11 @@ SKick v1.2.0 introduces progressive capabilities across recent release candidate
 SKick is an operational control plane for technical problem-solving. It provides:
 
 - **Disciplined Problem Solving:** Replaces guessing with structured phases: *Research first, plan second, implement third, verify before claiming success*.
+- **Adaptive Distributed Systems & Backend Matrix:** Staff-engineer operational blueprints covering 5 priority tiers (Reliability, Scalability, Security, Delivery, and Advanced Distributed Architecture) loaded strictly on-demand per project scope.
 - **Progressive Loading:** A lightweight root entrypoint (`SKILL.md`) that references modular methodology in `core/` only when relevant to the active task.
 - **Evidence-Based Claim Verification:** Enforces strict distinction between what was planned, what was written, what was executed, and what was actually tested.
 - **Deterministic Helpers:** Python scripts for runtime capability probing, prompt enhancement, module selection, and regression testing.
+
 
 ---
 
